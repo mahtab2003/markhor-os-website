@@ -163,6 +163,9 @@ SHOTS = [
  ("start-menu.png","The Markhor menu open, showing About Markhor, System Settings, Toggle Dark Mode, Lock Screen and Log Out","The Markhor menu: About, System Settings, dark mode, lock and log out."),
  ("settings-moonlight.png","System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator","System Settings. Moonlight is the desktop search; every toggle here controls a real setting."),
  ("lock-dark.png","Markhor lock screen in dark mode with a large clock and a password field for the demo user","The lock screen, dark. Demo user shown."),
+ ("iso-plymouth.png","Markhor OS boot splash: white markhor circle on near-black","The ISO itself, booting in QEMU (UEFI): Plymouth splash."),
+ ("iso-uefi-desktop.png","Markhor OS live desktop in QEMU with menu bar and widgets","The live session of the tested ISO in QEMU (UEFI), demo user."),
+ ("iso-calamares.png","Calamares installer welcome screen for Markhor OS 0.1","The Calamares installer from the tested ISO, in QEMU."),
 ]
 
 # ---------- home ----------
@@ -242,7 +245,7 @@ page("features.html","Features","What Markhor OS includes: Debian stable base, M
 # ---------- preview ----------
 page("preview.html","Preview","Real screenshots of the Markhor desktop that Markhor OS ships — light and dark, Settings, menu and lock screen.",
  f'''<div class="m-sections"><section>{hero("Preview","Real screenshots. Demo user, no mock-ups.",
-  "These are scripted proof screenshots of the actual Markhor desktop (v"+R["desktop_version"]+") that the ISO ships, taken on a test display. They are not renders and not retouched. Screenshots of the finished ISO itself — boot menu, live session, installer — will be added here once that ISO has been boot-tested; until then, this page will not fake them.")}
+  "These are scripted proof screenshots of the actual Markhor desktop (v"+R["desktop_version"]+") that the ISO ships, taken on a test display. They are not renders and not retouched. The last three are the finished ISO itself — boot splash, live session and installer — screenshot in QEMU during testing.")}
  </section>
  {''.join(f"<section>{shot(*s)}</section>" for s in SHOTS)}
  <section>{honest()}</section></div>''')
@@ -313,7 +316,7 @@ page("guides.html","Guides","Install, getting started, customisation and develop
  </div></section></div>''')
 
 guide("guide-install.html","Install Markhor OS","Verify, write a USB stick, boot the live session and install Markhor OS safely.",
- "About twenty minutes of attention, most of it before you press Install. The first ISO is still in testing, so treat this as the procedure that will apply — and check the downloads page for the real file and checksum.",
+ "About twenty minutes of attention, most of it before you press Install. Check the downloads page for the real file, checksum and current status.",
  f'''<h2>0. Back up first</h2>
  <p>Installing an operating system repartitions disks. Markhor OS is young, AI-assisted, and comes with no warranty and no liability. If a disk holds the only copy of something, that disk is not a test disk. A virtual machine or a spare computer is the right first install.</p>
  <h2>1. Download and verify</h2>
@@ -326,10 +329,10 @@ guide("guide-install.html","Install Markhor OS","Verify, write a USB stick, boot
 sudo dd if=markhor-os.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
  <p>If <code>dd</code> makes you nervous, it should: a graphical writer such as GNOME Disks, KDE ISO Image Writer or balenaEtcher does the same job with a device picker. On Windows, Rufus in DD image mode is the usual route.</p>
  <h2>3. Boot the live session</h2>
- <p>Restart, open your firmware boot menu (often F12, F8, Esc or Del — your machine's manual knows), and choose the USB stick. Secure Boot support is not confirmed yet; the <a href="downloads.html">downloads page</a> will state it plainly once tested, and until then you may need to turn Secure Boot off.</p>
+ <p>Restart, open your firmware boot menu (often F12, F8, Esc or Del — your machine's manual knows), and choose the USB stick. <strong>Secure Boot must be off to boot the ISO</strong> — the live GRUB is unsigned. The installed system gets Debian signed shim and GRUB.</p>
  <p>The live session runs entirely from the stick and memory. Check the things a virtual machine cannot prove for us: display resolution, Wi-Fi, sound, suspend, trackpad. If something is broken live, it will be broken installed — please <a href="{ISSUES}">report it</a> with your hardware model.</p>
  <h2>4. Install</h2>
- <p>The planned installer is Calamares. It asks for language, keyboard, location, disk, and your user. Two decisions deserve real attention:</p>
+ <p>The installer is Calamares (Install Markhor OS in the live session; live user markhor, password markhor). It asks for language, location, keyboard, disk, and your user. Two decisions deserve real attention:</p>
  <ul><li><strong>Disk and partitioning.</strong> Erase-disk is exactly what it says. For dual boot, shrink the existing system from inside that system first, and keep its recovery media.</li>
  <li><strong>Your password.</strong> It is also your administrator password via sudo. There is no account with us and no recovery service; if you lose it, you recover it locally or reinstall.</li></ul>
  <h2>5. First boot</h2>

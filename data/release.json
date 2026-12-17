@@ -1,1 +1,45 @@
-{"_readme":"SINGLE SOURCE OF TRUTH for ISO facts. The coordinator edits ONLY this file when the ISO is tested and uploaded, then runs `npm run build`. Every page (home, downloads, releases, archives, blog status) reads from here. Leave a field null until it is real and verified - the site then says so honestly instead of inventing it.","architecture":"amd64 (64-bit x86)","base":"Debian stable, minimal base built from scratch (not a remastered Debian ISO)","checksums_url":null,"codename":null,"desktop":"Markhor desktop v0.1.1","desktop_version":"0.1.1","donate_links":[],"download_host":"Google Drive (planned primary host; GitHub Release assets are limited to 2 GB per file)","download_url":null,"installer":"Calamares (planned for the first ISO; confirmed here only once it is proven in testing)","iso_filename":null,"iso_sha256":null,"iso_sha512":null,"iso_size":null,"known_issues":["No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi or GPU behaviour on your computer.","Markhor is a young desktop (v0.1.1). Expect rough edges, missing pieces and bugs.","Secure Boot support is not confirmed yet; it will be stated plainly here once tested."],"links":{"_note":"Desktop website GitHub Pages URL was not verified in the desktop site README on 2026-12-17, so the site links the GitHub repo. Add desktop_website here once verified.","desktop_github":"https://github.com/mahtab2003/Markhor","desktop_issues":"https://github.com/mahtab2003/Markhor/issues","os_github":null,"os_website_github":null},"previous_releases":[],"release_date":null,"status":"in-testing","status_detail":"The first Markhor OS ISO is being built and boot-tested in a virtual machine. There is no public download yet, and this page will not pretend otherwise. When a tested ISO exists, its real size, checksum and link will appear here.","status_label":"First ISO in testing","tested":[],"version":null}
+{
+ "_readme": "SINGLE SOURCE OF TRUTH for ISO facts. The coordinator edits ONLY this file when the ISO is tested and uploaded, then runs `npm run build`. Every page (home, downloads, releases, archives, blog status) reads from here. Leave a field null until it is real and verified - the site then says so honestly instead of inventing it.",
+ "architecture": "amd64 (64-bit x86)",
+ "base": "Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,342 packages",
+ "checksums_url": "https://drive.google.com/file/d/1pNxAo4TlnYIrP5F_WpPoTFbnQ6nOdpuY/view?usp=drivesdk",
+ "codename": null,
+ "desktop": "Markhor desktop v0.1.2",
+ "desktop_version": "0.1.2",
+ "donate_links": [],
+ "download_host": "Google Drive",
+ "download_url": "https://drive.google.com/file/d/1znqT5rm_mw5d5xyzTxUe9BMQp9R86IAP/view?usp=drivesdk",
+ "installer": "Calamares, branded, offline; partitioning and unpacking proven in QEMU, install completion not yet proven (see known issues)",
+ "iso_filename": "markhor-os-0.1-amd64.iso",
+ "iso_sha256": "e3d707dad4516640d93c89b2744cfb2eeb88bc199eb4db45ce4fd7a4274242c1",
+ "iso_sha512": null,
+ "iso_size": "1,633,857,536 bytes (1.52 GiB)",
+ "known_issues": [
+  "Install completion and first boot of the installed system are NOT proven: the emulated install was interrupted by a build-sandbox restart at about 38%. Bootloader and installed login are untested end to end.",
+  "No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.",
+  "Secure Boot must be off to boot the ISO (unsigned live GRUB). The installed system gets Debian signed shim and GRUB.",
+  "apt over the internet was not proven from the live session (the test sandbox has no direct guest egress); Debian repositories are configured by default.",
+  "Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.",
+  "Markhor is a young desktop (v0.1.2). Expect rough edges, missing pieces and bugs."
+ ],
+ "links": {
+  "_note": "Desktop website GitHub Pages URL was not verified in the desktop site README on 2026-12-17, so the site links the GitHub repo. Add desktop_website here once verified.",
+  "desktop_github": "https://github.com/mahtab2003/Markhor",
+  "desktop_issues": "https://github.com/mahtab2003/Markhor/issues",
+  "os_github": null,
+  "os_website_github": null
+ },
+ "previous_releases": [],
+ "release_date": "2026-12-17",
+ "status": "tested-iso",
+ "status_detail": "Markhor OS 0.1 ISO is built and boot-tested in QEMU (BIOS and UEFI live desktop, Calamares partitioning and unpacking). Install completion and real hardware are not proven yet. Hosted on Google Drive; if the link asks for access, sharing has not been opened by the owner yet.",
+ "status_label": "0.1 ISO built and VM-tested",
+ "tested": [
+  "UEFI live boot of the final ISO to the Markhor desktop in QEMU",
+  "BIOS live boot, terminal, no failed systemd units, DHCP network up",
+  "Calamares on a blank 24 GiB SATA disk: welcome, location, keyboard, erase-disk plan, user, summary, GPT created and filesystem unpacking to at least 38% before a sandbox restart",
+  "hybrid BIOS+UEFI El Torito catalog verified",
+  "RAM at desktop about 422-519 MB"
+ ],
+ "version": "0.1"
+}
