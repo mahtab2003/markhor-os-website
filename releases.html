@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releases — Markhor OS</title>
+<meta name="description" content="Markhor OS releases and release notes, with testing stated honestly.">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("markhor-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body class="bg-mbg text-mtext dark:bg-dbg dark:text-dtext antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[70] focus:m-3 focus:bg-msurface focus:px-4 focus:py-2 focus:rounded-lg dark:focus:bg-dsurface">Skip to content</a>
+<header class="glass sticky top-0 z-40 border-b border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter flex items-center gap-3" style="min-height:60px">
+  <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight text-[1.05rem] mr-auto whitespace-nowrap" aria-label="Markhor OS home"><img src="assets/logo/markhor-circle.svg" alt="" width="30" height="30" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="30" height="30" class="hidden dark:block"><span>Markhor <span class="text-maccent dark:text-daccent">OS</span></span></a>
+  <nav class="hidden lg:flex items-center gap-0.5" aria-label="Main"><a class="nav-link" href="features.html">Features</a><a class="nav-link" href="preview.html">Preview</a><a class="nav-link" href="downloads.html">Downloads</a><a class="nav-link" href="releases.html" aria-current="page">Releases</a><a class="nav-link" href="guides.html">Guides</a><a class="nav-link" href="blog.html">Blog</a><a class="nav-link" href="faq.html">FAQ</a></nav>
+  <button id="theme-toggle" type="button" class="nav-link" aria-label="Toggle light and dark mode">
+    <span class="dark:hidden"><svg aria-hidden="true" class=""
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="19"
+  height="19"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg></span><span class="hidden dark:block"><svg aria-hidden="true" class=""
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="19"
+  height="19"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg></span></button>
+  <a href="downloads.html" class="btn btn-primary header-dl" style="padding:8px 16px"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</a>
+  <button id="drawer-open" type="button" class="nav-link lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+ </div>
+</header>
+<div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+ <div class="flex items-center gap-2.5" style="padding:16px 20px;border-bottom:1px solid rgb(127 127 127/.25)">
+  <img src="assets/logo/markhor-circle.svg" alt="" width="32" height="32" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="32" height="32" class="hidden dark:block"><div class="mr-auto"><p class="font-bold leading-tight">Markhor OS</p>
+  <p class="text-xs text-msub dark:text-dsub">Debian, with the Markhor desktop</p></div>
+  <button id="drawer-close" type="button" class="nav-link" aria-label="Close menu"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+ </div>
+ <nav class="flex flex-col" style="gap:4px;padding:16px" aria-label="Menu"><a class="drawer-link" href="index.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Home</a><a class="drawer-link" href="features.html"><span class="drawer-icon"><svg aria-hidden="true" class=""
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg></span>Features</a><a class="drawer-link" href="preview.html"><span class="drawer-icon"><svg aria-hidden="true" class=""
+  class="lucide lucide-image"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg></span>Preview</a><a class="drawer-link" href="downloads.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>Downloads</a><a class="drawer-link" href="releases.html" aria-current="page"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span>Releases</a><a class="drawer-link" href="guides.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>Guides</a><a class="drawer-link" href="blog.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8z"/></svg></span>Blog</a><a class="drawer-link" href="faq.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg></span>FAQ</a><a class="drawer-link" href="archives.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></span>Archives</a><a class="drawer-link" href="contributing.html"><span class="drawer-icon"><svg aria-hidden="true" class=""
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+</svg></span>Contributing</a><a class="drawer-link" href="donate.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>Donate</a><a class="drawer-link" href="licence.html"><span class="drawer-icon"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span>Licence & credits</a></nav>
+ <div style="padding:0 16px 20px;margin-top:auto">
+  <a href="https://github.com/mahtab2003/Markhor" class="btn btn-ghost w-full justify-center"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Markhor desktop on GitHub</a>
+  <p class="text-xs text-msub dark:text-dsub text-center" style="margin-top:12px">A hobby project. First ISO in testing.</p>
+ </div>
+</aside>
+<main id="main"><div class="m-sections"><section><p class="pill">Releases</p><h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin-top:16px">Releases, and what was actually tested.</h1><p class="text-msub dark:text-dsub" style="font-size:1.12rem;line-height:1.65;margin-top:16px;max-width:44rem">Each release here states what was proven, where, and what was not. A virtual-machine boot is not real hardware, and this page will keep saying so.</p>
+ <div class="block-top"><div class="card card-flow"><p class="pill"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg> First ISO in testing</p><h3 style="font-size:1.15rem">No public ISO yet</h3><p class="text-msub dark:text-dsub">The first Markhor OS ISO is being built and boot-tested in a virtual machine. There is no public download yet, and this page will not pretend otherwise. When a tested ISO exists, its real size, checksum and link will appear here.</p><p class="text-msub dark:text-dsub">Planned host: Google Drive (planned primary host; GitHub Release assets are limited to 2 GB per file). Size, checksum and link will be published together, from one data file, so they can never disagree between pages.</p></div></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">How a release earns its place here</h2>
+ <div class="prose-m"><ol>
+  <li>The ISO is built from the distribution repository, from a clean checkout.</li>
+  <li>It is boot-tested in QEMU: live session, desktop, network and package tools.</li>
+  <li>The installer is run to a virtual disk, and the installed system is rebooted and logged into.</li>
+  <li>Screenshots and checksums are taken from that exact image.</li>
+  <li>Known issues are written down before the link is published, not after someone finds them.</li></ol>
+ <p>No image has completed that list yet, which is exactly why there is no download link.</p>
+ <p>The desktop has its own releases, separately, at <a href="https://github.com/mahtab2003/Markhor">github.com/mahtab2003/Markhor</a> — currently v0.1.1. Markhor OS versions will not pretend to be desktop versions.</p></div></section>
+ <section><div class="card card-flow">
+ <span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
+ <h3 style="font-size:1.15rem">Read this before you install anything</h3>
+ <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
+ <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
+ modesty, it is a description of a young desktop (v0.1.1) on a first ISO. It comes with
+ <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
+ a spare USB stick first, keep backups, and please report what breaks.</p>
+ <p><a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor/issues"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Report a bug on GitHub</a></p></div></section></div></main>
+<footer class="border-t border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter" style="padding-block:48px">
+  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+   <div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" width="32" height="32" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="32" height="32" class="hidden dark:block">Markhor OS</div>
+    <p class="text-sm text-msub dark:text-dsub" style="margin-top:12px;line-height:1.65">A lightweight Linux distribution based on Debian stable, with the Markhor desktop as its native desktop. Built by NXTSDEV as a hobby, with AI-assisted coding.</p></div>
+   <nav aria-label="Project"><h2 class="font-semibold text-sm">Project</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="features.html">Features</a></li><li><a class="hover:underline" href="preview.html">Preview</a></li>
+    <li><a class="hover:underline" href="releases.html">Releases</a></li><li><a class="hover:underline" href="archives.html">Archives</a></li>
+    <li><a class="hover:underline" href="blog.html">Blog</a></li></ul></nav>
+   <nav aria-label="Help"><h2 class="font-semibold text-sm">Help</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li>
+    <li><a class="hover:underline" href="faq.html">FAQ</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li>
+    <li><a class="hover:underline" href="donate.html">Donate</a></li></ul></nav>
+   <nav aria-label="Elsewhere"><h2 class="font-semibold text-sm">Elsewhere</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor">Markhor desktop (GitHub)</a></li>
+    <li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor/issues">Report a bug</a></li>
+    <li><a class="hover:underline" href="licence.html">Licence &amp; credits</a></li>
+    <li><a class="hover:underline" href="downloads.html">Downloads</a></li></ul></nav>
+  </div>
+  <div class="text-xs text-msub dark:text-dsub" style="margin-top:40px;padding-top:20px;border-top:1px solid rgb(127 127 127/.25);line-height:1.7">
+   <p>Markhor OS and this website are free software under the GPL-3.0. Provided <strong>without any warranty</strong>; use at your own risk — no liability is accepted for data loss or damage. Back up before installing anything.</p>
+   <p style="margin-top:8px">Based on Debian. Markhor OS is not Debian, and is not affiliated with or endorsed by the Debian Project. Not affiliated with Apple Inc.; macOS is a trademark of Apple Inc. Linux is a trademark of Linus Torvalds.</p>
+  </div>
+ </div>
+</footer>
+<script>
+var d=document.documentElement;
+document.getElementById("theme-toggle").addEventListener("click",function(){
+ d.classList.toggle("dark");try{localStorage.setItem("markhor-theme",d.classList.contains("dark")?"dark":"light")}catch(e){}});
+var dr=document.getElementById("drawer"),bd=document.getElementById("drawer-backdrop"),
+    op=document.getElementById("drawer-open"),cl=document.getElementById("drawer-close"),last=null;
+function setDrawer(open){
+ dr.classList.toggle("open",open);bd.classList.toggle("open",open);
+ dr.setAttribute("aria-hidden",String(!open));op.setAttribute("aria-expanded",String(open));
+ document.body.classList.toggle("drawer-locked",open);
+ if(open){last=document.activeElement;cl.focus()}else if(last){last.focus()}}
+op.addEventListener("click",function(){setDrawer(true)});
+cl.addEventListener("click",function(){setDrawer(false)});
+bd.addEventListener("click",function(){setDrawer(false)});
+document.addEventListener("keydown",function(e){
+ if(!dr.classList.contains("open"))return;
+ if(e.key==="Escape")setDrawer(false);
+ if(e.key==="Tab"){var f=dr.querySelectorAll("a[href],button");if(!f.length)return;
+  var first=f[0],lastEl=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastEl.focus()}
+  else if(!e.shiftKey&&document.activeElement===lastEl){e.preventDefault();first.focus()}}});
+dr.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setDrawer(false)})});
+</script>
+</body></html>

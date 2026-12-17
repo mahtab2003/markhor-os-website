@@ -1,0 +1,1 @@
+{"name":"markhor-os-website","private":true,"version":"0.1.0","license":"GPL-3.0-or-later","scripts":{"build":"python3 build.py && tailwindcss -i src/input.css -o assets/site.css --minify"},"devDependencies":{"@tailwindcss/cli":"^4.3.5","tailwindcss":"^4.3.5"}}

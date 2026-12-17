@@ -1,0 +1,532 @@
+#!/usr/bin/env python3
+"""Markhor OS website generator. Plain HTML into repo root (GitHub Pages,
+dev branch, relative links). ISO facts come ONLY from data/release.json."""
+import json, pathlib, html, re
+ROOT = pathlib.Path(__file__).parent
+R = json.loads((ROOT / "data/release.json").read_text())
+GH = R["links"]["desktop_github"]; ISSUES = R["links"]["desktop_issues"]
+
+def icon(name, size=20, cls=""):
+    s = (ROOT / f"assets/icons/{name}.svg").read_text()
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S).strip()
+    s = s.replace('width="24"', f'width="{size}"').replace('height="24"', f'height="{size}"')
+    return s.replace("<svg", f'<svg aria-hidden="true" class="{cls}"', 1)
+
+NAV = [("Features","features.html","sparkles"),("Preview","preview.html","image"),
+ ("Downloads","downloads.html","download"),("Releases","releases.html","package"),
+ ("Guides","guides.html","book"),("Blog","blog.html","newspaper"),("FAQ","faq.html","help")]
+DRAWER = [("Home","index.html","home")] + NAV + [
+ ("Archives","archives.html","archive"),("Contributing","contributing.html","users"),
+ ("Donate","donate.html","heart"),("Licence & credits","licence.html","scale")]
+
+def logo(size=30):
+    return (f'<img src="assets/logo/markhor-circle.svg" alt="" width="{size}" height="{size}" class="dark:hidden">'
+            f'<img src="assets/logo/markhor-circle-white.svg" alt="" width="{size}" height="{size}" class="hidden dark:block">')
+
+def page(fname, title, desc, body, current=None):
+    cur = current or fname
+    nav = "".join(f'<a class="nav-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for t,h,_ in NAV)
+    drawer = "".join(
+      f'<a class="drawer-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>'
+      f'<span class="drawer-icon">{icon(i,18)}</span>{t}</a>' for t,h,i in DRAWER)
+    doc = f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} — Markhor OS</title>
+<meta name="description" content="{desc}">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{{var t=localStorage.getItem("markhor-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
+</head>
+<body class="bg-mbg text-mtext dark:bg-dbg dark:text-dtext antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[70] focus:m-3 focus:bg-msurface focus:px-4 focus:py-2 focus:rounded-lg dark:focus:bg-dsurface">Skip to content</a>
+<header class="glass sticky top-0 z-40 border-b border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter flex items-center gap-3" style="min-height:60px">
+  <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight text-[1.05rem] mr-auto whitespace-nowrap" aria-label="Markhor OS home">{logo()}<span>Markhor <span class="text-maccent dark:text-daccent">OS</span></span></a>
+  <nav class="hidden lg:flex items-center gap-0.5" aria-label="Main">{nav}</nav>
+  <button id="theme-toggle" type="button" class="nav-link" aria-label="Toggle light and dark mode">
+    <span class="dark:hidden">{icon("moon",19)}</span><span class="hidden dark:block">{icon("sun",19)}</span></button>
+  <a href="downloads.html" class="btn btn-primary header-dl" style="padding:8px 16px">{icon("download",16)}Download</a>
+  <button id="drawer-open" type="button" class="nav-link lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">{icon("menu",22)}</button>
+ </div>
+</header>
+<div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+ <div class="flex items-center gap-2.5" style="padding:16px 20px;border-bottom:1px solid rgb(127 127 127/.25)">
+  {logo(32)}<div class="mr-auto"><p class="font-bold leading-tight">Markhor OS</p>
+  <p class="text-xs text-msub dark:text-dsub">Debian, with the Markhor desktop</p></div>
+  <button id="drawer-close" type="button" class="nav-link" aria-label="Close menu">{icon("x",20)}</button>
+ </div>
+ <nav class="flex flex-col" style="gap:4px;padding:16px" aria-label="Menu">{drawer}</nav>
+ <div style="padding:0 16px 20px;margin-top:auto">
+  <a href="{GH}" class="btn btn-ghost w-full justify-center">{icon("external",16)}Markhor desktop on GitHub</a>
+  <p class="text-xs text-msub dark:text-dsub text-center" style="margin-top:12px">A hobby project. {R["status_label"]}.</p>
+ </div>
+</aside>
+<main id="main">{body}</main>
+<footer class="border-t border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter" style="padding-block:48px">
+  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+   <div><div class="flex items-center gap-2.5 font-bold">{logo(32)}Markhor OS</div>
+    <p class="text-sm text-msub dark:text-dsub" style="margin-top:12px;line-height:1.65">A lightweight Linux distribution based on Debian stable, with the Markhor desktop as its native desktop. Built by NXTSDEV as a hobby, with AI-assisted coding.</p></div>
+   <nav aria-label="Project"><h2 class="font-semibold text-sm">Project</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="features.html">Features</a></li><li><a class="hover:underline" href="preview.html">Preview</a></li>
+    <li><a class="hover:underline" href="releases.html">Releases</a></li><li><a class="hover:underline" href="archives.html">Archives</a></li>
+    <li><a class="hover:underline" href="blog.html">Blog</a></li></ul></nav>
+   <nav aria-label="Help"><h2 class="font-semibold text-sm">Help</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li>
+    <li><a class="hover:underline" href="faq.html">FAQ</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li>
+    <li><a class="hover:underline" href="donate.html">Donate</a></li></ul></nav>
+   <nav aria-label="Elsewhere"><h2 class="font-semibold text-sm">Elsewhere</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="{GH}">Markhor desktop (GitHub)</a></li>
+    <li><a class="hover:underline" href="{ISSUES}">Report a bug</a></li>
+    <li><a class="hover:underline" href="licence.html">Licence &amp; credits</a></li>
+    <li><a class="hover:underline" href="downloads.html">Downloads</a></li></ul></nav>
+  </div>
+  <div class="text-xs text-msub dark:text-dsub" style="margin-top:40px;padding-top:20px;border-top:1px solid rgb(127 127 127/.25);line-height:1.7">
+   <p>Markhor OS and this website are free software under the GPL-3.0. Provided <strong>without any warranty</strong>; use at your own risk — no liability is accepted for data loss or damage. Back up before installing anything.</p>
+   <p style="margin-top:8px">Based on Debian. Markhor OS is not Debian, and is not affiliated with or endorsed by the Debian Project. Not affiliated with Apple Inc.; macOS is a trademark of Apple Inc. Linux is a trademark of Linus Torvalds.</p>
+  </div>
+ </div>
+</footer>
+<script>
+var d=document.documentElement;
+document.getElementById("theme-toggle").addEventListener("click",function(){{
+ d.classList.toggle("dark");try{{localStorage.setItem("markhor-theme",d.classList.contains("dark")?"dark":"light")}}catch(e){{}}}});
+var dr=document.getElementById("drawer"),bd=document.getElementById("drawer-backdrop"),
+    op=document.getElementById("drawer-open"),cl=document.getElementById("drawer-close"),last=null;
+function setDrawer(open){{
+ dr.classList.toggle("open",open);bd.classList.toggle("open",open);
+ dr.setAttribute("aria-hidden",String(!open));op.setAttribute("aria-expanded",String(open));
+ document.body.classList.toggle("drawer-locked",open);
+ if(open){{last=document.activeElement;cl.focus()}}else if(last){{last.focus()}}}}
+op.addEventListener("click",function(){{setDrawer(true)}});
+cl.addEventListener("click",function(){{setDrawer(false)}});
+bd.addEventListener("click",function(){{setDrawer(false)}});
+document.addEventListener("keydown",function(e){{
+ if(!dr.classList.contains("open"))return;
+ if(e.key==="Escape")setDrawer(false);
+ if(e.key==="Tab"){{var f=dr.querySelectorAll("a[href],button");if(!f.length)return;
+  var first=f[0],lastEl=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){{e.preventDefault();lastEl.focus()}}
+  else if(!e.shiftKey&&document.activeElement===lastEl){{e.preventDefault();first.focus()}}}}}});
+dr.querySelectorAll("a").forEach(function(a){{a.addEventListener("click",function(){{setDrawer(false)}})}});
+</script>
+</body></html>'''
+    (ROOT / fname).write_text(doc); return fname
+
+def hero(pill, h1, lead):
+    return (f'<p class="pill">{pill}</p>'
+      f'<h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin-top:16px">{h1}</h1>'
+      f'<p class="text-msub dark:text-dsub" style="font-size:1.12rem;line-height:1.65;margin-top:16px;max-width:44rem">{lead}</p>')
+
+def card(ic, t, text, href=None):
+    inner = (f'<span class="icon-chip">{icon(ic,20)}</span><h3 class="card-heading" style="margin-top:14px">{t}</h3>'
+             f'<p class="card-text text-sm text-msub dark:text-dsub">{text}</p>')
+    if href: return f'<a class="card card-link" href="{href}">{inner}</a>'
+    return f'<div class="card">{inner}</div>'
+
+def shot(src, alt, caption):
+    return (f'<figure class="shot"><img src="assets/screenshots/{src}" alt="{alt}" loading="lazy">'
+            f'<figcaption class="shot-caption text-sm text-msub dark:text-dsub">{caption}</figcaption></figure>')
+
+def honest():
+    return f'''<div class="card card-flow">
+ <span class="icon-chip">{icon("flask",20)}</span>
+ <h3 style="font-size:1.15rem">Read this before you install anything</h3>
+ <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
+ <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
+ modesty, it is a description of a young desktop (v{R["desktop_version"]}) on a first ISO. It comes with
+ <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
+ a spare USB stick first, keep backups, and please report what breaks.</p>
+ <p><a class="btn btn-ghost" href="{ISSUES}">{icon("external",16)}Report a bug on GitHub</a></p></div>'''
+
+def status_card():
+    if R["download_url"]:
+        rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k,v in [
+          ("Version",R["version"]),("Released",R["release_date"]),("File",R["iso_filename"]),
+          ("Size",R["iso_size"]),("Architecture",R["architecture"]),
+          ("SHA-256",f'<code>{R["iso_sha256"]}</code>' if R["iso_sha256"] else None)] if v)
+        return (f'<div class="card card-flow"><p class="pill">{icon("check",14)} {R["status_label"]}</p>'
+          f'<div class="prose-m"><table>{rows}</table></div>'
+          f'<p><a class="btn btn-primary" href="{R["download_url"]}">{icon("download",16)}Download the ISO</a></p></div>')
+    return (f'<div class="card card-flow"><p class="pill">{icon("flask",14)} {R["status_label"]}</p>'
+      f'<h3 style="font-size:1.15rem">No public ISO yet</h3>'
+      f'<p class="text-msub dark:text-dsub">{R["status_detail"]}</p>'
+      f'<p class="text-msub dark:text-dsub">Planned host: {R["download_host"]}. Size, checksum and link will be '
+      f'published together, from one data file, so they can never disagree between pages.</p></div>')
+
+SHOTS = [
+ ("desktop-light.png","Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on a pastel wallpaper","The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up."),
+ ("desktop-dark-comp-off.png","Markhor desktop in dark mode with a deep blue wallpaper, dark Dock and widgets","The same desktop in dark mode, compositor off — the plain X11 path, with no black or white broken spaces."),
+ ("start-menu.png","The Markhor menu open, showing About Markhor, System Settings, Toggle Dark Mode, Lock Screen and Log Out","The Markhor menu: About, System Settings, dark mode, lock and log out."),
+ ("settings-moonlight.png","System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator","System Settings. Moonlight is the desktop search; every toggle here controls a real setting."),
+ ("lock-dark.png","Markhor lock screen in dark mode with a large clock and a password field for the demo user","The lock screen, dark. Demo user shown."),
+]
+
+# ---------- home ----------
+page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
+ "Markhor OS is a lightweight Linux distribution based on Debian stable, with the macOS-inspired Markhor desktop as its native desktop. GPL-3.0 hobby project by NXTSDEV.",
+ f'''<div class="m-sections">
+ <section style="text-align:center;padding-top:16px">
+  <div class="flex justify-center">{logo(76)}</div>
+  <p class="pill" style="margin-top:20px">{icon("flask",14)} {R["status_label"]} · Desktop v{R["desktop_version"]}</p>
+  <h1 class="font-bold tracking-tight" style="font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.05;margin-top:18px">Debian underneath.<br>Markhor on top.</h1>
+  <p class="text-msub dark:text-dsub" style="font-size:1.18rem;line-height:1.65;margin:18px auto 0;max-width:42rem">
+   Markhor OS is a lightweight Linux distribution based on Debian stable, built from a minimal base with one
+   desktop — Markhor, a macOS-inspired desktop written in Rust — set up properly from the first boot.
+   No GNOME or KDE baggage, no second desktop hiding in the image.</p>
+  <div class="flex flex-wrap justify-center" style="gap:12px;margin-top:28px">
+   <a class="btn btn-primary" href="downloads.html">{icon("download",17)}Download status</a>
+   <a class="btn btn-ghost" href="preview.html">{icon("image",17)}See it first</a>
+   <a class="btn btn-ghost" href="{GH}">{icon("external",17)}Desktop on GitHub</a></div>
+  <div class="block-top" style="max-width:62rem;margin-inline:auto">{shot(*SHOTS[0])}</div>
+ </section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">What you actually get</h2>
+  <p class="text-msub dark:text-dsub" style="margin-top:8px;max-width:44rem;line-height:1.65">Everything below is either true today or marked planned. No download counts, no testimonials, no invented numbers — this project is too young to have any, and would rather say so.</p>
+  <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">
+   {card("package","Debian stable, Debian's repos","A minimal Debian stable base built from scratch, not a stripped or remastered Debian ISO. System and application updates come from Debian's own repositories, so security updates are Debian's, on Debian's schedule.")}
+   {card("monitor","One native desktop","Markhor is the only desktop in the image: menu bar, Dock, Moonlight search, Control Hub, System Settings, widgets, lock screen. Bundled and configured during installation, not bolted on afterwards.")}
+   {card("zap","Light, but complete","Unnecessary weight is removed; a complete daily-driver set is the goal. X11 and a Rust desktop rather than a large desktop stack — we publish no memory or speed numbers until we have measured them on the real ISO.")}
+   {card("lock","LightDM, Markhor-styled","LightDM handles login, with Markhor login customisation, so the first screen you see belongs to the same design as the rest.")}
+   {card("hard-drive","Calamares installer — planned","A graphical Calamares installer is planned for the first ISO. It will be described as working on this site only after an install to a virtual disk, and a reboot into the installed system, have actually been proven.")}
+   {card("refresh","Desktop updates — planned","Markhor desktop updates via our own signed APT repository, one source line preconfigured in the ISO, is the plan. Until that repository exists and is tested, this is a plan, not a feature.")}
+  </div></section>
+ <section><div class="split-grid lg:grid-cols-2">
+  <div><h2 class="font-bold tracking-tight" style="font-size:1.8rem;line-height:1.15">Familiar shape, honest limits</h2>
+   <p class="text-msub dark:text-dsub" style="margin-top:14px;line-height:1.7">Markhor follows the macOS shape people already know — a menu bar that belongs to the focused app, a Dock that overlays windows, traffic-light window controls, a Settings app where multi-value fields open a preview with Apply and Cancel instead of changing things behind your back. It is an original implementation for Linux, not macOS, and not affiliated with Apple.</p>
+   <p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">The rules the desktop is built under carry into the distribution: no dead toggles, no black or white broken spaces, human-readable names, and permission asked only when it is genuinely required.</p>
+   <p style="margin-top:20px"><a class="btn btn-ghost" href="features.html">All features {icon("chevron-right",16)}</a></p></div>
+  {shot(*SHOTS[3])}
+ </div></section>
+ <section>{honest()}</section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Start here</h2>
+  <div class="card-grid sm:grid-cols-2 lg:grid-cols-4">
+   {card("download","Downloads","The honest status of the first ISO, and its checksum when it exists.","downloads.html")}
+   {card("book","Install guide","Write a USB stick, boot live, install, and verify what you downloaded.","guide-install.html")}
+   {card("palette","Customisation","Themes, wallpaper, Dock, icons and the Theme Editor.","guide-customisation.html")}
+   {card("terminal","Development","How the ISO is built, and how to build it yourself.","guide-development.html")}
+  </div></section>
+</div>''')
+
+# ---------- features ----------
+feats = [
+ ("package","Debian stable base","Built from a minimal Debian stable base from scratch. Not a remaster: nothing is stripped out of someone else's ISO, so what is in the image is there because it was put there."),
+ ("refresh","Debian repositories by default","Applications and security updates come from Debian. That means Debian's catalogue, Debian's signing, and no home-made package archive pretending to be a distribution."),
+ ("monitor","Markhor desktop, native","Menu bar, Dock, Moonlight search, Control Hub, notifications, widgets, screen saver, lock screen and System Settings — written in Rust for X11, v"+R["desktop_version"]+"."),
+ ("settings","Settings that do things","Appearance, wallpaper placement modes with real previews, displays, keyboard, network, Bluetooth, sound, users, disks, default apps. A toggle that controls nothing is treated as a release blocker."),
+ ("palette","Theme Editor","Colours, radii and spacing are tokens, not hard-coded values, and the Theme Editor edits them. This website uses the desktop's own tokens, which is why it looks like the desktop."),
+ ("search","Moonlight search","Applications, files and notes, and calculator conversions, with each result kind switchable in Settings."),
+ ("lock","Login and lock","LightDM with Markhor login customisation, and a Markhor lock screen. Login presets and spacing are configurable in Settings."),
+ ("layout-grid","No second desktop","No GNOME, no KDE, no fallback session taking space in the image. One desktop, set up during installation."),
+ ("shield","Plain about security","Debian's security updates, no invented hardening claims. Non-free firmware inclusion is an explicit decision, documented in the release notes, because hardware support and purity genuinely conflict."),
+ ("hard-drive","Calamares — planned","Graphical installation with Calamares is planned for the first ISO and will be claimed only once proven end to end in a virtual machine."),
+ ("cpu","64-bit x86","The first ISO targets amd64. No ARM image exists, and none is promised."),
+ ("scale","GPL-3.0","Our code and this site are GPL-3.0. Debian packages keep their own licences. See Licence & credits."),
+]
+page("features.html","Features","What Markhor OS includes: Debian stable base, Markhor desktop, LightDM, planned Calamares installer — with planned things marked planned.",
+ f'''<div class="m-sections"><section>{hero("Features","Lightweight, complete, and specific about which is which.",
+  "A distribution page usually lists adjectives. This one lists components, and marks anything not yet proven as planned. If a claim here ever stops being true, that is a bug — please report it.")}
+ <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">{''.join(card(*f) for f in feats)}</div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">What is deliberately not here</h2>
+ <div class="prose-m"><ul>
+  <li><strong>No own full package repository.</strong> Debian already does this well. Our own signed repository, when it exists, will carry the Markhor desktop only.</li>
+  <li><strong>No telemetry, no accounts, no store.</strong> Nothing in Markhor OS phones home to us. Debian's normal package downloads are between you and your Debian mirror.</li>
+  <li><strong>No AI features in the desktop.</strong> The code is AI-assisted; the running system is a desktop, not an assistant.</li>
+  <li><strong>No performance numbers.</strong> Until memory and boot time are measured on the finished ISO, in stated conditions, they do not appear here.</li>
+  <li><strong>No support contract.</strong> It is a hobby project. Bug reports are welcome; response times are not promised.</li>
+ </ul></div></section>
+ <section>{shot(*SHOTS[1])}</section><section>{honest()}</section></div>''')
+
+# ---------- preview ----------
+page("preview.html","Preview","Real screenshots of the Markhor desktop that Markhor OS ships — light and dark, Settings, menu and lock screen.",
+ f'''<div class="m-sections"><section>{hero("Preview","Real screenshots. Demo user, no mock-ups.",
+  "These are scripted proof screenshots of the actual Markhor desktop (v"+R["desktop_version"]+") that the ISO ships, taken on a test display. They are not renders and not retouched. Screenshots of the finished ISO itself — boot menu, live session, installer — will be added here once that ISO has been boot-tested; until then, this page will not fake them.")}
+ </section>
+ {''.join(f"<section>{shot(*s)}</section>" for s in SHOTS)}
+ <section>{honest()}</section></div>''')
+
+# ---------- downloads ----------
+page("downloads.html","Downloads","Download Markhor OS: honest ISO status, size, SHA-256 checksum and verification instructions.",
+ f'''<div class="m-sections"><section>{hero("Downloads","One ISO, one checksum, no theatre.",
+  "When the first ISO is published, this page carries the file, its exact size and its SHA-256 — all read from a single data file, so the home page, releases and archives can never quote different numbers.")}
+ <div class="block-top">{status_card()}</div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">The details, as they stand</h2>
+ <div class="prose-m"><table>
+  <tr><th>Base</th><td>{R["base"]}</td></tr>
+  <tr><th>Desktop</th><td>{R["desktop"]}</td></tr>
+  <tr><th>Architecture</th><td>{R["architecture"]}</td></tr>
+  <tr><th>Installer</th><td>{R["installer"]}</td></tr>
+  <tr><th>ISO size</th><td>{R["iso_size"] or "Not known yet — the ISO is still being built and tested."}</td></tr>
+  <tr><th>SHA-256</th><td>{f"<code>{R['iso_sha256']}</code>" if R["iso_sha256"] else "Published with the ISO, never before it."}</td></tr>
+  <tr><th>Host</th><td>{R["download_host"]}</td></tr>
+ </table></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Verify what you downloaded</h2>
+ <div class="prose-m"><p>An ISO is a whole operating system. Check it before you boot it — a truncated download and a tampered file look identical until you do.</p>
+ <pre><code>sha256sum markhor-os-*.iso
+# compare the output, character for character, with the SHA-256 above</code></pre>
+ <p>On Windows, <code>certutil -hashfile markhor-os.iso SHA256</code> does the same job. If the checksum differs, delete the file and download it again; do not install from it.</p>
+ <p>Then follow the <a href="guide-install.html">install guide</a>. Prefer to look around first? The live session runs without touching your disk, and a virtual machine is the safest first test of a young distribution.</p></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Known issues</h2>
+ <div class="prose-m"><ul>{''.join(f"<li>{k}</li>" for k in R["known_issues"])}</ul></div></section>
+ <section>{honest()}</section></div>''')
+
+# ---------- releases / archives ----------
+page("releases.html","Releases","Markhor OS releases and release notes, with testing stated honestly.",
+ f'''<div class="m-sections"><section>{hero("Releases","Releases, and what was actually tested.",
+  "Each release here states what was proven, where, and what was not. A virtual-machine boot is not real hardware, and this page will keep saying so.")}
+ <div class="block-top">{status_card()}</div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">How a release earns its place here</h2>
+ <div class="prose-m"><ol>
+  <li>The ISO is built from the distribution repository, from a clean checkout.</li>
+  <li>It is boot-tested in QEMU: live session, desktop, network and package tools.</li>
+  <li>The installer is run to a virtual disk, and the installed system is rebooted and logged into.</li>
+  <li>Screenshots and checksums are taken from that exact image.</li>
+  <li>Known issues are written down before the link is published, not after someone finds them.</li></ol>
+ <p>{'Proven so far for the current image: ' + '; '.join(R["tested"]) + '.' if R["tested"] else "No image has completed that list yet, which is exactly why there is no download link."}</p>
+ <p>The desktop has its own releases, separately, at <a href="{GH}">github.com/mahtab2003/Markhor</a> — currently v{R["desktop_version"]}. Markhor OS versions will not pretend to be desktop versions.</p></div></section>
+ <section>{honest()}</section></div>''')
+
+prev = R["previous_releases"]
+page("archives.html","Archives","Older Markhor OS images and checksums.",
+ f'''<div class="m-sections"><section>{hero("Archives","Old images, kept honestly.",
+  "Superseded ISOs will stay listed here with their checksums and the reason they were superseded. Unpublished and untested builds are never linked.")}
+ <div class="block-top">{''.join(f'<div class="card card-flow"><h3>{p["version"]}</h3><p class="text-msub dark:text-dsub">{p.get("note","")}</p></div>' for p in prev) if prev else
+  f'<div class="card card-flow"><span class="icon-chip">{icon("archive",20)}</span><h3 style="font-size:1.15rem">Nothing archived yet</h3><p class="text-msub dark:text-dsub">There has been no public Markhor OS release, so there is nothing to archive. This page exists so that the first release has somewhere honest to retire to, with its checksum intact.</p></div>'}
+ </div></section></div>''')
+
+def guide(fname, title, desc, lead, body_html):
+    page(fname, title, desc,
+      f'<div class="m-sections"><section>{hero("Guides", title, lead)}'
+      f'<div class="prose-m block-top">{body_html}</div></section>'
+      f'<section>{honest()}</section></div>', current="guides.html")
+
+page("guides.html","Guides","Install, getting started, customisation and development guides for Markhor OS.",
+ f'''<div class="m-sections"><section>{hero("Guides","Guides that say what happens, including the risky parts.",
+  "Written for someone who has installed Linux before, or is willing to read carefully once. Destructive steps are labelled destructive.")}
+ <div class="card-grid sm:grid-cols-2">
+  {card("hard-drive","Install Markhor OS","Verify the ISO, write a USB stick, boot live, install, first reboot. Includes the backup warning in the place where it matters.","guide-install.html")}
+  {card("monitor","Getting started","The menu bar, Dock, Moonlight, Control Hub, Settings, updates and installing software with Debian's tools.","guide-getting-started.html")}
+  {card("palette","Customisation","Light and dark, wallpaper placement, themes and the Theme Editor, icon packs, Dock behaviour, login screen.","guide-customisation.html")}
+  {card("terminal","Development: build the ISO","What the distribution is made of, how the image is built and tested, and how to reproduce it.","guide-development.html")}
+ </div></section></div>''')
+
+guide("guide-install.html","Install Markhor OS","Verify, write a USB stick, boot the live session and install Markhor OS safely.",
+ "About twenty minutes of attention, most of it before you press Install. The first ISO is still in testing, so treat this as the procedure that will apply — and check the downloads page for the real file and checksum.",
+ f'''<h2>0. Back up first</h2>
+ <p>Installing an operating system repartitions disks. Markhor OS is young, AI-assisted, and comes with no warranty and no liability. If a disk holds the only copy of something, that disk is not a test disk. A virtual machine or a spare computer is the right first install.</p>
+ <h2>1. Download and verify</h2>
+ <p>Get the ISO and its SHA-256 from the <a href="downloads.html">downloads page</a>, then:</p>
+ <pre><code>sha256sum markhor-os-*.iso</code></pre>
+ <p>Compare the whole string. A mismatch means stop.</p>
+ <h2>2. Write a USB stick</h2>
+ <p><strong>This erases the stick.</strong> Use a stick you can lose, 8 GB or larger is comfortable. On Linux, identify the device first and check it twice — writing to the wrong device destroys that device's data:</p>
+ <pre><code>lsblk                      # find the USB stick, e.g. /dev/sdX
+sudo dd if=markhor-os.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+ <p>If <code>dd</code> makes you nervous, it should: a graphical writer such as GNOME Disks, KDE ISO Image Writer or balenaEtcher does the same job with a device picker. On Windows, Rufus in DD image mode is the usual route.</p>
+ <h2>3. Boot the live session</h2>
+ <p>Restart, open your firmware boot menu (often F12, F8, Esc or Del — your machine's manual knows), and choose the USB stick. Secure Boot support is not confirmed yet; the <a href="downloads.html">downloads page</a> will state it plainly once tested, and until then you may need to turn Secure Boot off.</p>
+ <p>The live session runs entirely from the stick and memory. Check the things a virtual machine cannot prove for us: display resolution, Wi-Fi, sound, suspend, trackpad. If something is broken live, it will be broken installed — please <a href="{ISSUES}">report it</a> with your hardware model.</p>
+ <h2>4. Install</h2>
+ <p>The planned installer is Calamares. It asks for language, keyboard, location, disk, and your user. Two decisions deserve real attention:</p>
+ <ul><li><strong>Disk and partitioning.</strong> Erase-disk is exactly what it says. For dual boot, shrink the existing system from inside that system first, and keep its recovery media.</li>
+ <li><strong>Your password.</strong> It is also your administrator password via sudo. There is no account with us and no recovery service; if you lose it, you recover it locally or reinstall.</li></ul>
+ <h2>5. First boot</h2>
+ <pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></pre>
+ <p>Then read <a href="guide-getting-started.html">Getting started</a>. If the installed system does not boot, the live stick still does — your data is reachable from there, which is another reason to keep it.</p>''')
+
+guide("guide-getting-started.html","Getting started","The Markhor desktop in Markhor OS: menu bar, Dock, Moonlight, Settings, updates and software.",
+ "If you have used macOS, the shape will be familiar. Underneath it is Debian, and nothing hides that from you when you want it.",
+ f'''<h2>The desktop, briefly</h2>
+ <ul><li><strong>Menu bar</strong> — the top bar belongs to the focused application, with the Markhor menu at the left: About, System Settings, dark mode, lock, log out.</li>
+ <li><strong>Dock</strong> — overlays windows rather than reserving a band, so a maximised app uses the whole screen. Size, position, magnification and auto-hide live in Settings, Desktop &amp; Dock.</li>
+ <li><strong>Moonlight</strong> — desktop search for applications, files and notes, plus calculator conversions. Each result kind can be switched off in Settings.</li>
+ <li><strong>Control Hub</strong> — Wi-Fi, Bluetooth, sound and brightness in one place.</li>
+ <li><strong>System Settings</strong> — every control is wired to a real setting. Multi-value fields open a preview with Apply and Cancel.</li>
+ <li><strong>Widgets</strong> — clock and calendar on the desktop, in the same tokens as everything else.</li></ul>
+ <h2>Software and updates</h2>
+ <p>Markhor OS uses Debian's repositories, so Debian's tools are the tools:</p>
+ <pre><code>sudo apt update
+sudo apt full-upgrade
+apt search &lt;name&gt;
+sudo apt install &lt;package&gt;</code></pre>
+ <p>Anything in Debian stable is available. Installing another whole desktop environment is possible — it is your computer — but it is not what this distribution tests, and login and theming may stop agreeing with each other.</p>
+ <h2>Files, terminal, and the honest edges</h2>
+ <p>Markhor ships its own applications where they exist and sensible Debian ones where they do not yet. Young software has edges: some Settings panes are deeper than others, hardware paths that were only ever tested in a virtual machine may surprise you, and GTK and Qt applications are themed rather than rewritten. The <a href="faq.html">FAQ</a> and the known issues on the <a href="downloads.html">downloads page</a> keep the current list.</p>
+ <h2>When something breaks</h2>
+ <p>Note what you did, what you expected, and what happened; a screenshot helps more than an adjective. Then <a href="{ISSUES}">open an issue</a>. That loop — a real person, on real hardware, saying exactly what is wrong — is how this desktop got to v{R["desktop_version"]}.</p>''')
+
+guide("guide-customisation.html","Customisation","Themes, wallpaper, Dock, icons and the Theme Editor in Markhor OS.",
+ "Nothing visual is hard-coded on purpose. Colours, radii and spacing are tokens, and the desktop gives you the editor for them.",
+ '''<h2>Light and dark</h2>
+ <p>Toggle Dark Mode in the Markhor menu, or set appearance properly in Settings. The desktop, widgets, lock screen and themed applications follow together; a surface left white in dark mode is a bug, not a style.</p>
+ <h2>Wallpaper</h2>
+ <p>Settings, Wallpaper: pick from the bundled wallpapers or your own files through the file-selection panel, with placement modes — fill, fit, stretch, centre, tile — previewed before you apply. Apply and Cancel mean what they say.</p>
+ <h2>Themes and the Theme Editor</h2>
+ <p>Themes are token files: background, surface, text, secondary text, accent, border, card and window radii, Dock and widget radii, the spacing scale, surface alpha for frosted glass, traffic-light colours. The Theme Editor edits those tokens with a preview, so a theme is a file you can keep, share and version — not a pile of clicks you cannot reproduce.</p>
+ <p>This website is built from the desktop's own light and dark tokens, with one documented deviation: light secondary text is darkened slightly for web contrast. That is the level of sameness the tokens are for.</p>
+ <h2>Icons, cursor, Dock, login</h2>
+ <ul><li><strong>Icon packs</strong> — the pack's icons win over custom renders, mapped per pack, with no letter-only placeholders.</li>
+ <li><strong>Dock</strong> — icon size, magnification, position, auto-hide and its delay, running and recent apps, hot corners.</li>
+ <li><strong>Menu bar and Control Hub</strong> — what shows, and where.</li>
+ <li><strong>Login screen</strong> — presets, spacing and box position, previewed in Settings.</li>
+ <li><strong>Motion</strong> — animation settings, including turning it down. Reduced motion is a real setting, not a suggestion.</li></ul>
+ <h2>Keep your changes</h2>
+ <p>Configuration lives in your home directory in readable files. Back that directory up and your desktop is reproducible on the next install — which, with a young distribution, is a genuinely useful property.</p>''')
+
+guide("guide-development.html","Development: build the ISO","How Markhor OS is built from a minimal Debian stable base, tested in QEMU, and reproduced.",
+ "A distribution you cannot rebuild is a download, not free software in any useful sense. This is what the image is made of and how it is proven.",
+ f'''<h2>What it is made of</h2>
+ <ul><li><strong>Base:</strong> {R["base"]}.</li>
+ <li><strong>Desktop:</strong> {R["desktop"]}, Rust, X11, from <a href="{GH}">github.com/mahtab2003/Markhor</a>.</li>
+ <li><strong>Login:</strong> LightDM with Markhor login customisation.</li>
+ <li><strong>Installer:</strong> {R["installer"]}.</li>
+ <li><strong>Repositories:</strong> Debian's, by default. A signed repository carrying only the Markhor desktop is planned.</li>
+ <li><strong>Architecture:</strong> {R["architecture"]}.</li></ul>
+ <h2>Principles the build follows</h2>
+ <ul><li>Build minimal from scratch; never strip or remaster a Debian ISO.</li>
+ <li>One desktop. If a package drags in a second desktop stack, that is a decision to argue about, not an accident to ship.</li>
+ <li>No dead toggles and no broken spaces — the desktop's rules apply to the image.</li>
+ <li>Demo users in screenshots and test images, never a real person's account.</li>
+ <li>Non-free firmware is an explicit, documented, reversible decision, because Wi-Fi that works and a purely free image are both real values.</li></ul>
+ <h2>Building it</h2>
+ <p>The distribution repository is not public yet — the repository has to be created by the project owner first, and this page will link it the day it exists rather than linking a guess. The shape of the build, so you can judge it before then:</p>
+ <pre><code># on a Debian or Ubuntu host with the live-image tooling installed
+git clone &lt;distribution repository&gt;   # link published here when public
+cd markhor-os
+# read README.md first: base, package list, firmware decision, known limits
+./build.sh          # exact entry point is documented in that repository</code></pre>
+ <p>Expect to need several gigabytes of free disk, root or fakeroot for the image assembly, and patience: a from-scratch base downloads a lot of Debian. We will not publish build times or image sizes here until they are measured on the finished build.</p>
+ <h2>Testing it</h2>
+ <pre><code>qemu-system-x86_64 -m 4096 -smp 4 -cdrom markhor-os.iso \\
+  -drive file=test-disk.qcow2,format=qcow2,if=virtio</code></pre>
+ <p>Our own gate is: live boot (UEFI and BIOS where possible), desktop session, installer to a virtual disk, reboot into the installed system, login, network and apt, Markhor applications and Settings, screenshots from that exact image. QEMU is not real hardware — firmware, Wi-Fi and GPUs stay unproven until a person boots it on a real machine and says what happened.</p>
+ <h2>This website</h2>
+ <p>Static HTML generated by a Python script, Tailwind CSS compiled at build time, no framework, no CDN, no tracking. Every ISO fact on every page comes from one data file, <code>data/release.json</code>, so a checksum cannot be right on one page and stale on another. GPL-3.0, like the rest.</p>''')
+
+# ---------- blog ----------
+page("blog.html","Blog","Markhor OS development notes.",
+ f'''<div class="m-sections"><section>{hero("Blog","Development notes, written when there is something to say.",
+  "No schedule, no filler, no announcement of things that have not happened.")}
+ <div class="card-grid sm:grid-cols-2">
+  <a class="card card-link" href="blog-introducing-markhor-os.html">
+   <p class="pill">17 December 2026</p>
+   <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">Introducing Markhor OS</h3>
+   <p class="card-text text-sm text-msub dark:text-dsub">The desktop reached 0.1, so the distribution it was always meant to live in is being built: Debian stable, one desktop, and a first ISO that is in testing rather than in a download button.</p></a>
+ </div></section></div>''')
+
+page("blog-introducing-markhor-os.html","Introducing Markhor OS",
+ "Why Markhor OS exists, what it is made of, and what is not true yet.",
+ f'''<div class="m-sections"><section>
+ <p class="pill">17 December 2026 · NXTSDEV</p>
+ <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-top:16px">Introducing Markhor OS</h1>
+ <div class="prose-m block-top">
+ <p>Markhor began as a desktop: a macOS-inspired environment for Linux, written in Rust for X11, built under a few stubborn rules. No dead toggles. No black or white broken spaces. Settings that are real controls, with previews and Apply and Cancel, not read-only labels. Human-readable names. Permission asked only when it is genuinely required. It reached v0.1, then v{R["desktop_version"]}, and it lives at <a href="{GH}">github.com/mahtab2003/Markhor</a>.</p>
+ <p>A desktop you install on top of someone else's distribution is always a guest. The login screen belongs to another project, a second desktop sits in the image taking space, and the first boot is somebody else's idea of a first boot. So the next step was always a distribution of its own — and the owner decision was that it would start only after the desktop's 0.1 release. That has happened, so this has started.</p>
+ <h2>What Markhor OS is</h2>
+ <p>A lightweight Linux distribution based on Debian stable, built from a minimal base from scratch rather than stripped out of a Debian ISO. Markhor is the only desktop, bundled and set up during installation. LightDM handles login, with Markhor customisation. Debian's own repositories provide the system and applications, because Debian does that better than a hobby project ever will, and pretending otherwise would be the first lie of many.</p>
+ <p>Planned, and labelled planned until proven: a Calamares graphical installer, and our own signed APT repository carrying Markhor desktop updates, preconfigured with one source line.</p>
+ <h2>What is not true yet</h2>
+ <p>There is no public ISO. The first image is being built and boot-tested in a virtual machine: live session, installer to a virtual disk, reboot, login, network, apt, Settings. Until that list is actually done, the <a href="downloads.html">downloads page</a> says so, with no size, no checksum and no button — because a download page for a file that does not exist is how projects teach people not to trust them.</p>
+ <p>Also not true yet: real-hardware testing, confirmed Secure Boot support, performance numbers, users, testimonials. If you see any of those claimed for Markhor OS anywhere, it did not come from us.</p>
+ <h2>The name</h2>
+ <p>Markhor, after the wild goat with the corkscrew horns — the desktop's name, and now the distribution's. "Mark OS" was considered and rejected: the name is already used by other software projects, including another Linux-related one, and confusion is a bad foundation. For the record, there was a dormant pre-alpha "Markhor Linux" in 2021 and NixOS 20.03 was codenamed Markhor; this project is neither, and a web search is not a legal trademark clearance.</p>
+ <h2>The honest paragraph</h2>
+ <p>This is a hobby project by NXTSDEV, written with AI-assisted coding, directed and tested by a human who re-tests everything himself and says plainly when it is wrong. Errors are expected. It is GPL-3.0, with no warranty and no liability. Try it in a virtual machine first, keep backups, and report what breaks — that loop is the entire quality process, and it works better than it sounds.</p>
+ <p>When there is a tested ISO, this site will have its size, its SHA-256 and its known issues, all from one data file. Until then: <a href="preview.html">look at the desktop</a>, read the <a href="guides.html">guides</a>, and hold us to this page.</p>
+ </div></section><section>{honest()}</section></div>''', current="blog.html")
+
+# ---------- contributing / donate / faq / licence / 404 ----------
+page("contributing.html","Contributing","How to help Markhor OS: test on real hardware, report bugs precisely, code, themes, docs.",
+ f'''<div class="m-sections"><section>{hero("Contributing","The most useful contribution is a precise bug report.",
+  "A young distribution does not need cheerleaders. It needs people who boot it on hardware we do not own and say exactly what happened.")}
+ <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">
+  {card("cpu","Test on real hardware","Firmware, Wi-Fi, GPU, suspend, trackpad, sound. A virtual machine proves none of these, and we will keep saying so until people like you have.")}
+  {card("file-text","Report precisely","Hardware model, what you did, what you expected, what happened, a screenshot. 'Looks broken' is a mood; 'Dock reserves a band at 1366x768, compositor off' is a fix.")}
+  {card("terminal","Code","The desktop is Rust and public on GitHub. The distribution repository will be linked here when the owner has created it — not before.")}
+  {card("palette","Themes and wallpapers","Themes are token files. A good theme with measured contrast in light and dark is a real contribution.")}
+  {card("book","Documentation","If a guide here confused you, that is a documentation bug with a known reproduction: you. Tell us where you stopped.")}
+  {card("globe","Translation","Human-readable names are a project rule. Translations that keep that rule are welcome as the desktop's language support matures.")}
+ </div></section>
+ <section><div class="prose-m"><h2>House rules</h2><ul>
+  <li>Claims need proof: a test, a screenshot, a measurement. Fixture success is not live proof.</li>
+  <li>No dead toggles, no broken spaces, no hard-coded values where a token belongs.</li>
+  <li>AI-assisted code is normal here and must be reviewed and tested like any other code — more carefully, if anything.</li>
+  <li>All repositories work on the <code>dev</code> branch.</li>
+  <li>Demo users in screenshots. Never a real person's name, account or photo.</li></ul>
+  <p>Start at <a href="{ISSUES}">the desktop issue tracker</a>. There is no CLA, no foundation and no swag; there is a GPL-3.0 licence and a changelog that will credit you.</p></div></section></div>''')
+
+page("donate.html","Donate","Support Markhor OS — donation links are not set up yet, and this page will not invent them.",
+ f'''<div class="m-sections"><section>{hero("Donate","Thank you. There is nowhere to send money yet.",
+  "Donation links are the project owner's to supply, and none have been set up. This page exists so that when they are, they appear in one place — and so that nobody is ever sent to a link we invented to make a page look finished.")}
+ <div class="block-top"><div class="card card-flow">
+  <span class="icon-chip">{icon("heart",20)}</span>
+  <h3 style="font-size:1.15rem">Links coming</h3>
+  <p class="text-msub dark:text-dsub">{'Donation options: ' + ', '.join(R["donate_links"]) if R["donate_links"] else "No donation provider, account or link exists for Markhor OS today. If you find one claiming to be us, it is not us. When the owner sets one up, it will be listed here and nowhere else first."}</p>
+ </div></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">What helps more than money right now</h2>
+ <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">
+  {card("cpu","A hardware report","One careful report from a real laptop is worth more than a donation at this stage.","contributing.html")}
+  {card("users","An honest review","Say what is good and what is broken. Both halves, please — praise alone does not fix a Dock.")}
+  {card("package","Support Debian","Markhor OS is mostly Debian. The Debian Project's own donation page is the right place to fund the base this stands on.")}
+ </div>
+ <div class="prose-m block-top"><p>Markhor OS will stay free software under the GPL-3.0 either way. There is no paid edition, no feature held back, and no plan for one. Donations, when they exist, will buy time and test hardware — not access.</p></div>
+ </section></div>''')
+
+FAQS = [
+ ("Is there a download yet?", f"No. {R['status_detail']} The <a href='downloads.html'>downloads page</a> is the only place the link will appear first."),
+ ("Is Markhor OS Debian?", "No. It is based on Debian stable and uses Debian's repositories, and it is not Debian, nor affiliated with or endorsed by the Debian Project. Debian's name and logo are theirs; the markhor is ours."),
+ ("Is it macOS? Will my Mac apps run?", "No, and no. Markhor is an original, macOS-inspired desktop for Linux. It is not affiliated with Apple, contains no Apple code or artwork, and runs Linux applications from Debian."),
+ ("Why X11 and not Wayland?", "Because the desktop is written for X11 and works there today, including with the compositor off. A Wayland port is not promised and has no date. Honest scope beats a roadmap graphic."),
+ ("How light is it, in numbers?", "Unmeasured, so unpublished. When the finished ISO exists, memory and boot time will be measured in stated conditions and printed with those conditions — not before."),
+ ("What hardware do I need?", "64-bit x86 (amd64). Beyond that, no minimum specification is claimed until the ISO has been tested enough to state one honestly. Test in a virtual machine first."),
+ ("Does Wi-Fi work? What about non-free firmware?", "Unproven on real hardware. Non-free firmware inclusion is an explicit, documented decision in the release notes, because working Wi-Fi and a purely free image genuinely conflict. Check the release you download."),
+ ("Secure Boot?", "Not confirmed yet. The downloads page will state it plainly once tested; until then you may need to turn Secure Boot off."),
+ ("Who writes this? Is it AI?", "NXTSDEV, as a hobby, with AI-assisted coding — directed, reviewed and re-tested by a human who rejects work that fails his own tests. The running system contains no AI assistant and no telemetry."),
+ ("What does no warranty mean in practice?", "GPL-3.0, provided as-is. If it eats a partition, that is genuinely awful and genuinely not compensable. Backups, a virtual machine first, and a spare disk are the whole safety story."),
+ ("Can I install the desktop without the distribution?", f"Yes — that came first. The Markhor desktop is at <a href='{GH}'>github.com/mahtab2003/Markhor</a>, currently v{R['desktop_version']}, and has its own website and releases."),
+ ("Where is the distribution source?", "In local git until the project owner creates the public repository. This site will link it the day it exists. A link to a repository that does not exist yet would be decoration."),
+ ("How do I get support?", f"There is no support desk. <a href='{ISSUES}'>GitHub issues</a> is the channel, and a precise report gets the best response a hobby project can give."),
+]
+page("faq.html","FAQ","Honest answers about Markhor OS: downloads, Debian, hardware, AI-assisted coding, warranty.",
+ f'''<div class="m-sections"><section>{hero("FAQ","Questions, answered without marketing.",
+  "Several answers are 'not yet' or 'unmeasured'. Those are the true ones.")}
+ <div style="display:grid;gap:16px;margin-top:32px">
+ {''.join(f'<details class="card faq"><summary>{q}<span class="faq-chev">{icon("chevron-right",18)}</span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">{a}</p></details>' for q,a in FAQS)}
+ </div></section><section>{honest()}</section></div>''')
+
+page("licence.html","Licence & credits","GPL-3.0 for Markhor OS code and site; Debian packages keep their own licences; trademark honesty.",
+ f'''<div class="m-sections"><section>{hero("Licence &amp; credits","Free software, with the boundaries drawn properly.",
+  "Our work is GPL-3.0. Other people's work stays other people's, under their licences, and this page says which is which.")}
+ <div class="prose-m block-top">
+ <h2>Ours: GPL-3.0</h2>
+ <p>The Markhor desktop, the Markhor OS distribution code and configuration, this website, the Markhor logo, wallpapers and screenshots are free software under the <strong>GNU General Public License, version 3</strong> (GPL-3.0, desktop artwork GPL-3.0-or-later), © NXTSDEV. You may use, study, share and modify them under that licence; the full text is in the <code>LICENSE</code> file in each repository.</p>
+ <p>The GPL also carries the warranty position, and we mean it: <strong>no warranty, no liability</strong>, to the extent permitted by law.</p>
+ <h2>Debian and the packages in the image</h2>
+ <p>Debian packages keep their own licences — GPL, LGPL, BSD, MIT, Apache and others — with copyright files in <code>/usr/share/doc/</code> on an installed system. Nothing in Markhor OS relicenses them. Any non-free firmware included in a given image is under its vendor's terms and is documented in that release's notes.</p>
+ <h2>Components</h2>
+ <ul><li><strong>Debian</strong> — the base system and repositories. Debian is a trademark of Software in the Public Interest, Inc.</li>
+ <li><strong>Linux kernel</strong> — GPL-2.0 with the syscall exception. Linux is a trademark of Linus Torvalds.</li>
+ <li><strong>LightDM</strong>, <strong>Calamares</strong> (planned installer), <strong>X.Org</strong> — under their respective free licences.</li>
+ <li><strong>Inter</strong> typeface — SIL Open Font License.</li>
+ <li><strong>Icons on this site</strong> — a Lucide subset (ISC) plus matching original stroke icons.</li>
+ <li><strong>Tailwind CSS</strong> — MIT, build time only; no CDN, no tracking.</li></ul>
+ <h2>Trademarks and affiliation</h2>
+ <p>Based on Debian. Markhor OS is not Debian and is not affiliated with or endorsed by the Debian Project. Markhor is macOS-inspired in shape only: not affiliated with Apple Inc., no Apple code, artwork or logos. macOS is a trademark of Apple Inc.</p>
+ <h2>Privacy</h2>
+ <p>This website is static files. No analytics, no cookies, no accounts, no forms. Your light/dark choice is stored in your own browser and sent nowhere. Markhor OS itself contains no telemetry to us; package downloads go to your Debian mirror under Debian's policies.</p>
+ </div></section></div>''')
+
+page("404.html","Page not found","That page does not exist on the Markhor OS site.",
+ f'''<div class="m-sections"><section style="text-align:center;padding-block:40px">
+  <div class="flex justify-center">{logo(72)}</div>
+  <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);margin-top:20px">This trail ends here.</h1>
+  <p class="text-msub dark:text-dsub" style="margin:14px auto 0;max-width:32rem;line-height:1.65">The page you asked for does not exist — possibly it never did, which on a young project is the likeliest explanation.</p>
+  <div class="flex flex-wrap justify-center" style="gap:12px;margin-top:26px">
+   <a class="btn btn-primary" href="index.html">{icon("home",16)}Home</a>
+   <a class="btn btn-ghost" href="downloads.html">{icon("download",16)}Downloads</a>
+   <a class="btn btn-ghost" href="guides.html">{icon("book",16)}Guides</a></div>
+ </section></div>''')
+
+print("built", len(list(ROOT.glob('*.html'))), "pages")

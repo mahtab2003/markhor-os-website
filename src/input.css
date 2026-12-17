@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@source "../*.html";
+/* Design tokens copied from Markhor itself:
+   assets/themes/markhor-light.toml + markhor-dark.toml in the desktop repo.
+   Light: bg #f5f5f7 surface #fcfcfd text #1d1d1f secondary #6e6e73
+          accent #0071e3 border #d2d2d7
+   Dark:  bg #1e1e1e surface #2c2c2e text #f5f5f7 secondary #a1a1a6
+          accent #0a84ff border #48484a
+   Metrics: card_radius 12, window_radius 12, dock_radius 18, widget_radius 20,
+   radius_xl 14, spacing 4/8/12/16/24, surface_alpha .72, shadow 0 10 28/.38,
+   traffic #ff5f57 #febc2e #28c840, Inter, line_height 1.35 (body relaxed for web). */
+@theme{
+ --color-mbg:#f5f5f7; --color-msurface:#fcfcfd; --color-mtext:#1d1d1f;
+ --color-msub:#5f5f66; --color-maccent:#0071e3; --color-mborder:#d2d2d7;
+ --color-dbg:#1e1e1e; --color-dsurface:#2c2c2e; --color-dtext:#f5f5f7;
+ --color-dsub:#a1a1a6; --color-daccent:#0a84ff; --color-dborder:#48484a;
+ --color-close:#ff5f57; --color-min:#febc2e; --color-max:#28c840;
+ --radius-card:12px; --radius-dock:18px; --radius-widget:20px; --radius-xl2:14px;
+ --font-sans:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --shadow-window:0 10px 28px rgb(0 0 0/.28);
+ --shadow-card:0 2px 12px rgb(0 0 0/.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-sans)}
+:focus-visible{outline:2px solid #0071e3;outline-offset:2px;border-radius:6px}
+.dark :focus-visible{outline-color:#0a84ff}
+.glass{background:rgb(252 252 253/.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+.dark .glass{background:rgb(44 44 46/.72)}
+.prose-m h2{font-size:1.55rem;font-weight:700;letter-spacing:-.02em;margin:2.2rem 0 .7rem}
+.prose-m h3{font-size:1.12rem;font-weight:650;margin:1.6rem 0 .5rem}
+.prose-m p,.prose-m li{line-height:1.7}
+.prose-m p{margin:.7rem 0}
+.prose-m ul{list-style:disc;padding-left:1.4rem;margin:.7rem 0}
+.prose-m ol{list-style:decimal;padding-left:1.4rem;margin:.7rem 0}
+.prose-m li{margin:.35rem 0}
+.prose-m a:not([class]){color:#0060c9;text-decoration:underline;text-underline-offset:2px}
+.dark .prose-m a:not([class]){color:#4da3ff}
+.prose-m code{font-size:.88em;background:rgb(127 127 127/.16);padding:.12em .38em;border-radius:6px;overflow-wrap:anywhere}
+.prose-m pre{background:#1d1d1f;color:#f5f5f7;border-radius:12px;padding:1rem 1.15rem;overflow-x:auto;margin:1rem 0;font-size:.86rem;line-height:1.6}
+.dark .prose-m pre{background:#111113;border:1px solid #48484a}
+.prose-m pre code{background:none;padding:0}
+.prose-m table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.92rem;display:block;overflow-x:auto}
+.prose-m th,.prose-m td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid rgb(127 127 127/.3);vertical-align:top}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---- Shared spacing system (the design kit; every page, no exceptions) ----
+   Markhor desktop spacing scale 4/8/12/16/24 (markhor-light/dark.toml).
+   ONE card padding, ONE card-grid gap, ONE heading-to-content gap, ONE
+   section gap. Do not reintroduce p-5/p-6/p-10, gap-4/gap-6, mt-6/8/10 or
+   py-14 on cards, grids or sections in build.py - use these classes.
+   Why this exists (2026-12-17): donate cards rendered looser than home cards
+   although both came from card(). The donate grid sits inside .prose-m and
+   "not-prose" was a dead class (no typography plugin here), so prose rules
+   inflated the card h3 to 17.92px with 25.6/8px margins and the paragraph to
+   11.2/11.2px, against 16px/0 and 6/0 on home. The .card reset below, which
+   comes after .prose-m, is what stops that ever happening again: a card looks
+   the same inside prose as outside it.
+   Documented non-cards: the screenshot window chrome (radius 12 = the desktop
+   window radius; its caption still insets by --card-pad), the text/image split
+   (.split-grid, --block-gap), header/nav/button internals, the hero top pad. */
+:root{
+ --space-xs:4px; --space-sm:8px; --space-md:12px; --space-lg:16px; --space-xl:24px;
+ --card-pad:var(--space-xl);
+ --card-gap:var(--space-lg);
+ --block-gap:32px;
+ --section-gap:48px;
+ --gutter:var(--space-lg);
+ --shell:72rem;      /* ONE page shell, every page, header and footer too */
+ --prose:48rem;      /* readable line length inside that shell */
+}
+@media (min-width:640px){:root{--section-gap:64px; --gutter:var(--space-xl)}}
+.m-page{margin-inline:auto;padding:var(--section-gap) var(--gutter)}
+.m-gutter{padding-inline:var(--gutter)}
+.m-sections{display:flex;flex-direction:column;gap:var(--section-gap);margin-inline:auto;padding:var(--section-gap) var(--gutter)}
+.block-top{margin-top:var(--block-gap)}
+.card-grid{display:grid;gap:var(--card-gap);margin-top:var(--block-gap)}
+.split-grid{display:grid;gap:var(--block-gap);align-items:center}
+.card{display:block;border:1px solid var(--color-mborder);background:var(--color-msurface);
+ border-radius:var(--radius-widget);box-shadow:var(--shadow-card);padding:var(--card-pad)}
+.dark .card{border-color:var(--color-dborder);background:var(--color-dsurface)}
+.card-media{padding:0;overflow:hidden}
+.card-body{padding:var(--card-pad)}
+.card-link{transition:transform .15s ease}
+.card-link:hover{transform:translateY(-2px)}
+.card :is(h2,h3,p,ul,ol,li){margin:0}
+.card h3{font-size:1rem;font-weight:600;letter-spacing:normal;line-height:1.5}
+.card :is(p,li){line-height:1.625}
+.card .card-heading{margin-top:var(--space-xs)}
+.card .card-text{margin-top:var(--space-sm)}
+.card .card-lead{margin-top:var(--space-md)}
+.card .card-note{margin-top:var(--space-lg)}
+.card.card-flow>*+*{margin-top:var(--space-md)}
+.shot-caption{padding:var(--space-md) var(--card-pad)}
+
+/* One shell: home, donate, guides, FAQ, legal - same left and right edges.
+   Only running text is narrower, for line length; headings, cards, grids,
+   tables and code blocks use the full shell. */
+.m-page,.m-sections,.m-shell{max-width:var(--shell)}
+.m-shell{margin-inline:auto}
+.prose-m>:is(p,ul,ol){max-width:var(--prose)}
+.card.card-flow p{max-width:var(--prose)}
+/* Mobile off-canvas drawer (below lg; desktop keeps the menu bar) */
+.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.42);
+ -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+ opacity:0;pointer-events:none;transition:opacity .25s ease}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(20.5rem,88vw);
+ display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+ background:rgb(252 252 253/.88);-webkit-backdrop-filter:blur(24px) saturate(1.6);
+ backdrop-filter:blur(24px) saturate(1.6);
+ border-left:1px solid var(--color-mborder);box-shadow:-12px 0 40px rgb(0 0 0/.22);
+ transform:translateX(105%);visibility:hidden;
+ transition:transform .3s cubic-bezier(.32,.72,.24,1),visibility 0s .3s}
+.dark .drawer{background:rgb(44 44 46/.88);border-left-color:var(--color-dborder)}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,.24,1)}
+.drawer-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);
+ border-radius:var(--radius-card);font-weight:550}
+.drawer-link:hover{background:rgb(0 0 0/.05)}
+.dark .drawer-link:hover{background:rgb(255 255 255/.08)}
+.drawer-link[aria-current="page"]{background:rgb(0 113 227/.12);color:#0060c9}
+.dark .drawer-link[aria-current="page"]{background:rgb(10 132 255/.18);color:#4da3ff}
+.drawer-icon{display:inline-flex;flex:none;padding:7px;border-radius:9px;
+ background:rgb(0 113 227/.10);color:var(--color-maccent)}
+.dark .drawer-icon{background:rgb(10 132 255/.16);color:var(--color-daccent)}
+body.drawer-locked{overflow:hidden}
+@media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
+.card .card-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);list-style:disc;padding-left:1.25rem}
+
+/* Markhor OS additions — same tokens/shell/spacing as the desktop site */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:.95rem;transition:transform .15s ease,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:#0060c9;color:#fff}.btn-primary:hover{background:#0071e3}
+.dark .btn-primary{background:#0060c9;color:#fff} /* not #0a84ff: white on it is 3.65:1 */
+.btn-ghost{border:1px solid var(--color-mborder);background:var(--color-msurface);color:var(--color-mtext)}
+.dark .btn-ghost{border-color:var(--color-dborder);background:var(--color-dsurface);color:var(--color-dtext)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:.8rem;font-weight:600;background:rgb(0 113 227/.10);color:#0060c9}
+.dark .pill{background:rgb(10 132 255/.16);color:#4da3ff}
+.icon-chip{display:inline-flex;padding:10px;border-radius:12px;background:rgb(0 113 227/.10);color:#0060c9}
+.dark .icon-chip{background:rgb(10 132 255/.16);color:#4da3ff}
+.shot{border:1px solid var(--color-mborder);border-radius:12px;overflow:hidden;background:var(--color-msurface);box-shadow:var(--shadow-window)}
+.dark .shot{border-color:var(--color-dborder);background:var(--color-dsurface)}
+.shot img{display:block;width:100%;height:auto}
+.nav-link{padding:8px 11px;border-radius:9px;font-size:.92rem;font-weight:550;white-space:nowrap}
+.nav-link:hover{background:rgb(0 0 0/.05)}.dark .nav-link:hover{background:rgb(255 255 255/.08)}
+.nav-link[aria-current="page"]{color:#0060c9}.dark .nav-link[aria-current="page"]{color:#4da3ff}
+details.faq summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq[open ] .faq-chev{transform:rotate(90deg)}
+.faq-chev{transition:transform .2s;flex:none}
+
+.header-dl{display:none}
+@media (min-width:640px){.header-dl{display:inline-flex}}
+.prose-m table{display:table;width:100%}
+.prose-m th{width:11rem}
+@media (max-width:640px){.prose-m table{display:block;overflow-x:auto}.prose-m th{width:auto}}
