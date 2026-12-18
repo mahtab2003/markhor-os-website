@@ -9,16 +9,17 @@
  "donate_links": [],
  "download_host": "Google Drive",
  "download_url": "https://drive.google.com/file/d/1znqT5rm_mw5d5xyzTxUe9BMQp9R86IAP/view?usp=drivesdk",
- "installer": "Calamares, branded, offline; partitioning and unpacking proven in QEMU, install completion not yet proven (see known issues)",
+ "installer": "Calamares, branded, offline; full UEFI install completed in QEMU on 18 December 2026, installed system booted and logged in (see known issues for what is still unproven)",
  "iso_filename": "markhor-os-0.1-amd64.iso",
  "iso_sha256": "e3d707dad4516640d93c89b2744cfb2eeb88bc199eb4db45ce4fd7a4274242c1",
  "iso_sha512": null,
  "iso_size": "1,633,857,536 bytes (1.52 GiB)",
  "known_issues": [
-  "Install completion and first boot of the installed system are NOT proven: the emulated install was interrupted by a build-sandbox restart at about 38%. Bootloader and installed login are untested end to end.",
+  "BIOS-mode install is not proven (BIOS live boot only), and neither is a virtio-blk install target; the completed install was UEFI to a SATA disk in QEMU.",
   "No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.",
-  "Secure Boot must be off to boot the ISO (unsigned live GRUB). The installed system gets Debian signed shim and GRUB.",
-  "apt over the internet was not proven from the live session (the test sandbox has no direct guest egress); Debian repositories are configured by default.",
+  "Secure Boot must be off (unsigned live GRUB), by design.",
+  "apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.",
+  "The installed LightDM greeter asks for the username to be typed (no pre-selected user) and shows \"en_US.utf8\" in its top bar.",
   "Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.",
   "Markhor is a young desktop (v0.1.2). Expect rough edges, missing pieces and bugs."
  ],
@@ -26,20 +27,20 @@
   "_note": "Desktop website GitHub Pages URL was not verified in the desktop site README on 2026-12-17, so the site links the GitHub repo. Add desktop_website here once verified.",
   "desktop_github": "https://github.com/mahtab2003/Markhor",
   "desktop_issues": "https://github.com/mahtab2003/Markhor/issues",
-  "os_github": null,
-  "os_website_github": null
+  "os_github": "https://github.com/mahtab2003/MarkhorOS",
+  "os_website_github": "https://github.com/mahtab2003/markhor-os-website"
  },
  "previous_releases": [],
  "release_date": "2026-12-17",
  "status": "tested-iso",
- "status_detail": "Markhor OS 0.1 ISO is built and boot-tested in QEMU (BIOS and UEFI live desktop, Calamares partitioning and unpacking). Install completion and real hardware are not proven yet. Hosted on Google Drive; if the link asks for access, sharing has not been opened by the owner yet.",
- "status_label": "0.1 ISO built and VM-tested",
+ "status_detail": "Markhor OS 0.1 ISO is built and VM-tested in QEMU: BIOS and UEFI live desktop, and on 18 December 2026 a full UEFI Calamares install completed end to end — the installed system booted on its own, logged in, and ran the Markhor desktop with 412 MB RAM used and 0 failed units. BIOS install, real hardware and apt over the internet are not proven yet, and Secure Boot must be off. Hosted on Google Drive; if the link asks for access, sharing has not been opened by the owner yet.",
+ "status_label": "0.1 ISO VM-tested, UEFI install proven",
  "tested": [
   "UEFI live boot of the final ISO to the Markhor desktop in QEMU",
   "BIOS live boot, terminal, no failed systemd units, DHCP network up",
-  "Calamares on a blank 24 GiB SATA disk: welcome, location, keyboard, erase-disk plan, user, summary, GPT created and filesystem unpacking to at least 38% before a sandbox restart",
-  "hybrid BIOS+UEFI El Torito catalog verified",
-  "RAM at desktop about 422-519 MB"
+  "full Calamares install on 18 December 2026 (QEMU UEFI, blank 20 GiB SATA disk, erase-disk): partitioning, unpack, package removal, user creation, initramfs and bootloader jobs all completed",
+  "installed system booted with the ISO detached: GRUB, LightDM login as the created demo user, Markhor desktop, 412 MB RAM used, 0 failed systemd units, 3.4 GiB used on the ext4 root, System Settings and Minder verified, Debian apt sources, DHCP network up",
+  "hybrid BIOS+UEFI El Torito catalog verified"
  ],
  "version": "0.1"
 }

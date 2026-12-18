@@ -166,6 +166,9 @@ SHOTS = [
  ("iso-plymouth.png","Markhor OS boot splash: white markhor circle on near-black","The ISO itself, booting in QEMU (UEFI): Plymouth splash."),
  ("iso-uefi-desktop.png","Markhor OS live desktop in QEMU with menu bar and widgets","The live session of the tested ISO in QEMU (UEFI), demo user."),
  ("iso-calamares.png","Calamares installer welcome screen for Markhor OS 0.1","The Calamares installer from the tested ISO, in QEMU."),
+ ("iso-install-done.png","Calamares finish screen saying All done, Markhor OS 0.1 has been installed","18 December 2026: the full UEFI install finished in QEMU — Calamares \u201cAll done.\u201d Demo user."),
+ ("installed-desktop.png","Installed Markhor OS desktop after first login, light mode with Dock and widgets","The installed system, ISO detached: first login to the Markhor desktop. 412 MB RAM used, 0 failed units."),
+ ("installed-settings.png","System Settings Appearance page on the installed Markhor OS system","System Settings on the installed system — real controls, not a live session."),
 ]
 
 # ---------- home ----------
@@ -245,7 +248,7 @@ page("features.html","Features","What Markhor OS includes: Debian stable base, M
 # ---------- preview ----------
 page("preview.html","Preview","Real screenshots of the Markhor desktop that Markhor OS ships — light and dark, Settings, menu and lock screen.",
  f'''<div class="m-sections"><section>{hero("Preview","Real screenshots. Demo user, no mock-ups.",
-  "These are scripted proof screenshots of the actual Markhor desktop (v"+R["desktop_version"]+") that the ISO ships, taken on a test display. They are not renders and not retouched. The last three are the finished ISO itself — boot splash, live session and installer — screenshot in QEMU during testing.")}
+  "These are scripted proof screenshots of the actual Markhor desktop (v"+R["desktop_version"]+") that the ISO ships, taken on a test display. They are not renders and not retouched. The rest are the finished ISO itself in QEMU — boot splash, live session, installer, the completed install on 18 December 2026, and the installed system after first login.")}
  </section>
  {''.join(f"<section>{shot(*s)}</section>" for s in SHOTS)}
  <section>{honest()}</section></div>''')
@@ -413,6 +416,10 @@ page("blog.html","Blog","Markhor OS development notes.",
  f'''<div class="m-sections"><section>{hero("Blog","Development notes, written when there is something to say.",
   "No schedule, no filler, no announcement of things that have not happened.")}
  <div class="card-grid sm:grid-cols-2">
+  <a class="card card-link" href="blog-install-proven.html">
+   <p class="pill">18 December 2026</p>
+   <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">The install finished, and the installed system booted</h3>
+   <p class="card-text text-sm text-msub dark:text-dsub">The gap this site kept stating plainly is closed for UEFI in a virtual machine: Calamares completed, the ISO was detached, and Markhor OS booted, logged in and ran on 412 MB of RAM. What is still unproven is listed just as plainly.</p></a>
   <a class="card card-link" href="blog-introducing-markhor-os.html">
    <p class="pill">17 December 2026</p>
    <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">Introducing Markhor OS</h3>
@@ -439,6 +446,32 @@ page("blog-introducing-markhor-os.html","Introducing Markhor OS",
  <p>This is a hobby project by NXTSDEV, written with AI-assisted coding, directed and tested by a human who re-tests everything himself and says plainly when it is wrong. Errors are expected. It is GPL-3.0, with no warranty and no liability. Try it in a virtual machine first, keep backups, and report what breaks — that loop is the entire quality process, and it works better than it sounds.</p>
  <p>When there is a tested ISO, this site will have its size, its SHA-256 and its known issues, all from one data file. Until then: <a href="preview.html">look at the desktop</a>, read the <a href="guides.html">guides</a>, and hold us to this page.</p>
  </div></section><section>{honest()}</section></div>''', current="blog.html")
+
+page("blog-install-proven.html","The install finished, and the installed system booted",
+ "Markhor OS 0.1 completed a full UEFI Calamares install in QEMU on 18 December 2026; the installed system booted and logged in. What was proven, and what was not.",
+ f'''<div class="m-sections"><section>
+ <p class="pill">18 December 2026 \u00b7 NXTSDEV</p>
+ <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-top:16px">The install finished, and the installed system booted</h1>
+ <div class="prose-m block-top">
+ <p>Until today this site said, on several pages, that install completion was <strong>not proven</strong>. That was true: the first emulated install was killed at about 38% by a restart of the build sandbox, and a second attempt died at 29% the same way. Partitioning and unpacking worked; bootloader, user creation and the installed login had never been seen working end to end. We were not going to upgrade the wording on optimism.</p>
+ <p>On 18 December 2026 the same ISO \u2014 SHA-256 re-verified before the run, not a rebuilt image with the problems quietly removed \u2014 was installed in QEMU: UEFI, a blank 20 GiB SATA disk, erase-disk, a demo user. Calamares finished every job: partitioning, unpack, live and installer package removal, user creation, initramfs, bootloader. \u201cAll done.\u201d</p>
+ <h2>Then the ISO came out</h2>
+ <p>An installer saying \u201cdone\u201d proves little. The ISO was detached and the installed disk booted on its own: GRUB, the LightDM login screen, login as the user created in the installer, and the Markhor desktop. Measured in that installed system, not quoted from a plan:</p>
+ <ul>
+ <li><strong>412 MB RAM used</strong> at the desktop with a terminal open</li>
+ <li><strong>0 failed systemd units</strong></li>
+ <li><strong>3.4 GiB used</strong> on the ext4 root, 300 MiB EFI partition, swap plus zram</li>
+ <li>Debian trixie, trixie-updates and trixie-security as the APT sources, signed by the Debian archive keyring</li>
+ <li>DHCP network up, System Settings and Minder opening and rendering correctly, Calamares removed from the installed system, clean poweroff</li>
+ </ul>
+ <p>Screenshots from that exact run are on the <a href="preview.html">preview page</a>, and the full test record lives in the distribution repository.</p>
+ <h2>What is still not proven</h2>
+ <p>Just as plainly: <strong>BIOS-mode install</strong> (BIOS live boot only), <strong>real hardware</strong> \u2014 Wi-Fi, GPU, sound, suspend \u2014 <strong>apt over the internet</strong> (the test guest had DHCP but no proven way out), and a virtio-blk install target. <strong>Secure Boot must be off</strong>, by design. The installed greeter asks you to type your username and shows \u201cen_US.utf8\u201d in its top bar; both are recorded as known issues, not hidden. Emulation timing is meaningless, so no install-time number is claimed here.</p>
+ <p>The ISO is on Google Drive and its checksum is on the <a href="downloads.html">downloads page</a>; if the link asks for access, public sharing has not been opened by the owner yet. The next real gate is a person booting this on actual hardware and saying what happened. If that is you: virtual machine or spare machine first, backups, and please report what breaks.</p>
+ </div></section>
+ <section>{shot(*SHOTS[8])}</section>
+ <section>{shot(*SHOTS[9])}</section>
+ <section>{honest()}</section></div>''', current="blog.html")
 
 # ---------- contributing / donate / faq / licence / 404 ----------
 page("contributing.html","Contributing","How to help Markhor OS: test on real hardware, report bugs precisely, code, themes, docs.",
