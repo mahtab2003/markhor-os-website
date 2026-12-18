@@ -170,11 +170,11 @@ def status_card():
       f'published together, from one data file, so they can never disagree between pages.</p></div>')
 
 SHOTS = [
- ("desktop-light.png","Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on a pastel wallpaper","The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up."),
- ("desktop-dark-comp-off.png","Markhor desktop in dark mode with a deep blue wallpaper, dark Dock and widgets","The same desktop in dark mode, compositor off — the plain X11 path, with no black or white broken spaces."),
- ("start-menu.png","The Markhor menu open, showing About Markhor, System Settings, Toggle Dark Mode, Lock Screen and Log Out","The Markhor menu: About, System Settings, dark mode, lock and log out."),
- ("settings-moonlight.png","System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator","System Settings. Moonlight is the desktop search; every toggle here controls a real setting."),
- ("lock-dark.png","Markhor lock screen in dark mode with a large clock and a password field for the demo user","The lock screen, dark. Demo user shown."),
+ ("desktop-light.png","Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on the Highlands wallpaper, a leaping markhor against the moon over mountains","The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
+ ("desktop-dark-comp-off.png","Markhor desktop in dark mode on the Highlands wallpaper, dark Dock and widgets","The same desktop in dark mode, compositor off — the plain X11 path, with no black or white broken spaces. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
+ ("start-menu.png","The Markhor menu open, showing About Markhor, System Settings, Toggle Dark Mode, Lock Screen and Log Out","The Markhor menu: About, System Settings, dark mode, lock and log out. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
+ ("settings-moonlight.png","System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator","System Settings. Moonlight is the desktop search; every toggle here controls a real setting. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
+ ("lock-dark.png","Markhor lock screen in dark mode with a large clock and a password field for the demo user","The lock screen, dark, over the blurred Highlands wallpaper. Demo user shown. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
  ("iso-plymouth.png","Markhor OS boot splash: white markhor circle on near-black","The ISO itself, booting in QEMU (UEFI): Plymouth splash."),
  ("iso-uefi-desktop.png","Markhor OS live desktop in QEMU with menu bar and widgets","The live session of the tested ISO in QEMU (UEFI), demo user."),
  ("iso-calamares.png","Calamares installer welcome screen for Markhor OS 0.1","The Calamares installer from the tested ISO, in QEMU."),
@@ -258,9 +258,9 @@ page("features.html","Features","What Markhor OS includes: Debian stable base, M
  <section>{shot(*SHOTS[1])}</section><section>{honest()}</section></div>''')
 
 # ---------- preview ----------
-page("preview.html","Preview","Real screenshots of the Markhor desktop that Markhor OS ships — light and dark, Settings, menu and lock screen.",
+page("preview.html","Preview","Real screenshots of the Markhor desktop — light and dark, Settings, menu and lock screen — plus the 0.1 ISO itself in QEMU.",
  f'''<div class="m-sections"><section>{hero("Preview","Real screenshots. Demo user, no mock-ups.",
-  "These are scripted proof screenshots of the actual Markhor desktop ("+R["desktop_version"]+" series) that the ISO ships, taken on a test display. They are not renders and not retouched. The rest are the finished ISO itself in QEMU — boot splash, live session, installer, the completed install on 18 December 2026, and the installed system after first login.")}
+  "The desktop screenshots are scripted proof screenshots of the actual Markhor desktop ("+R["desktop_version"]+" series) with its current default, the Highlands wallpaper, taken on a test display — note the downloadable 0.1 ISO still ships the earlier wallpaper until the next OS release. They are not renders and not retouched. The rest are the finished ISO itself in QEMU — boot splash, live session, installer, the completed install on 18 December 2026, and the installed system after first login.")}
  </section>
  {''.join(f"<section>{shot(*s)}</section>" for s in SHOTS)}
  <section>{honest()}</section></div>''')
