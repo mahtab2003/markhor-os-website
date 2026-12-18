@@ -149,7 +149,7 @@ def honest():
  <h3 style="font-size:1.15rem">Read this before you install anything</h3>
  <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
  <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
- modesty, it is a description of a young desktop (v{R["desktop_version"]}) on a first ISO. It comes with
+ modesty, it is a description of a young desktop ({R["desktop_version"]} series) on a first ISO. It comes with
  <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
  a spare USB stick first, keep backups, and please report what breaks.</p>
  <p><a class="btn btn-ghost" href="{ISSUES}">{icon("external",16)}Report a bug on GitHub</a></p></div>'''
@@ -189,7 +189,7 @@ page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
  f'''<div class="m-sections">
  <section style="text-align:center;padding-top:16px">
   <div class="flex justify-center">{logo(76)}</div>
-  <p class="pill" style="margin-top:20px">{icon("flask",14)} {R["status_label"]} · Desktop v{R["desktop_version"]}</p>
+  <p class="pill" style="margin-top:20px">{icon("flask",14)} {R["status_label"]} · Desktop {R["desktop_version"]} series</p>
   <h1 class="font-bold tracking-tight" style="font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.05;margin-top:18px">Debian underneath.<br>Markhor on top.</h1>
   <p class="text-msub dark:text-dsub" style="font-size:1.18rem;line-height:1.65;margin:18px auto 0;max-width:42rem">
    Markhor OS is a lightweight Linux distribution based on Debian stable, built from a minimal base with one
@@ -232,7 +232,7 @@ page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
 feats = [
  ("package","Debian stable base","Built from a minimal Debian stable base from scratch. Not a remaster: nothing is stripped out of someone else's ISO, so what is in the image is there because it was put there."),
  ("refresh","Debian repositories by default","Applications and security updates come from Debian. That means Debian's catalogue, Debian's signing, and no home-made package archive pretending to be a distribution."),
- ("monitor","Markhor desktop, native","Menu bar, Dock, Moonlight search, Control Hub, notifications, widgets, screen saver, lock screen and System Settings — written in Rust for X11, v"+R["desktop_version"]+"."),
+ ("monitor","Markhor desktop, native","Menu bar, Dock, Moonlight search, Control Hub, notifications, widgets, screen saver, lock screen and System Settings — written in Rust for X11, "+R["desktop_version"]+" series."),
  ("settings","Settings that do things","Appearance, wallpaper placement modes with real previews, displays, keyboard, network, Bluetooth, sound, users, disks, default apps. A toggle that controls nothing is treated as a release blocker."),
  ("palette","Theme Editor","Colours, radii and spacing are tokens, not hard-coded values, and the Theme Editor edits them. This website uses the desktop's own tokens, which is why it looks like the desktop."),
  ("search","Moonlight search","Applications, files and notes, and calculator conversions, with each result kind switchable in Settings."),
@@ -260,7 +260,7 @@ page("features.html","Features","What Markhor OS includes: Debian stable base, M
 # ---------- preview ----------
 page("preview.html","Preview","Real screenshots of the Markhor desktop that Markhor OS ships — light and dark, Settings, menu and lock screen.",
  f'''<div class="m-sections"><section>{hero("Preview","Real screenshots. Demo user, no mock-ups.",
-  "These are scripted proof screenshots of the actual Markhor desktop (v"+R["desktop_version"]+") that the ISO ships, taken on a test display. They are not renders and not retouched. The rest are the finished ISO itself in QEMU — boot splash, live session, installer, the completed install on 18 December 2026, and the installed system after first login.")}
+  "These are scripted proof screenshots of the actual Markhor desktop ("+R["desktop_version"]+" series) that the ISO ships, taken on a test display. They are not renders and not retouched. The rest are the finished ISO itself in QEMU — boot splash, live session, installer, the completed install on 18 December 2026, and the installed system after first login.")}
  </section>
  {''.join(f"<section>{shot(*s)}</section>" for s in SHOTS)}
  <section>{honest()}</section></div>''')
@@ -373,7 +373,7 @@ sudo apt install &lt;package&gt;</code></pre>
  <h2>Files, terminal, and the honest edges</h2>
  <p>Markhor ships its own applications where they exist and sensible Debian ones where they do not yet. Young software has edges: some Settings panes are deeper than others, hardware paths that were only ever tested in a virtual machine may surprise you, and GTK and Qt applications are themed rather than rewritten. The <a href="faq.html">FAQ</a> and the known issues on the <a href="downloads.html">downloads page</a> keep the current list.</p>
  <h2>When something breaks</h2>
- <p>Note what you did, what you expected, and what happened; a screenshot helps more than an adjective. Then <a href="{ISSUES}">open an issue</a>. That loop — a real person, on real hardware, saying exactly what is wrong — is how this desktop got to v{R["desktop_version"]}.</p>''')
+ <p>Note what you did, what you expected, and what happened; a screenshot helps more than an adjective. Then <a href="{ISSUES}">open an issue</a>. That loop — a real person, on real hardware, saying exactly what is wrong — is how this desktop got this far.</p>''')
 
 guide("guide-customisation.html","Customisation","Themes, wallpaper, Dock, icons and the Theme Editor in Markhor OS.",
  "Nothing visual is hard-coded on purpose. Colours, radii and spacing are tokens, and the desktop gives you the editor for them.",
@@ -444,7 +444,7 @@ page("blog-introducing-markhor-os.html","Introducing Markhor OS",
  <p class="pill">17 December 2026 · NXTSDEV</p>
  <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-top:16px">Introducing Markhor OS</h1>
  <div class="prose-m block-top">
- <p>Markhor began as a desktop: a macOS-inspired environment for Linux, written in Rust for X11, built under a few stubborn rules. No dead toggles. No black or white broken spaces. Settings that are real controls, with previews and Apply and Cancel, not read-only labels. Human-readable names. Permission asked only when it is genuinely required. It reached v0.1, then v{R["desktop_version"]}, and it lives at <a href="{GH}">github.com/mahtab2003/Markhor</a>.</p>
+ <p>Markhor began as a desktop: a macOS-inspired environment for Linux, written in Rust for X11, built under a few stubborn rules. No dead toggles. No black or white broken spaces. Settings that are real controls, with previews and Apply and Cancel, not read-only labels. Human-readable names. Permission asked only when it is genuinely required. It reached its v0.1 release, and it lives at <a href="{GH}">github.com/mahtab2003/Markhor</a>.</p>
  <p>A desktop you install on top of someone else's distribution is always a guest. The login screen belongs to another project, a second desktop sits in the image taking space, and the first boot is somebody else's idea of a first boot. So the next step was always a distribution of its own — and the owner decision was that it would start only after the desktop's 0.1 release. That has happened, so this has started.</p>
  <h2>What Markhor OS is</h2>
  <p>A lightweight Linux distribution based on Debian stable, built from a minimal base from scratch rather than stripped out of a Debian ISO. Markhor is the only desktop, bundled and set up during installation. LightDM handles login, with Markhor customisation. Debian's own repositories provide the system and applications, because Debian does that better than a hobby project ever will, and pretending otherwise would be the first lie of many.</p>

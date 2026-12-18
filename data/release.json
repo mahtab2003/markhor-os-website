@@ -1,11 +1,12 @@
 {
+ "_desktop_note": "Only 0.1 is released publicly. Do not market internal build numbers on the website; say 0.1 series for what the ISO ships.",
  "_readme": "SINGLE SOURCE OF TRUTH for ISO facts. The coordinator edits ONLY this file when the ISO is tested and uploaded, then runs `npm run build`. Every page (home, downloads, releases, archives, blog status) reads from here. Leave a field null until it is real and verified - the site then says so honestly instead of inventing it.",
  "architecture": "amd64 (64-bit x86)",
  "base": "Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,342 packages",
  "checksums_url": "https://drive.google.com/file/d/1pNxAo4TlnYIrP5F_WpPoTFbnQ6nOdpuY/view?usp=drivesdk",
  "codename": null,
- "desktop": "Markhor desktop v0.1.2",
- "desktop_version": "0.1.2",
+ "desktop": "Markhor desktop, 0.1 series",
+ "desktop_version": "0.1",
  "donate_links": [],
  "download_host": "Google Drive",
  "download_url": "https://drive.google.com/file/d/1znqT5rm_mw5d5xyzTxUe9BMQp9R86IAP/view?usp=drivesdk",
@@ -21,7 +22,7 @@
   "apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.",
   "The installed LightDM greeter asks for the username to be typed (no pre-selected user) and shows \"en_US.utf8\" in its top bar.",
   "Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.",
-  "Markhor is a young desktop (v0.1.2). Expect rough edges, missing pieces and bugs."
+  "Markhor is a young desktop (0.1 series). Expect rough edges, missing pieces and bugs."
  ],
  "links": {
   "_note": "Desktop website GitHub Pages URL was not verified in the desktop site README on 2026-12-17, so the site links the GitHub repo. Add desktop_website here once verified.",

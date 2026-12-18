@@ -84,7 +84,7 @@
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">The details, as they stand</h2>
  <div class="prose-m"><table>
   <tr><th>Base</th><td>Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,342 packages</td></tr>
-  <tr><th>Desktop</th><td>Markhor desktop v0.1.2</td></tr>
+  <tr><th>Desktop</th><td>Markhor desktop, 0.1 series</td></tr>
   <tr><th>Architecture</th><td>amd64 (64-bit x86)</td></tr>
   <tr><th>Installer</th><td>Calamares, branded, offline; full UEFI install completed in QEMU on 18 December 2026, installed system booted and logged in (see known issues for what is still unproven)</td></tr>
   <tr><th>ISO size</th><td>1,633,857,536 bytes (1.52 GiB)</td></tr>
@@ -98,13 +98,13 @@
  <p>On Windows, <code>certutil -hashfile markhor-os.iso SHA256</code> does the same job. If the checksum differs, delete the file and download it again; do not install from it.</p>
  <p>Then follow the <a href="guide-install.html">install guide</a>. Prefer to look around first? The live session runs without touching your disk, and a virtual machine is the safest first test of a young distribution.</p></div></section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Known issues</h2>
- <div class="prose-m"><ul><li>BIOS-mode install is not proven (BIOS live boot only), and neither is a virtio-blk install target; the completed install was UEFI to a SATA disk in QEMU.</li><li>No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.</li><li>Secure Boot must be off (unsigned live GRUB), by design.</li><li>apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.</li><li>The installed LightDM greeter asks for the username to be typed (no pre-selected user) and shows "en_US.utf8" in its top bar.</li><li>Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.</li><li>Markhor is a young desktop (v0.1.2). Expect rough edges, missing pieces and bugs.</li></ul></div></section>
+ <div class="prose-m"><ul><li>BIOS-mode install is not proven (BIOS live boot only), and neither is a virtio-blk install target; the completed install was UEFI to a SATA disk in QEMU.</li><li>No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.</li><li>Secure Boot must be off (unsigned live GRUB), by design.</li><li>apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.</li><li>The installed LightDM greeter asks for the username to be typed (no pre-selected user) and shows "en_US.utf8" in its top bar.</li><li>Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.</li><li>Markhor is a young desktop (0.1 series). Expect rough edges, missing pieces and bugs.</li></ul></div></section>
  <section><div class="card card-flow">
  <span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
  <h3 style="font-size:1.15rem">Read this before you install anything</h3>
  <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
  <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
- modesty, it is a description of a young desktop (v0.1.2) on a first ISO. It comes with
+ modesty, it is a description of a young desktop (0.1 series) on a first ISO. It comes with
  <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
  a spare USB stick first, keep backups, and please report what breaks.</p>
  <p><a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor/issues"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Report a bug on GitHub</a></p></div></section></div></main>
