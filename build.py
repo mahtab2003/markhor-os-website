@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """Markhor OS website generator. Plain HTML into repo root (GitHub Pages,
 dev branch, relative links). ISO facts come ONLY from data/release.json."""
-import json, pathlib, html, re
+import json, pathlib, html, re, subprocess, datetime
 ROOT = pathlib.Path(__file__).parent
+# Canonical origin: GitHub Pages custom domain (see CNAME). The
+# mahtab2003.github.io/markhor-os-website/ URL 301-redirects here, so
+# canonicals, sitemap and robots must use this, not github.io.
+SITE = "https://markhor-os.nxtsdev.com"
+PAGES = []  # every page() call registers itself; sitemap is built from this
+
+def page_url(fname):
+    return SITE + "/" if fname == "index.html" else f"{SITE}/{fname}"
 R = json.loads((ROOT / "data/release.json").read_text())
 GH = R["links"]["desktop_github"]; ISSUES = R["links"]["desktop_issues"]
 
@@ -24,6 +32,12 @@ def logo(size=30):
             f'<img src="assets/logo/markhor-circle-white.svg" alt="" width="{size}" height="{size}" class="hidden dark:block">')
 
 def page(fname, title, desc, body, current=None):
+    PAGES.append(fname)
+    # 404 gets no canonical and noindex; every real page canonicalises to
+    # the custom domain and points crawlers at the sitemap.
+    seo = ('<meta name="robots" content="noindex">\n' if fname == "404.html" else
+           f'<link rel="canonical" href="{page_url(fname)}">\n'
+           f'<link rel="sitemap" type="application/xml" href="{SITE}/sitemap.xml">\n')
     cur = current or fname
     nav = "".join(f'<a class="nav-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for t,h,_ in NAV)
     # Plain text links only — Mehtab 2026-12-18: off-canvas was too fancy.
@@ -36,7 +50,7 @@ def page(fname, title, desc, body, current=None):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} — Markhor OS</title>
 <meta name="description" content="{desc}">
-<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+{seo}<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script>try{{var t=localStorage.getItem("markhor-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}}catch(e){{}}</script>
 </head>
@@ -563,4 +577,27 @@ page("404.html","Page not found","That page does not exist on the Markhor OS sit
    <a class="btn btn-ghost" href="guides.html">{icon("book",16)}Guides</a></div>
  </section></div>''')
 
-print("built", len(list(ROOT.glob('*.html'))), "pages")
+# ---------- sitemap.xml + robots.txt (generated, never hand-maintained) ----------
+def lastmod(fname):
+    """Date the page last changed in git; today for a page not committed yet."""
+    try:
+        d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", fname],
+                           cwd=ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception:
+        d = ""
+    return d or datetime.date.today().isoformat()
+
+urls = "\n".join(
+    f"  <url><loc>{html.escape(page_url(f))}</loc><lastmod>{lastmod(f)}</lastmod></url>"
+    for f in PAGES if f != "404.html")
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    f"{urls}\n</urlset>\n")
+(ROOT / "robots.txt").write_text(
+    "# Markhor OS — static site, everything here is public on purpose.\n"
+    "User-agent: *\nAllow: /\n\n"
+    f"Sitemap: {SITE}/sitemap.xml\n")
+
+print("built", len(list(ROOT.glob('*.html'))), "pages,",
+      len([f for f in PAGES if f != "404.html"]), "sitemap URLs")

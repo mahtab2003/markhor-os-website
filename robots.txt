@@ -1,0 +1,5 @@
+# Markhor OS — static site, everything here is public on purpose.
+User-agent: *
+Allow: /
+
+Sitemap: https://markhor-os.nxtsdev.com/sitemap.xml
