@@ -100,29 +100,32 @@ body{font-family:var(--font-sans)}
 .m-shell{margin-inline:auto}
 .prose-m>:is(p,ul,ol){max-width:var(--prose)}
 .card.card-flow p{max-width:var(--prose)}
-/* Mobile off-canvas drawer (below lg; desktop keeps the menu bar) */
-.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.42);
- -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
- opacity:0;pointer-events:none;transition:opacity .25s ease}
+/* Mobile off-canvas menu (below lg): plain panel, plain links.
+   Mehtab, 2026-12-18: the glass/blur version with tinted icon chips and a
+   marketing footer was "too fancy which is not good". Solid surface, no
+   blur, no icons, no pills, one divider, short slide. Keep it that way. */
+.drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.45);
+ opacity:0;pointer-events:none;transition:opacity .18s ease}
 .drawer-backdrop.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(20.5rem,88vw);
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(17rem,85vw);
  display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
- background:rgb(252 252 253/.88);-webkit-backdrop-filter:blur(24px) saturate(1.6);
- backdrop-filter:blur(24px) saturate(1.6);
- border-left:1px solid var(--color-mborder);box-shadow:-12px 0 40px rgb(0 0 0/.22);
- transform:translateX(105%);visibility:hidden;
- transition:transform .3s cubic-bezier(.32,.72,.24,1),visibility 0s .3s}
-.dark .drawer{background:rgb(44 44 46/.88);border-left-color:var(--color-dborder)}
-.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.32,.72,.24,1)}
-.drawer-link{display:flex;align-items:center;gap:var(--space-md);padding:var(--space-md);
- border-radius:var(--radius-card);font-weight:550}
+ background:var(--color-msurface);
+ border-left:1px solid var(--color-mborder);
+ transform:translateX(100%);visibility:hidden;
+ transition:transform .18s ease,visibility 0s .18s}
+.dark .drawer{background:var(--color-dsurface);border-left-color:var(--color-dborder)}
+.drawer.open{transform:none;visibility:visible;transition:transform .18s ease}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;
+ min-height:60px;padding:0 8px 0 20px;border-bottom:1px solid var(--color-mborder);
+ font-weight:600}
+.dark .drawer-head{border-bottom-color:var(--color-dborder)}
+.drawer-link{display:block;padding:12px 20px;font-size:.98rem}
 .drawer-link:hover{background:rgb(0 0 0/.05)}
 .dark .drawer-link:hover{background:rgb(255 255 255/.08)}
-.drawer-link[aria-current="page"]{background:rgb(0 113 227/.12);color:#0060c9}
-.dark .drawer-link[aria-current="page"]{background:rgb(10 132 255/.18);color:#4da3ff}
-.drawer-icon{display:inline-flex;flex:none;padding:7px;border-radius:9px;
- background:rgb(0 113 227/.10);color:var(--color-maccent)}
-.dark .drawer-icon{background:rgb(10 132 255/.16);color:var(--color-daccent)}
+.drawer-link[aria-current="page"]{color:#0060c9;font-weight:600}
+.dark .drawer-link[aria-current="page"]{color:#4da3ff}
+.drawer-foot{border-top:1px solid var(--color-mborder);padding:8px 0}
+.dark .drawer-foot{border-top-color:var(--color-dborder)}
 body.drawer-locked{overflow:hidden}
 @media (min-width:1024px){.drawer,.drawer-backdrop{display:none}}
 .card .card-list{display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);list-style:disc;padding-left:1.25rem}

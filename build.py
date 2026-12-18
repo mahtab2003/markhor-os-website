@@ -26,9 +26,10 @@ def logo(size=30):
 def page(fname, title, desc, body, current=None):
     cur = current or fname
     nav = "".join(f'<a class="nav-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for t,h,_ in NAV)
+    # Plain text links only — Mehtab 2026-12-18: off-canvas was too fancy.
     drawer = "".join(
-      f'<a class="drawer-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>'
-      f'<span class="drawer-icon">{icon(i,18)}</span>{t}</a>' for t,h,i in DRAWER)
+      f'<a class="drawer-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>'
+      for t,h,_ in DRAWER)
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -53,15 +54,12 @@ def page(fname, title, desc, body, current=None):
 </header>
 <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
 <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
- <div class="flex items-center gap-2.5" style="padding:16px 20px;border-bottom:1px solid rgb(127 127 127/.25)">
-  {logo(32)}<div class="mr-auto"><p class="font-bold leading-tight">Markhor OS</p>
-  <p class="text-xs text-msub dark:text-dsub">Debian, with the Markhor desktop</p></div>
+ <div class="drawer-head"><span>Menu</span>
   <button id="drawer-close" type="button" class="nav-link" aria-label="Close menu">{icon("x",20)}</button>
  </div>
- <nav class="flex flex-col" style="gap:4px;padding:16px" aria-label="Menu">{drawer}</nav>
- <div style="padding:0 16px 20px;margin-top:auto">
-  <a href="{GH}" class="btn btn-ghost w-full justify-center">{icon("external",16)}Markhor desktop on GitHub</a>
-  <p class="text-xs text-msub dark:text-dsub text-center" style="margin-top:12px">A hobby project. {R["status_label"]}.</p>
+ <nav class="flex flex-col" style="padding:8px 0" aria-label="Menu">{drawer}</nav>
+ <div class="drawer-foot">
+  <a class="drawer-link" href="{GH}">Markhor desktop on GitHub</a>
  </div>
 </aside>
 <main id="main">{body}</main>
