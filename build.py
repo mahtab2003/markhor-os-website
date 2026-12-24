@@ -40,7 +40,7 @@ def page(fname, title, desc, body, current=None):
            f'<link rel="sitemap" type="application/xml" href="{SITE}/sitemap.xml">\n')
     cur = current or fname
     nav = "".join(f'<a class="nav-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>' for t,h,_ in NAV)
-    # Plain text links only — Mehtab 2026-12-18: off-canvas was too fancy.
+    # Plain text links only — owner 2026-12-18: off-canvas was too fancy.
     drawer = "".join(
       f'<a class="drawer-link" href="{h}"{" aria-current=\"page\"" if h==cur else ""}>{t}</a>'
       for t,h,_ in DRAWER)
@@ -149,7 +149,7 @@ def honest():
  <h3 style="font-size:1.15rem">Read this before you install anything</h3>
  <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
  <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
- modesty, it is a description of a young desktop ({R["desktop_version"]} series) on a first ISO. It comes with
+ modesty, it is a description of a young desktop (version {R["desktop_version"]}) in a young distribution. It comes with
  <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
  a spare USB stick first, keep backups, and please report what breaks.</p>
  <p><a class="btn btn-ghost" href="{ISSUES}">{icon("external",16)}Report a bug on GitHub</a></p></div>'''
@@ -162,7 +162,7 @@ def status_card():
           ("SHA-256",f'<code>{R["iso_sha256"]}</code>' if R["iso_sha256"] else None)] if v)
         return (f'<div class="card card-flow"><p class="pill">{icon("check",14)} {R["status_label"]}</p>'
           f'<div class="prose-m"><table>{rows}</table></div>'
-          f'<p><a class="btn btn-primary" href="{R["download_url"]}">{icon("download",16)}Download the ISO</a></p></div>')
+          f'<p><a class="btn btn-primary" href="{R["download_url"]}">{icon("download",16)}Download from GitHub Releases</a></p></div>')
     return (f'<div class="card card-flow"><p class="pill">{icon("flask",14)} {R["status_label"]}</p>'
       f'<h3 style="font-size:1.15rem">No public ISO yet</h3>'
       f'<p class="text-msub dark:text-dsub">{R["status_detail"]}</p>'
@@ -170,17 +170,21 @@ def status_card():
       f'published together, from one data file, so they can never disagree between pages.</p></div>')
 
 SHOTS = [
- ("desktop-light.png","Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on the Highlands wallpaper, a leaping markhor against the moon over mountains","The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
- ("desktop-dark-comp-off.png","Markhor desktop in dark mode on the Highlands wallpaper, dark Dock and widgets","The same desktop in dark mode, compositor off — the plain X11 path, with no black or white broken spaces. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
- ("start-menu.png","The Markhor menu open, showing About Markhor, System Settings, Toggle Dark Mode, Lock Screen and Log Out","The Markhor menu: About, System Settings, dark mode, lock and log out. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
- ("settings-moonlight.png","System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator","System Settings. Moonlight is the desktop search; every toggle here controls a real setting. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
- ("lock-dark.png","Markhor lock screen in dark mode with a large clock and a password field for the demo user","The lock screen, dark, over the blurred Highlands wallpaper. Demo user shown. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release."),
- ("iso-plymouth.png","Markhor OS boot splash: white markhor circle on near-black","The ISO itself, booting in QEMU (UEFI): Plymouth splash."),
- ("iso-uefi-desktop.png","Markhor OS live desktop in QEMU with menu bar and widgets","The live session of the tested ISO in QEMU (UEFI), demo user."),
- ("iso-calamares.png","Calamares installer welcome screen for Markhor OS 0.1","The Calamares installer from the tested ISO, in QEMU."),
- ("iso-install-done.png","Calamares finish screen saying All done, Markhor OS 0.1 has been installed","18 December 2026: the full UEFI install finished in QEMU — Calamares \u201cAll done.\u201d Demo user."),
- ("installed-desktop.png","Installed Markhor OS desktop after first login, light mode with Dock and widgets","The installed system, ISO detached: first login to the Markhor desktop. 412 MB RAM used, 0 failed units."),
- ("installed-settings.png","System Settings Appearance page on the installed Markhor OS system","System Settings on the installed system — real controls, not a live session."),
+ ("desktop-light.png","Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on the Highlands wallpaper, a leaping markhor against the moon over mountains","The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike."),
+ ("desktop-dark-comp-off.png","Markhor desktop in dark mode on the Highlands wallpaper, dark Dock and widgets","The same desktop in dark mode, compositor off — the plain X11 path, with no black or white broken spaces. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike."),
+ ("start-menu.png","The Markhor menu open, showing About Markhor, System Settings, Toggle Dark Mode, Lock Screen and Log Out","The Markhor menu: About, System Settings, dark mode, lock and log out. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike."),
+ ("settings-moonlight.png","System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator","System Settings. Moonlight is the desktop search; every toggle here controls a real setting. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike."),
+ ("lock-dark.png","Markhor lock screen in dark mode with a large clock and a password field for the demo user","The lock screen, dark, over the blurred Highlands wallpaper. Demo user shown. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike."),
+ ("os011-grub.png","Markhor OS 0.1.1 boot menu on the Highlands wallpaper in QEMU","The 0.1.1 ISO itself, booting in QEMU (UEFI): GRUB on Highlands, listing Markhor OS 0.1.1 with desktop 0.1.4.1."),
+ ("os011-plymouth.png","Markhor OS boot splash with progress line","Plymouth splash with a real progress line, fed by the boot-progress callback."),
+ ("os011-live-desktop.png","Markhor OS 0.1.1 live desktop in QEMU on Highlands","The live session of the tested 0.1.1 ISO in QEMU (UEFI), demo user."),
+ ("os011-calamares-welcome.png","Calamares installer welcome screen for Markhor OS 0.1.1","The Calamares installer: light Markhor sidebar, readable contrast, real links."),
+ ("os011-calamares-partitions.png","Calamares partitions page with current and after partition bars","Partitions, with Current and After bars: 300 MiB EFI, ext4 root, swap."),
+ ("os011-calamares-installing.png","Calamares installing with screenshot slideshow and progress bar","Installing, with the screenshot slideshow and progress bar, in QEMU."),
+ ("os011-greeter.png","Installed Markhor OS login screen on Highlands with demo user preselected","Installed system login: Highlands, the user preselected so only the password is typed, no raw locale code. Demo user Alex."),
+ ("os011-installed-desktop.png","Installed Markhor OS 0.1.1 desktop after first login on Highlands","The installed system, ISO detached: first login to the Markhor desktop. 453 MB RAM used, 0 failed units."),
+ ("os011-installed-settings.png","System Settings showing Highlands wallpaper on the installed system","System Settings on the installed system, showing Markhor Highlands as the wallpaper."),
+ ("os011-bios-live.png","Markhor OS 0.1.1 BIOS live desktop in QEMU","BIOS live boot to the desktop. BIOS-mode installation is not proven."),
 ]
 
 # ---------- home ----------
@@ -189,7 +193,7 @@ page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
  f'''<div class="m-sections">
  <section style="text-align:center;padding-top:16px">
   <div class="flex justify-center">{logo(76)}</div>
-  <p class="pill" style="margin-top:20px">{icon("flask",14)} {R["status_label"]} · Desktop {R["desktop_version"]} series</p>
+  <p class="pill" style="margin-top:20px">{icon("flask",14)} {R["status_label"]} · Desktop {R["desktop_version"]}</p>
   <h1 class="font-bold tracking-tight" style="font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.05;margin-top:18px">Debian underneath.<br>Markhor on top.</h1>
   <p class="text-msub dark:text-dsub" style="font-size:1.18rem;line-height:1.65;margin:18px auto 0;max-width:42rem">
    Markhor OS is a lightweight Linux distribution based on Debian stable, built from a minimal base with one
@@ -206,10 +210,10 @@ page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
   <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">
    {card("package","Debian stable, Debian's repos","A minimal Debian stable base built from scratch, not a stripped or remastered Debian ISO. System and application updates come from Debian's own repositories, so security updates are Debian's, on Debian's schedule.")}
    {card("monitor","One native desktop","Markhor is the only desktop in the image: menu bar, Dock, Moonlight search, Control Hub, System Settings, widgets, lock screen. Bundled and configured during installation, not bolted on afterwards.")}
-   {card("zap","Light, but complete","Unnecessary weight is removed; a complete daily-driver set is the goal. X11 and a Rust desktop rather than a large desktop stack — we publish no memory or speed numbers until we have measured them on the real ISO.")}
+   {card("zap","Light, but complete","Measured in QEMU, stated plainly: 453 MB RAM at the installed desktop with a terminal open (up from 412 MB in 0.1 — newer desktop, firewall and update services), 3.4 GiB installed, 1.503 GiB ISO. Complete daily-driver set, no second desktop.")}
    {card("lock","LightDM, Markhor-styled","LightDM handles login, with Markhor login customisation, so the first screen you see belongs to the same design as the rest.")}
-   {card("hard-drive","Calamares installer — planned","A graphical Calamares installer is planned for the first ISO. It will be described as working on this site only after an install to a virtual disk, and a reboot into the installed system, have actually been proven.")}
-   {card("refresh","Desktop updates — planned","Markhor desktop updates via our own signed APT repository, one source line preconfigured in the ISO, is the plan. Until that repository exists and is tested, this is a plan, not a feature.")}
+   {card("hard-drive","Calamares installer — proven in a VM","A full UEFI install to a virtual disk completed on 24 December 2026 and the installed system booted and logged in. BIOS install and real hardware are not proven yet, and the site keeps saying so.")}
+   {card("shield","Sane security defaults","Firewall on with default-deny incoming, automatic security updates from Debian's security suite only, AppArmor enforcing in the installed system, no SSH server, no telemetry. Sensible defaults, not a hardened or audited system.")}
   </div></section>
  <section><div class="split-grid lg:grid-cols-2">
   <div><h2 class="font-bold tracking-tight" style="font-size:1.8rem;line-height:1.15">Familiar shape, honest limits</h2>
@@ -221,7 +225,7 @@ page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
  <section>{honest()}</section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Start here</h2>
   <div class="card-grid sm:grid-cols-2 lg:grid-cols-4">
-   {card("download","Downloads","The honest status of the first ISO, and its checksum when it exists.","downloads.html")}
+   {card("download","Downloads","The 0.1.1 ISO, its exact size and SHA-256, and the honest per-platform table.","downloads.html")}
    {card("book","Install guide","Write a USB stick, boot live, install, and verify what you downloaded.","guide-install.html")}
    {card("palette","Customisation","Themes, wallpaper, Dock, icons and the Theme Editor.","guide-customisation.html")}
    {card("terminal","Development","How the ISO is built, and how to build it yourself.","guide-development.html")}
@@ -232,18 +236,18 @@ page("index.html","A lightweight Debian-based Linux with the Markhor desktop",
 feats = [
  ("package","Debian stable base","Built from a minimal Debian stable base from scratch. Not a remaster: nothing is stripped out of someone else's ISO, so what is in the image is there because it was put there."),
  ("refresh","Debian repositories by default","Applications and security updates come from Debian. That means Debian's catalogue, Debian's signing, and no home-made package archive pretending to be a distribution."),
- ("monitor","Markhor desktop, native","Menu bar, Dock, Moonlight search, Control Hub, notifications, widgets, screen saver, lock screen and System Settings — written in Rust for X11, "+R["desktop_version"]+" series."),
+ ("monitor","Markhor desktop, native","Menu bar, Dock, Moonlight search, Control Hub, notifications, widgets, screen saver, lock screen and System Settings — written in Rust for X11, version "+R["desktop_version"]+"."),
  ("settings","Settings that do things","Appearance, wallpaper placement modes with real previews, displays, keyboard, network, Bluetooth, sound, users, disks, default apps. A toggle that controls nothing is treated as a release blocker."),
  ("palette","Theme Editor","Colours, radii and spacing are tokens, not hard-coded values, and the Theme Editor edits them. This website uses the desktop's own tokens, which is why it looks like the desktop."),
  ("search","Moonlight search","Applications, files and notes, and calculator conversions, with each result kind switchable in Settings."),
  ("lock","Login and lock","LightDM with Markhor login customisation, and a Markhor lock screen. Login presets and spacing are configurable in Settings."),
  ("layout-grid","No second desktop","No GNOME, no KDE, no fallback session taking space in the image. One desktop, set up during installation."),
- ("shield","Plain about security","Debian's security updates, no invented hardening claims. Non-free firmware inclusion is an explicit decision, documented in the release notes, because hardware support and purity genuinely conflict."),
- ("hard-drive","Calamares — planned","Graphical installation with Calamares is planned for the first ISO and will be claimed only once proven end to end in a virtual machine."),
- ("cpu","64-bit x86","The first ISO targets amd64. No ARM image exists, and none is promised."),
+ ("shield","Plain about security","nftables firewall default-deny incoming, security-suite-only automatic updates, AppArmor enforcing once installed, no SSH server, no telemetry — verified in the installed VM, and not claimed as hardening. Non-free firmware is an explicit, reversible decision, documented in the release notes."),
+ ("hard-drive","Calamares installer","Branded, offline, with partition bars and a screenshot slideshow. Proven end to end in a UEFI virtual machine for 0.1 and 0.1.1; BIOS install and real hardware unproven."),
+ ("cpu","Platforms, honestly","The ISO is amd64. arm64 and Raspberry Pi images are planned next and will only be published after real testing; i386 and armhf get the desktop .deb only, for reasons stated on the downloads page."),
  ("scale","GPL-3.0","Our code and this site are GPL-3.0. Debian packages keep their own licences. See Licence & credits."),
 ]
-page("features.html","Features","What Markhor OS includes: Debian stable base, Markhor desktop, LightDM, planned Calamares installer — with planned things marked planned.",
+page("features.html","Features","What Markhor OS includes: Debian stable base, Markhor desktop, LightDM, Calamares installer — with planned things marked planned.",
  f'''<div class="m-sections"><section>{hero("Features","Lightweight, complete, and specific about which is which.",
   "A distribution page usually lists adjectives. This one lists components, and marks anything not yet proven as planned. If a claim here ever stops being true, that is a bug — please report it.")}
  <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">{''.join(card(*f) for f in feats)}</div></section>
@@ -252,15 +256,15 @@ page("features.html","Features","What Markhor OS includes: Debian stable base, M
   <li><strong>No own full package repository.</strong> Debian already does this well. Our own signed repository, when it exists, will carry the Markhor desktop only.</li>
   <li><strong>No telemetry, no accounts, no store.</strong> Nothing in Markhor OS phones home to us. Debian's normal package downloads are between you and your Debian mirror.</li>
   <li><strong>No AI features in the desktop.</strong> The code is AI-assisted; the running system is a desktop, not an assistant.</li>
-  <li><strong>No performance numbers.</strong> Until memory and boot time are measured on the finished ISO, in stated conditions, they do not appear here.</li>
+  <li><strong>No invented performance numbers.</strong> Memory figures are QEMU measurements in stated conditions (453 MB installed desktop, terminal open); boot times under emulation are meaningless, so none are claimed.</li>
   <li><strong>No support contract.</strong> It is a hobby project. Bug reports are welcome; response times are not promised.</li>
  </ul></div></section>
  <section>{shot(*SHOTS[1])}</section><section>{honest()}</section></div>''')
 
 # ---------- preview ----------
-page("preview.html","Preview","Real screenshots of the Markhor desktop — light and dark, Settings, menu and lock screen — plus the 0.1 ISO itself in QEMU.",
+page("preview.html","Preview","Real screenshots of the Markhor desktop — light and dark, Settings, menu and lock screen — plus the 0.1.1 ISO itself in QEMU.",
  f'''<div class="m-sections"><section>{hero("Preview","Real screenshots. Demo user, no mock-ups.",
-  "The desktop screenshots are scripted proof screenshots of the actual Markhor desktop ("+R["desktop_version"]+" series) with its current default, the Highlands wallpaper, taken on a test display — note the downloadable 0.1 ISO still ships the earlier wallpaper until the next OS release. They are not renders and not retouched. The rest are the finished ISO itself in QEMU — boot splash, live session, installer, the completed install on 18 December 2026, and the installed system after first login.")}
+  "The desktop screenshots are scripted proof screenshots of the actual Markhor desktop (version "+R["desktop_version"]+") with its default, the Highlands wallpaper, taken on a test display. They are not renders and not retouched. The rest are the finished 0.1.1 ISO itself in QEMU — boot menu, splash, live session, installer, the login screen, the installed system after first login, and BIOS live boot. Demo user Alex only.")}
  </section>
  {''.join(f"<section>{shot(*s)}</section>" for s in SHOTS)}
  <section>{honest()}</section></div>''')
@@ -268,7 +272,7 @@ page("preview.html","Preview","Real screenshots of the Markhor desktop — light
 # ---------- downloads ----------
 page("downloads.html","Downloads","Download Markhor OS: honest ISO status, size, SHA-256 checksum and verification instructions.",
  f'''<div class="m-sections"><section>{hero("Downloads","One ISO, one checksum, no theatre.",
-  "When the first ISO is published, this page carries the file, its exact size and its SHA-256 — all read from a single data file, so the home page, releases and archives can never quote different numbers.")}
+  "Markhor OS 0.1.1, released 24 December 2026: Debian 13.8 with Markhor desktop 0.1.4.1. The file, its exact size and its SHA-256 are read from a single data file, so the home page, releases and archives can never quote different numbers.")}
  <div class="block-top">{status_card()}</div></section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">The details, as they stand</h2>
  <div class="prose-m"><table>
@@ -280,6 +284,20 @@ page("downloads.html","Downloads","Download Markhor OS: honest ISO status, size,
   <tr><th>SHA-256</th><td>{f"<code>{R['iso_sha256']}</code>" if R["iso_sha256"] else "Published with the ISO, never before it."}</td></tr>
   <tr><th>Host</th><td>{R["download_host"]}</td></tr>
  </table></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Platforms, honestly</h2>
+ <div class="prose-m"><table><tr><th>Platform</th><th>Status</th><th>What it means</th></tr>
+ {''.join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a,b,c in R["platforms"])}
+ </table>
+ <p>Desktop packages (.deb, version {R["desktop_version"]}, all four architectures) are in the <a href="{R['links']['desktop_releases']}">Markhor desktop releases</a>. Markhor OS is a hobby project based on Debian 13. Images are tested in virtual machines as stated per platform; real-hardware testing is limited. Back up your data before installing. Secure Boot must be turned off to boot the ISO.</p></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Lightweight and security, measured</h2>
+ <div class="prose-m"><ul>
+ <li><strong>Size:</strong> ISO 1.503 GiB, smaller than 0.1 (1.52 GiB) after dropping duplicate applications; 1,289 live packages, 1,201 installed, 3.4 GiB used on the installed root.</li>
+ <li><strong>Memory:</strong> 453 MB RAM at the installed desktop with a terminal open in QEMU, up from 412 MB in 0.1 — the newer desktop plus the services below. Stated plainly rather than hidden; zram is enabled.</li>
+ <li><strong>Firewall:</strong> nftables on, default-deny incoming; exceptions are loopback, established replies, ICMP and mDNS (UDP 5353, for driverless printers). No TCP port listens on an external interface; CUPS is localhost-only.</li>
+ <li><strong>Automatic updates:</strong> Debian security suite only, daily package lists, never reboots on its own.</li>
+ <li><strong>AppArmor</strong> enforcing in the installed system (111 profiles, 12 in enforce mode); <strong>no SSH server</strong>; <strong>no telemetry</strong>.</li>
+ <li><strong>Live session:</strong> user <code>markhor</code>, password <code>markhor</code>, autologin with passwordless sudo in the live session only. An installed system has only the user you create. <strong>Secure Boot must be off</strong> to boot the ISO.</li>
+ </ul><p>These are sane desktop defaults, verified in the installed virtual machine — not a hardened or audited system, and not claimed as one.</p></div></section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Verify what you downloaded</h2>
  <div class="prose-m"><p>An ISO is a whole operating system. Check it before you boot it — a truncated download and a tampered file look identical until you do.</p>
  <pre><code>sha256sum markhor-os-*.iso
@@ -304,13 +322,23 @@ page("releases.html","Releases","Markhor OS releases and release notes, with tes
   <li>Known issues are written down before the link is published, not after someone finds them.</li></ol>
  <p>{'Proven so far for the current image: ' + '; '.join(R["tested"]) + '.' if R["tested"] else "No image has completed that list yet, which is exactly why there is no download link."}</p>
  <p>The desktop has its own releases, separately, at <a href="{GH}">github.com/mahtab2003/Markhor</a> — currently v{R["desktop_version"]}. Markhor OS versions will not pretend to be desktop versions.</p></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">0.1.1 — 24 December 2026</h2>
+ <div class="prose-m"><ul>
+ <li>Markhor desktop 0.1.4.1 on Debian 13.8; Highlands default wallpaper everywhere: boot menu, splash, login, live and installed desktop.</li>
+ <li>Login screen fixed: your user is preselected, no raw locale code in the top bar. Plymouth splash gained a real progress line. Installer restyled with readable contrast, partition bars and a screenshot slideshow.</li>
+ <li>Duplicate applications dropped (Evince, mpv, Ristretto, KDE System Settings); ISO 1.503 GiB vs 1.52 GiB, packages 1,289 vs 1,342. RAM 453 MB vs 412 MB in QEMU — up, stated plainly.</li>
+ <li>Security defaults added and verified installed: nftables default-deny incoming, security-only automatic updates, AppArmor, no SSH server, no telemetry.</li>
+ <li>Full UEFI install proven in QEMU again on the final image; BIOS live boot proven. BIOS install, real hardware and apt over the internet remain unproven. Secure Boot must be off for the ISO.</li>
+ </ul><p>Full notes and the ISO: <a href="{R['links']['os_release']}">GitHub Release v0.1.1</a>. Test record and screenshots are in the <a href="{R['links']['os_github']}">MarkhorOS repository</a>.</p></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Earlier releases</h2>
+ <div class="prose-m"><ul>{''.join(f"<li><strong>{x['version']}</strong> ({x['date']}): {x['note']} SHA-256 <code>{x['iso_sha256']}</code></li>" for x in R["previous_releases"])}</ul></div></section>
  <section>{honest()}</section></div>''')
 
 prev = R["previous_releases"]
 page("archives.html","Archives","Older Markhor OS images and checksums.",
  f'''<div class="m-sections"><section>{hero("Archives","Old images, kept honestly.",
   "Superseded ISOs will stay listed here with their checksums and the reason they were superseded. Unpublished and untested builds are never linked.")}
- <div class="block-top">{''.join(f'<div class="card card-flow"><h3>{p["version"]}</h3><p class="text-msub dark:text-dsub">{p.get("note","")}</p></div>' for p in prev) if prev else
+ <div class="block-top">{''.join(f'<div class="card card-flow"><h3>Markhor OS {p["version"]} — {p["date"]}</h3><p class="text-msub dark:text-dsub">{p.get("note","")}</p><div class="prose-m"><table><tr><th>File</th><td>{p["iso_filename"]}</td></tr><tr><th>Size</th><td>{p["iso_size"]}</td></tr><tr><th>SHA-256</th><td><code>{p["iso_sha256"]}</code></td></tr></table></div></div>' for p in prev) if prev else
   f'<div class="card card-flow"><span class="icon-chip">{icon("archive",20)}</span><h3 style="font-size:1.15rem">Nothing archived yet</h3><p class="text-msub dark:text-dsub">There has been no public Markhor OS release, so there is nothing to archive. This page exists so that the first release has somewhere honest to retire to, with its checksum intact.</p></div>'}
  </div></section></div>''')
 
@@ -409,13 +437,13 @@ guide("guide-development.html","Development: build the ISO","How Markhor OS is b
  <li>Demo users in screenshots and test images, never a real person's account.</li>
  <li>Non-free firmware is an explicit, documented, reversible decision, because Wi-Fi that works and a purely free image are both real values.</li></ul>
  <h2>Building it</h2>
- <p>The distribution repository is not public yet — the repository has to be created by the project owner first, and this page will link it the day it exists rather than linking a guess. The shape of the build, so you can judge it before then:</p>
- <pre><code># on a Debian or Ubuntu host with the live-image tooling installed
-git clone &lt;distribution repository&gt;   # link published here when public
-cd markhor-os
-# read README.md first: base, package list, firmware decision, known limits
-./build.sh          # exact entry point is documented in that repository</code></pre>
- <p>Expect to need several gigabytes of free disk, root or fakeroot for the image assembly, and patience: a from-scratch base downloads a lot of Debian. We will not publish build times or image sizes here until they are measured on the finished build.</p>
+ <p>The distribution repository is public: <a href="{R['links']['os_github']}">github.com/mahtab2003/MarkhorOS</a>, dev branch.</p>
+ <pre><code># on a Debian or Ubuntu host, as root, with the tooling in README.md
+git clone https://github.com/mahtab2003/MarkhorOS.git
+cd MarkhorOS &amp;&amp; git checkout dev
+mkdir -p input &amp;&amp; cp /path/to/markhor_X.Y.Z_amd64.deb input/
+sudo ./build.sh</code></pre>
+ <p>Expect to need several gigabytes of free disk and patience: a from-scratch base downloads a lot of Debian. The 0.1.1 image measured 1.503 GiB; build times depend on your machine and mirror, so none are claimed.</p>
  <h2>Testing it</h2>
  <pre><code>qemu-system-x86_64 -m 4096 -smp 4 -cdrom markhor-os.iso \\
   -drive file=test-disk.qcow2,format=qcow2,if=virtio</code></pre>
@@ -428,6 +456,10 @@ page("blog.html","Blog","Markhor OS development notes.",
  f'''<div class="m-sections"><section>{hero("Blog","Development notes, written when there is something to say.",
   "No schedule, no filler, no announcement of things that have not happened.")}
  <div class="card-grid sm:grid-cols-2">
+  <a class="card card-link" href="blog-0-1-1.html">
+   <p class="pill">24 December 2026</p>
+   <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">Markhor OS 0.1.1: smaller ISO, sane security defaults, honest platforms</h3>
+   <p class="card-text text-sm text-msub dark:text-dsub">Desktop 0.1.4.1, Highlands everywhere, greeter and installer fixes, a firewall and security-only updates — and a per-platform table that says plainly which images do not exist yet.</p></a>
   <a class="card card-link" href="blog-install-proven.html">
    <p class="pill">18 December 2026</p>
    <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">The install finished, and the installed system booted</h3>
@@ -479,10 +511,38 @@ page("blog-install-proven.html","The install finished, and the installed system 
  <p>Screenshots from that exact run are on the <a href="preview.html">preview page</a>, and the full test record lives in the distribution repository.</p>
  <h2>What is still not proven</h2>
  <p>Just as plainly: <strong>BIOS-mode install</strong> (BIOS live boot only), <strong>real hardware</strong> \u2014 Wi-Fi, GPU, sound, suspend \u2014 <strong>apt over the internet</strong> (the test guest had DHCP but no proven way out), and a virtio-blk install target. <strong>Secure Boot must be off</strong>, by design. The installed greeter asks you to type your username and shows \u201cen_US.utf8\u201d in its top bar; both are recorded as known issues, not hidden. Emulation timing is meaningless, so no install-time number is claimed here.</p>
- <p>The ISO is on Google Drive and its checksum is on the <a href="downloads.html">downloads page</a>; if the link asks for access, public sharing has not been opened by the owner yet. The next real gate is a person booting this on actual hardware and saying what happened. If that is you: virtual machine or spare machine first, backups, and please report what breaks.</p>
+ <p>That was 0.1; it has since been superseded by <a href="blog-0-1-1.html">0.1.1</a>, and public sharing of the 0.1 image has been closed. The current ISO and checksum are on the <a href="downloads.html">downloads page</a>. The next real gate is a person booting this on actual hardware and saying what happened. If that is you: virtual machine or spare machine first, backups, and please report what breaks.</p>
  </div></section>
- <section>{shot(*SHOTS[8])}</section>
- <section>{shot(*SHOTS[9])}</section>
+ <section>{shot(*SHOTS[10])}</section>
+ <section>{shot(*SHOTS[12])}</section>
+ <section>{honest()}</section></div>''', current="blog.html")
+
+page("blog-0-1-1.html","Markhor OS 0.1.1",
+ "Markhor OS 0.1.1 released 24 December 2026: desktop 0.1.4.1, Highlands everywhere, security defaults, measured size and RAM, and an honest per-platform table.",
+ f'''<div class="m-sections"><section>
+ <p class="pill">24 December 2026 \u00b7 NXTSDEV</p>
+ <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-top:16px">Markhor OS 0.1.1: smaller ISO, sane security defaults, honest platforms</h1>
+ <div class="prose-m block-top">
+ <p>Markhor OS 0.1.1 is released: Debian 13.8 with Markhor desktop 0.1.4.1, on <a href="{R['links']['os_release']}">GitHub Releases</a>. The ISO is 1,614,348,288 bytes (1.503 GiB), SHA-256 <code>{R["iso_sha256"]}</code> — verify it on the <a href="downloads.html">downloads page</a> before booting anything.</p>
+ <h2>What changed</h2>
+ <ul>
+ <li><strong>Highlands everywhere:</strong> the desktop default wallpaper now covers the boot menu, splash, login screen, live session and installed desktop.</li>
+ <li><strong>Greeter fixed:</strong> your user is shown and preselected at login — type only the password — and the top bar shows a human-readable date instead of a raw locale code.</li>
+ <li><strong>Splash and installer:</strong> Plymouth gained a real progress line; Calamares gained a light Markhor sidebar with readable contrast, partition bars, a screenshot slideshow and real links.</li>
+ <li><strong>Package audit:</strong> duplicate Evince, mpv, Ristretto and KDE System Settings dropped; Mousepad, Blueman, GParted and ffmpeg kept because something real needs them. Live packages 1,342 to 1,289; ISO 1.52 GiB to 1.503 GiB.</li>
+ </ul>
+ <h2>Security defaults, verified — not marketing</h2>
+ <p>0.1.1 turns on an nftables firewall with default-deny incoming (loopback, established replies, ICMP and mDNS excepted), automatic updates from Debian's security suite only, and AppArmor in the installed system. There is no SSH server and no telemetry. Each was checked in the installed virtual machine, including the listening-socket list: only CUPS, on localhost. These are sane desktop defaults, not a hardened system, and this post is not claiming one.</p>
+ <h2>The number that went up</h2>
+ <p>RAM at the installed desktop, terminal open, in QEMU: <strong>453 MB, up from 412 MB in 0.1</strong>. The newer desktop and the new services cost memory. The ISO got smaller and the running system got slightly heavier; both facts are on the downloads page, because publishing only the flattering one is how numbers stop meaning anything.</p>
+ <h2>Platforms, honestly</h2>
+ <p>0.1.1 is an amd64 ISO. There is no arm64 or Raspberry Pi image yet: both are planned next, and neither will be published until it passes real testing — for the Pi, that means real Pi hardware, not emulation. i386 and armhf get the desktop .deb only; Debian 13 has no i386 kernel or installer at all, so no honest i386 image exists to build. The full table is on the <a href="downloads.html">downloads page</a>.</p>
+ <h2>Still not proven</h2>
+ <p>BIOS-mode installation, real hardware (Wi-Fi, GPU, sound, suspend), apt over the internet from the live session. <strong>Secure Boot must be off</strong> to boot the ISO. Proven on the final image: UEFI live boot, a full Calamares install, installed boot and login, BIOS live boot, and the security defaults above. Screenshots are on the <a href="preview.html">preview page</a>; the test record is in the repository.</p>
+ <p>Hobby project, AI-assisted coding, GPL-3.0, no warranty and no liability. Virtual machine or spare machine first, backups, and please report what breaks.</p>
+ </div></section>
+ <section>{shot(*SHOTS[10])}</section>
+ <section>{shot(*SHOTS[12])}</section>
  <section>{honest()}</section></div>''', current="blog.html")
 
 # ---------- contributing / donate / faq / licence / 404 ----------
@@ -492,7 +552,7 @@ page("contributing.html","Contributing","How to help Markhor OS: test on real ha
  <div class="card-grid sm:grid-cols-2 lg:grid-cols-3">
   {card("cpu","Test on real hardware","Firmware, Wi-Fi, GPU, suspend, trackpad, sound. A virtual machine proves none of these, and we will keep saying so until people like you have.")}
   {card("file-text","Report precisely","Hardware model, what you did, what you expected, what happened, a screenshot. 'Looks broken' is a mood; 'Dock reserves a band at 1366x768, compositor off' is a fix.")}
-  {card("terminal","Code","The desktop is Rust and public on GitHub. The distribution repository will be linked here when the owner has created it — not before.")}
+  {card("terminal","Code","The desktop is Rust and public on GitHub, and so is the distribution: build script, package list and test record, all on the dev branch.")}
   {card("palette","Themes and wallpapers","Themes are token files. A good theme with measured contrast in light and dark is a real contribution.")}
   {card("book","Documentation","If a guide here confused you, that is a documentation bug with a known reproduction: you. Tell us where you stopped.")}
   {card("globe","Translation","Human-readable names are a project rule. Translations that keep that rule are welcome as the desktop's language support matures.")}
@@ -523,18 +583,18 @@ page("donate.html","Donate","Support Markhor OS — donation links are not set u
  </section></div>''')
 
 FAQS = [
- ("Is there a download yet?", f"No. {R['status_detail']} The <a href='downloads.html'>downloads page</a> is the only place the link will appear first."),
+ ("Is there a download yet?", f"Yes: Markhor OS {R['version']}, released {R['release_date']}, from GitHub Releases. {R['status_detail']} The <a href='downloads.html'>downloads page</a> carries the file, size, SHA-256 and known issues."),
  ("Is Markhor OS Debian?", "No. It is based on Debian stable and uses Debian's repositories, and it is not Debian, nor affiliated with or endorsed by the Debian Project. Debian's name and logo are theirs; the markhor is ours."),
  ("Is it macOS? Will my Mac apps run?", "No, and no. Markhor is an original, macOS-inspired desktop for Linux. It is not affiliated with Apple, contains no Apple code or artwork, and runs Linux applications from Debian."),
  ("Why X11 and not Wayland?", "Because the desktop is written for X11 and works there today, including with the compositor off. A Wayland port is not promised and has no date. Honest scope beats a roadmap graphic."),
- ("How light is it, in numbers?", "Unmeasured, so unpublished. When the finished ISO exists, memory and boot time will be measured in stated conditions and printed with those conditions — not before."),
- ("What hardware do I need?", "64-bit x86 (amd64). Beyond that, no minimum specification is claimed until the ISO has been tested enough to state one honestly. Test in a virtual machine first."),
+ ("How light is it, in numbers?", "Measured in QEMU and printed with conditions: 453 MB RAM at the installed desktop with a terminal open (0.1 was 412 MB), 3.4 GiB installed, 1.503 GiB ISO. Emulation boot times are meaningless, so none are claimed."),
+ ("What hardware do I need?", "64-bit x86 (amd64) for the ISO; arm64 and Raspberry Pi images are planned next, i386 and armhf get the desktop .deb only — see the downloads page table. No minimum specification is claimed beyond that. Test in a virtual machine first."),
  ("Does Wi-Fi work? What about non-free firmware?", "Unproven on real hardware. Non-free firmware inclusion is an explicit, documented decision in the release notes, because working Wi-Fi and a purely free image genuinely conflict. Check the release you download."),
- ("Secure Boot?", "Not confirmed yet. The downloads page will state it plainly once tested; until then you may need to turn Secure Boot off."),
+ ("Secure Boot?", "Must be turned off to boot the ISO — the live GRUB is unsigned, by design. The installed system gets Debian's signed shim and GRUB."),
  ("Who writes this? Is it AI?", "NXTSDEV, as a hobby, with AI-assisted coding — directed, reviewed and re-tested by a human who rejects work that fails his own tests. The running system contains no AI assistant and no telemetry."),
  ("What does no warranty mean in practice?", "GPL-3.0, provided as-is. If it eats a partition, that is genuinely awful and genuinely not compensable. Backups, a virtual machine first, and a spare disk are the whole safety story."),
- ("Can I install the desktop without the distribution?", f"Yes — that came first. The Markhor desktop is at <a href='{GH}'>github.com/mahtab2003/Markhor</a>, currently v{R['desktop_version']}, and has its own website and releases."),
- ("Where is the distribution source?", "In local git until the project owner creates the public repository. This site will link it the day it exists. A link to a repository that does not exist yet would be decoration."),
+ ("Can I install the desktop without the distribution?", f"Yes — that came first. The Markhor desktop is at <a href='{GH}'>github.com/mahtab2003/Markhor</a>, currently v{R['desktop_version']}, with .deb packages for amd64, arm64, armhf and i386 in its releases."),
+ ("Where is the distribution source?", f"Public, GPL-3.0, at <a href='{R['links']['os_github']}'>github.com/mahtab2003/MarkhorOS</a> on the dev branch, including the build script, package list, test record and screenshots."),
  ("How do I get support?", f"There is no support desk. <a href='{ISSUES}'>GitHub issues</a> is the channel, and a precise report gets the best response a hobby project can give."),
 ]
 page("faq.html","FAQ","Honest answers about Markhor OS: downloads, Debian, hardware, AI-assisted coding, warranty.",
@@ -556,7 +616,7 @@ page("licence.html","Licence & credits","GPL-3.0 for Markhor OS code and site; D
  <h2>Components</h2>
  <ul><li><strong>Debian</strong> — the base system and repositories. Debian is a trademark of Software in the Public Interest, Inc.</li>
  <li><strong>Linux kernel</strong> — GPL-2.0 with the syscall exception. Linux is a trademark of Linus Torvalds.</li>
- <li><strong>LightDM</strong>, <strong>Calamares</strong> (planned installer), <strong>X.Org</strong> — under their respective free licences.</li>
+ <li><strong>LightDM</strong>, <strong>Calamares</strong> (installer), <strong>X.Org</strong> — under their respective free licences.</li>
  <li><strong>Inter</strong> typeface — SIL Open Font License.</li>
  <li><strong>Icons on this site</strong> — a Lucide subset (ISC) plus matching original stroke icons.</li>
  <li><strong>Tailwind CSS</strong> — MIT, build time only; no CDN, no tracking.</li></ul>

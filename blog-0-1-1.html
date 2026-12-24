@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markhor OS 0.1.1 — Markhor OS</title>
+<meta name="description" content="Markhor OS 0.1.1 released 24 December 2026: desktop 0.1.4.1, Highlands everywhere, security defaults, measured size and RAM, and an honest per-platform table.">
+<link rel="canonical" href="https://markhor-os.nxtsdev.com/blog-0-1-1.html">
+<link rel="sitemap" type="application/xml" href="https://markhor-os.nxtsdev.com/sitemap.xml">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("markhor-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body class="bg-mbg text-mtext dark:bg-dbg dark:text-dtext antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[70] focus:m-3 focus:bg-msurface focus:px-4 focus:py-2 focus:rounded-lg dark:focus:bg-dsurface">Skip to content</a>
+<header class="glass sticky top-0 z-40 border-b border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter flex items-center gap-3" style="min-height:60px">
+  <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight text-[1.05rem] mr-auto whitespace-nowrap" aria-label="Markhor OS home"><img src="assets/logo/markhor-circle.svg" alt="" width="30" height="30" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="30" height="30" class="hidden dark:block"><span>Markhor <span class="text-maccent dark:text-daccent">OS</span></span></a>
+  <nav class="hidden lg:flex items-center gap-0.5" aria-label="Main"><a class="nav-link" href="features.html">Features</a><a class="nav-link" href="preview.html">Preview</a><a class="nav-link" href="downloads.html">Downloads</a><a class="nav-link" href="releases.html">Releases</a><a class="nav-link" href="guides.html">Guides</a><a class="nav-link" href="blog.html" aria-current="page">Blog</a><a class="nav-link" href="faq.html">FAQ</a></nav>
+  <button id="theme-toggle" type="button" class="nav-link" aria-label="Toggle light and dark mode">
+    <span class="dark:hidden"><svg aria-hidden="true" class=""
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="19"
+  height="19"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg></span><span class="hidden dark:block"><svg aria-hidden="true" class=""
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="19"
+  height="19"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg></span></button>
+  <a href="downloads.html" class="btn btn-primary header-dl" style="padding:8px 16px"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</a>
+  <button id="drawer-open" type="button" class="nav-link lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+ </div>
+</header>
+<div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+ <div class="drawer-head"><span>Menu</span>
+  <button id="drawer-close" type="button" class="nav-link" aria-label="Close menu"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+ </div>
+ <nav class="flex flex-col" style="padding:8px 0" aria-label="Menu"><a class="drawer-link" href="index.html">Home</a><a class="drawer-link" href="features.html">Features</a><a class="drawer-link" href="preview.html">Preview</a><a class="drawer-link" href="downloads.html">Downloads</a><a class="drawer-link" href="releases.html">Releases</a><a class="drawer-link" href="guides.html">Guides</a><a class="drawer-link" href="blog.html" aria-current="page">Blog</a><a class="drawer-link" href="faq.html">FAQ</a><a class="drawer-link" href="archives.html">Archives</a><a class="drawer-link" href="contributing.html">Contributing</a><a class="drawer-link" href="donate.html">Donate</a><a class="drawer-link" href="licence.html">Licence & credits</a></nav>
+ <div class="drawer-foot">
+  <a class="drawer-link" href="https://github.com/mahtab2003/Markhor">Markhor desktop on GitHub</a>
+ </div>
+</aside>
+<main id="main"><div class="m-sections"><section>
+ <p class="pill">24 December 2026 · NXTSDEV</p>
+ <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-top:16px">Markhor OS 0.1.1: smaller ISO, sane security defaults, honest platforms</h1>
+ <div class="prose-m block-top">
+ <p>Markhor OS 0.1.1 is released: Debian 13.8 with Markhor desktop 0.1.4.1, on <a href="https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1">GitHub Releases</a>. The ISO is 1,614,348,288 bytes (1.503 GiB), SHA-256 <code>22bdab6f8944a67a5489a020171f0ff217097a440a86c527b0922a41da09c821</code> — verify it on the <a href="downloads.html">downloads page</a> before booting anything.</p>
+ <h2>What changed</h2>
+ <ul>
+ <li><strong>Highlands everywhere:</strong> the desktop default wallpaper now covers the boot menu, splash, login screen, live session and installed desktop.</li>
+ <li><strong>Greeter fixed:</strong> your user is shown and preselected at login — type only the password — and the top bar shows a human-readable date instead of a raw locale code.</li>
+ <li><strong>Splash and installer:</strong> Plymouth gained a real progress line; Calamares gained a light Markhor sidebar with readable contrast, partition bars, a screenshot slideshow and real links.</li>
+ <li><strong>Package audit:</strong> duplicate Evince, mpv, Ristretto and KDE System Settings dropped; Mousepad, Blueman, GParted and ffmpeg kept because something real needs them. Live packages 1,342 to 1,289; ISO 1.52 GiB to 1.503 GiB.</li>
+ </ul>
+ <h2>Security defaults, verified — not marketing</h2>
+ <p>0.1.1 turns on an nftables firewall with default-deny incoming (loopback, established replies, ICMP and mDNS excepted), automatic updates from Debian's security suite only, and AppArmor in the installed system. There is no SSH server and no telemetry. Each was checked in the installed virtual machine, including the listening-socket list: only CUPS, on localhost. These are sane desktop defaults, not a hardened system, and this post is not claiming one.</p>
+ <h2>The number that went up</h2>
+ <p>RAM at the installed desktop, terminal open, in QEMU: <strong>453 MB, up from 412 MB in 0.1</strong>. The newer desktop and the new services cost memory. The ISO got smaller and the running system got slightly heavier; both facts are on the downloads page, because publishing only the flattering one is how numbers stop meaning anything.</p>
+ <h2>Platforms, honestly</h2>
+ <p>0.1.1 is an amd64 ISO. There is no arm64 or Raspberry Pi image yet: both are planned next, and neither will be published until it passes real testing — for the Pi, that means real Pi hardware, not emulation. i386 and armhf get the desktop .deb only; Debian 13 has no i386 kernel or installer at all, so no honest i386 image exists to build. The full table is on the <a href="downloads.html">downloads page</a>.</p>
+ <h2>Still not proven</h2>
+ <p>BIOS-mode installation, real hardware (Wi-Fi, GPU, sound, suspend), apt over the internet from the live session. <strong>Secure Boot must be off</strong> to boot the ISO. Proven on the final image: UEFI live boot, a full Calamares install, installed boot and login, BIOS live boot, and the security defaults above. Screenshots are on the <a href="preview.html">preview page</a>; the test record is in the repository.</p>
+ <p>Hobby project, AI-assisted coding, GPL-3.0, no warranty and no liability. Virtual machine or spare machine first, backups, and please report what breaks.</p>
+ </div></section>
+ <section><figure class="shot"><img src="assets/screenshots/os011-calamares-installing.png" alt="Calamares installing with screenshot slideshow and progress bar" loading="lazy"><figcaption class="shot-caption text-sm text-msub dark:text-dsub">Installing, with the screenshot slideshow and progress bar, in QEMU.</figcaption></figure></section>
+ <section><figure class="shot"><img src="assets/screenshots/os011-installed-desktop.png" alt="Installed Markhor OS 0.1.1 desktop after first login on Highlands" loading="lazy"><figcaption class="shot-caption text-sm text-msub dark:text-dsub">The installed system, ISO detached: first login to the Markhor desktop. 453 MB RAM used, 0 failed units.</figcaption></figure></section>
+ <section><div class="card card-flow">
+ <span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
+ <h3 style="font-size:1.15rem">Read this before you install anything</h3>
+ <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
+ <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
+ modesty, it is a description of a young desktop (version 0.1.4.1) in a young distribution. It comes with
+ <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
+ a spare USB stick first, keep backups, and please report what breaks.</p>
+ <p><a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor/issues"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Report a bug on GitHub</a></p></div></section></div></main>
+<footer class="border-t border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter" style="padding-block:48px">
+  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+   <div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" width="32" height="32" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="32" height="32" class="hidden dark:block">Markhor OS</div>
+    <p class="text-sm text-msub dark:text-dsub" style="margin-top:12px;line-height:1.65">A lightweight Linux distribution based on Debian stable, with the Markhor desktop as its native desktop. Built by NXTSDEV as a hobby, with AI-assisted coding.</p></div>
+   <nav aria-label="Project"><h2 class="font-semibold text-sm">Project</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="features.html">Features</a></li><li><a class="hover:underline" href="preview.html">Preview</a></li>
+    <li><a class="hover:underline" href="releases.html">Releases</a></li><li><a class="hover:underline" href="archives.html">Archives</a></li>
+    <li><a class="hover:underline" href="blog.html">Blog</a></li></ul></nav>
+   <nav aria-label="Help"><h2 class="font-semibold text-sm">Help</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li>
+    <li><a class="hover:underline" href="faq.html">FAQ</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li>
+    <li><a class="hover:underline" href="donate.html">Donate</a></li></ul></nav>
+   <nav aria-label="Elsewhere"><h2 class="font-semibold text-sm">Elsewhere</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor">Markhor desktop (GitHub)</a></li>
+    <li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor/issues">Report a bug</a></li>
+    <li><a class="hover:underline" href="licence.html">Licence &amp; credits</a></li>
+    <li><a class="hover:underline" href="downloads.html">Downloads</a></li></ul></nav>
+  </div>
+  <div class="text-xs text-msub dark:text-dsub" style="margin-top:40px;padding-top:20px;border-top:1px solid rgb(127 127 127/.25);line-height:1.7">
+   <p>Markhor OS and this website are free software under the GPL-3.0. Provided <strong>without any warranty</strong>; use at your own risk — no liability is accepted for data loss or damage. Back up before installing anything.</p>
+   <p style="margin-top:8px">Based on Debian. Markhor OS is not Debian, and is not affiliated with or endorsed by the Debian Project. Not affiliated with Apple Inc.; macOS is a trademark of Apple Inc. Linux is a trademark of Linus Torvalds.</p>
+  </div>
+ </div>
+</footer>
+<script>
+var d=document.documentElement;
+document.getElementById("theme-toggle").addEventListener("click",function(){
+ d.classList.toggle("dark");try{localStorage.setItem("markhor-theme",d.classList.contains("dark")?"dark":"light")}catch(e){}});
+var dr=document.getElementById("drawer"),bd=document.getElementById("drawer-backdrop"),
+    op=document.getElementById("drawer-open"),cl=document.getElementById("drawer-close"),last=null;
+function setDrawer(open){
+ dr.classList.toggle("open",open);bd.classList.toggle("open",open);
+ dr.setAttribute("aria-hidden",String(!open));op.setAttribute("aria-expanded",String(open));
+ document.body.classList.toggle("drawer-locked",open);
+ if(open){last=document.activeElement;cl.focus()}else if(last){last.focus()}}
+op.addEventListener("click",function(){setDrawer(true)});
+cl.addEventListener("click",function(){setDrawer(false)});
+bd.addEventListener("click",function(){setDrawer(false)});
+document.addEventListener("keydown",function(e){
+ if(!dr.classList.contains("open"))return;
+ if(e.key==="Escape")setDrawer(false);
+ if(e.key==="Tab"){var f=dr.querySelectorAll("a[href],button");if(!f.length)return;
+  var first=f[0],lastEl=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastEl.focus()}
+  else if(!e.shiftKey&&document.activeElement===lastEl){e.preventDefault();first.focus()}}});
+dr.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setDrawer(false)})});
+</script>
+</body></html>

@@ -67,12 +67,12 @@
  </div>
 </aside>
 <main id="main"><div class="m-sections"><section><p class="pill">Guides</p><h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin-top:16px">Development: build the ISO</h1><p class="text-msub dark:text-dsub" style="font-size:1.12rem;line-height:1.65;margin-top:16px;max-width:44rem">A distribution you cannot rebuild is a download, not free software in any useful sense. This is what the image is made of and how it is proven.</p><div class="prose-m block-top"><h2>What it is made of</h2>
- <ul><li><strong>Base:</strong> Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,342 packages.</li>
- <li><strong>Desktop:</strong> Markhor desktop, 0.1 series, Rust, X11, from <a href="https://github.com/mahtab2003/Markhor">github.com/mahtab2003/Markhor</a>.</li>
+ <ul><li><strong>Base:</strong> Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,289 live packages / 1,201 installed.</li>
+ <li><strong>Desktop:</strong> Markhor desktop 0.1.4.1, Rust, X11, from <a href="https://github.com/mahtab2003/Markhor">github.com/mahtab2003/Markhor</a>.</li>
  <li><strong>Login:</strong> LightDM with Markhor login customisation.</li>
- <li><strong>Installer:</strong> Calamares, branded, offline; full UEFI install completed in QEMU on 18 December 2026, installed system booted and logged in (see known issues for what is still unproven).</li>
+ <li><strong>Installer:</strong> Calamares, branded, offline; full UEFI install completed in QEMU on 24 December 2026, installed system booted and logged in (see known issues for what is still unproven).</li>
  <li><strong>Repositories:</strong> Debian's, by default. A signed repository carrying only the Markhor desktop is planned.</li>
- <li><strong>Architecture:</strong> amd64 (64-bit x86).</li></ul>
+ <li><strong>Architecture:</strong> amd64 (64-bit x86) ISO; other platforms: desktop .deb only, see downloads page.</li></ul>
  <h2>Principles the build follows</h2>
  <ul><li>Build minimal from scratch; never strip or remaster a Debian ISO.</li>
  <li>One desktop. If a package drags in a second desktop stack, that is a decision to argue about, not an accident to ship.</li>
@@ -80,13 +80,13 @@
  <li>Demo users in screenshots and test images, never a real person's account.</li>
  <li>Non-free firmware is an explicit, documented, reversible decision, because Wi-Fi that works and a purely free image are both real values.</li></ul>
  <h2>Building it</h2>
- <p>The distribution repository is not public yet — the repository has to be created by the project owner first, and this page will link it the day it exists rather than linking a guess. The shape of the build, so you can judge it before then:</p>
- <pre><code># on a Debian or Ubuntu host with the live-image tooling installed
-git clone &lt;distribution repository&gt;   # link published here when public
-cd markhor-os
-# read README.md first: base, package list, firmware decision, known limits
-./build.sh          # exact entry point is documented in that repository</code></pre>
- <p>Expect to need several gigabytes of free disk, root or fakeroot for the image assembly, and patience: a from-scratch base downloads a lot of Debian. We will not publish build times or image sizes here until they are measured on the finished build.</p>
+ <p>The distribution repository is public: <a href="https://github.com/mahtab2003/MarkhorOS">github.com/mahtab2003/MarkhorOS</a>, dev branch.</p>
+ <pre><code># on a Debian or Ubuntu host, as root, with the tooling in README.md
+git clone https://github.com/mahtab2003/MarkhorOS.git
+cd MarkhorOS &amp;&amp; git checkout dev
+mkdir -p input &amp;&amp; cp /path/to/markhor_X.Y.Z_amd64.deb input/
+sudo ./build.sh</code></pre>
+ <p>Expect to need several gigabytes of free disk and patience: a from-scratch base downloads a lot of Debian. The 0.1.1 image measured 1.503 GiB; build times depend on your machine and mirror, so none are claimed.</p>
  <h2>Testing it</h2>
  <pre><code>qemu-system-x86_64 -m 4096 -smp 4 -cdrom markhor-os.iso \
   -drive file=test-disk.qcow2,format=qcow2,if=virtio</code></pre>
@@ -97,7 +97,7 @@ cd markhor-os
  <h3 style="font-size:1.15rem">Read this before you install anything</h3>
  <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
  <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
- modesty, it is a description of a young desktop (0.1 series) on a first ISO. It comes with
+ modesty, it is a description of a young desktop (version 0.1.4.1) in a young distribution. It comes with
  <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
  a spare USB stick first, keep backups, and please report what breaks.</p>
  <p><a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor/issues"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Report a bug on GitHub</a></p></div></section></div></main>

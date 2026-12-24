@@ -101,7 +101,7 @@ body{font-family:var(--font-sans)}
 .prose-m>:is(p,ul,ol){max-width:var(--prose)}
 .card.card-flow p{max-width:var(--prose)}
 /* Mobile off-canvas menu (below lg): plain panel, plain links.
-   Mehtab, 2026-12-18: the glass/blur version with tinted icon chips and a
+   Owner, 2026-12-18: the glass/blur version with tinted icon chips and a
    marketing footer was "too fancy which is not good". Solid surface, no
    blur, no icons, no pills, one divider, short slide. Keep it that way. */
 .drawer-backdrop{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.45);

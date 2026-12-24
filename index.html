@@ -69,7 +69,7 @@
 <main id="main"><div class="m-sections">
  <section style="text-align:center;padding-top:16px">
   <div class="flex justify-center"><img src="assets/logo/markhor-circle.svg" alt="" width="76" height="76" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="76" height="76" class="hidden dark:block"></div>
-  <p class="pill" style="margin-top:20px"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg> 0.1 ISO VM-tested, UEFI install proven · Desktop 0.1 series</p>
+  <p class="pill" style="margin-top:20px"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg> 0.1.1 ISO VM-tested, UEFI install proven · Desktop 0.1.4.1</p>
   <h1 class="font-bold tracking-tight" style="font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.05;margin-top:18px">Debian underneath.<br>Markhor on top.</h1>
   <p class="text-msub dark:text-dsub" style="font-size:1.18rem;line-height:1.65;margin:18px auto 0;max-width:42rem">
    Markhor OS is a lightweight Linux distribution based on Debian stable, built from a minimal base with one
@@ -94,7 +94,7 @@
   <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
 </svg>See it first</a>
    <a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Desktop on GitHub</a></div>
-  <div class="block-top" style="max-width:62rem;margin-inline:auto"><figure class="shot"><img src="assets/screenshots/desktop-light.png" alt="Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on the Highlands wallpaper, a leaping markhor against the moon over mountains" loading="lazy"><figcaption class="shot-caption text-sm text-msub dark:text-dsub">The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release.</figcaption></figure></div>
+  <div class="block-top" style="max-width:62rem;margin-inline:auto"><figure class="shot"><img src="assets/screenshots/desktop-light.png" alt="Markhor desktop in light mode: menu bar, Dock, clock and calendar widgets on the Highlands wallpaper, a leaping markhor against the moon over mountains" loading="lazy"><figcaption class="shot-caption text-sm text-msub dark:text-dsub">The Markhor desktop, light. Menu bar, Dock, clock and calendar widgets. A real screenshot, not a mock-up. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike.</figcaption></figure></div>
  </section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">What you actually get</h2>
   <p class="text-msub dark:text-dsub" style="margin-top:8px;max-width:44rem;line-height:1.65">Everything below is either true today or marked planned. No download counts, no testimonials, no invented numbers — this project is too young to have any, and would rather say so.</p>
@@ -129,7 +129,7 @@
   stroke-linejoin="round"
 >
   <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
-</svg></span><h3 class="card-heading" style="margin-top:14px">Light, but complete</h3><p class="card-text text-sm text-msub dark:text-dsub">Unnecessary weight is removed; a complete daily-driver set is the goal. X11 and a Rust desktop rather than a large desktop stack — we publish no memory or speed numbers until we have measured them on the real ISO.</p></div>
+</svg></span><h3 class="card-heading" style="margin-top:14px">Light, but complete</h3><p class="card-text text-sm text-msub dark:text-dsub">Measured in QEMU, stated plainly: 453 MB RAM at the installed desktop with a terminal open (up from 412 MB in 0.1 — newer desktop, firewall and update services), 3.4 GiB installed, 1.503 GiB ISO. Complete daily-driver set, no second desktop.</p></div>
    <div class="card"><span class="icon-chip"><svg aria-hidden="true" class=""
   class="lucide lucide-lock"
   xmlns="http://www.w3.org/2000/svg"
@@ -145,8 +145,21 @@
   <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
 </svg></span><h3 class="card-heading" style="margin-top:14px">LightDM, Markhor-styled</h3><p class="card-text text-sm text-msub dark:text-dsub">LightDM handles login, with Markhor login customisation, so the first screen you see belongs to the same design as the rest.</p></div>
-   <div class="card"><span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg></span><h3 class="card-heading" style="margin-top:14px">Calamares installer — planned</h3><p class="card-text text-sm text-msub dark:text-dsub">A graphical Calamares installer is planned for the first ISO. It will be described as working on this site only after an install to a virtual disk, and a reboot into the installed system, have actually been proven.</p></div>
-   <div class="card"><span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></span><h3 class="card-heading" style="margin-top:14px">Desktop updates — planned</h3><p class="card-text text-sm text-msub dark:text-dsub">Markhor desktop updates via our own signed APT repository, one source line preconfigured in the ISO, is the plan. Until that repository exists and is tested, this is a plan, not a feature.</p></div>
+   <div class="card"><span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="2" y1="12" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg></span><h3 class="card-heading" style="margin-top:14px">Calamares installer — proven in a VM</h3><p class="card-text text-sm text-msub dark:text-dsub">A full UEFI install to a virtual disk completed on 24 December 2026 and the installed system booted and logged in. BIOS install and real hardware are not proven yet, and the site keeps saying so.</p></div>
+   <div class="card"><span class="icon-chip"><svg aria-hidden="true" class=""
+  class="lucide lucide-shield"
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+</svg></span><h3 class="card-heading" style="margin-top:14px">Sane security defaults</h3><p class="card-text text-sm text-msub dark:text-dsub">Firewall on with default-deny incoming, automatic security updates from Debian's security suite only, AppArmor enforcing in the installed system, no SSH server, no telemetry. Sensible defaults, not a hardened or audited system.</p></div>
   </div></section>
  <section><div class="split-grid lg:grid-cols-2">
   <div><h2 class="font-bold tracking-tight" style="font-size:1.8rem;line-height:1.15">Familiar shape, honest limits</h2>
@@ -166,20 +179,20 @@
 >
   <path d="m9 18 6-6-6-6" />
 </svg></a></p></div>
-  <figure class="shot"><img src="assets/screenshots/settings-moonlight.png" alt="System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator" loading="lazy"><figcaption class="shot-caption text-sm text-msub dark:text-dsub">System Settings. Moonlight is the desktop search; every toggle here controls a real setting. Current Markhor desktop default (Highlands wallpaper); the 0.1 ISO still ships the earlier wallpaper until the next OS release.</figcaption></figure>
+  <figure class="shot"><img src="assets/screenshots/settings-moonlight.png" alt="System Settings showing Moonlight search options with toggles for applications, files and notes, and calculator" loading="lazy"><figcaption class="shot-caption text-sm text-msub dark:text-dsub">System Settings. Moonlight is the desktop search; every toggle here controls a real setting. Highlands is the default wallpaper in the 0.1.1 ISO, live and installed alike.</figcaption></figure>
  </div></section>
  <section><div class="card card-flow">
  <span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
  <h3 style="font-size:1.15rem">Read this before you install anything</h3>
  <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
  <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
- modesty, it is a description of a young desktop (0.1 series) on a first ISO. It comes with
+ modesty, it is a description of a young desktop (version 0.1.4.1) in a young distribution. It comes with
  <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
  a spare USB stick first, keep backups, and please report what breaks.</p>
  <p><a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor/issues"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Report a bug on GitHub</a></p></div></section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Start here</h2>
   <div class="card-grid sm:grid-cols-2 lg:grid-cols-4">
-   <a class="card card-link" href="downloads.html"><span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span><h3 class="card-heading" style="margin-top:14px">Downloads</h3><p class="card-text text-sm text-msub dark:text-dsub">The honest status of the first ISO, and its checksum when it exists.</p></a>
+   <a class="card card-link" href="downloads.html"><span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span><h3 class="card-heading" style="margin-top:14px">Downloads</h3><p class="card-text text-sm text-msub dark:text-dsub">The 0.1.1 ISO, its exact size and SHA-256, and the honest per-platform table.</p></a>
    <a class="card card-link" href="guide-install.html"><span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span><h3 class="card-heading" style="margin-top:14px">Install guide</h3><p class="card-text text-sm text-msub dark:text-dsub">Write a USB stick, boot live, install, and verify what you downloaded.</p></a>
    <a class="card card-link" href="guide-customisation.html"><span class="icon-chip"><svg aria-hidden="true" class=""
   class="lucide lucide-palette"
