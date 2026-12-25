@@ -456,6 +456,10 @@ page("blog.html","Blog","Markhor OS development notes.",
  f'''<div class="m-sections"><section>{hero("Blog","Development notes, written when there is something to say.",
   "No schedule, no filler, no announcement of things that have not happened.")}
  <div class="card-grid sm:grid-cols-2">
+  <a class="card card-link" href="blog-arm64.html">
+   <p class="pill">25 December 2026</p>
+   <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">Markhor OS 0.1.1 for arm64: same release, second architecture</h3>
+   <p class="card-text text-sm text-msub dark:text-dsub">A UEFI arm64 ISO joins the existing 0.1.1 release after the same live-boot, install and login test in QEMU. What it is, what it is not (not a Raspberry Pi image), and the boot-menu defect we found.</p></a>
   <a class="card card-link" href="blog-0-1-1.html">
    <p class="pill">24 December 2026</p>
    <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">Markhor OS 0.1.1: smaller ISO, sane security defaults, honest platforms</h3>
@@ -469,6 +473,24 @@ page("blog.html","Blog","Markhor OS development notes.",
    <h3 class="card-heading" style="font-size:1.2rem;margin-top:14px">Introducing Markhor OS</h3>
    <p class="card-text text-sm text-msub dark:text-dsub">The desktop reached 0.1, so the distribution it was always meant to live in is being built: Debian stable, one desktop, and a first ISO that is in testing rather than in a download button.</p></a>
  </div></section></div>''')
+
+
+page("blog-arm64.html","Markhor OS 0.1.1 for arm64",
+ "Markhor OS 0.1.1 gained an arm64 UEFI ISO on 25 December 2026, same content as amd64, VM install test passed. Not a Raspberry Pi image; real ARM hardware untested.",
+ f'''<div class="m-sections"><section>
+ <p class="pill">25 December 2026 \u00b7 NXTSDEV</p>
+ <h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin-top:16px">Markhor OS 0.1.1 for arm64: same release, second architecture</h1>
+ <div class="prose-m block-top">
+ <p>The question after 0.1.1 was fair: only amd64, no other hardware? The desktop already shipped for four architectures, but the operating system image was amd64-only. That gap is now closed for 64-bit ARM: <code>markhor-os-0.1.1-arm64.iso</code> (1,577,863,168 bytes, 1.470 GiB) sits on the <a href="{R['links']['os_release']}">same v0.1.1 release</a> as the amd64 ISO. Same version, same content \u2014 Debian 13.8, Markhor desktop 0.1.4.1, Highlands, the same installer and security defaults \u2014 because an architecture addition is not a new version. Checksums for both images are on the <a href="downloads.html">downloads page</a>.</p>
+ <h2>What it is</h2>
+ <p>A UEFI-only live ISO for arm64 virtual machines and UEFI ARM systems, cross-built from scratch with debootstrap and qemu-user emulation, then put through the same gate as amd64: UEFI live boot to the desktop (399 MB RAM, 0 failed units), a full Calamares install to a blank disk, the ISO detached, installed boot, greeter with the user preselected, login, 374 MB RAM at the installed desktop, firewall and AppArmor verified, clean poweroff. All in QEMU with TCG emulation, which proves the image works and proves nothing about speed on real silicon.</p>
+ <h2>What it is not</h2>
+ <p><strong>Not a Raspberry Pi image.</strong> Pi boards do not boot like generic UEFI machines, and we will not claim Pi support from emulation; an experimental Pi 3/4 image is planned separately and needs real Pi hardware testing. It is also not tested on any real ARM laptop, single-board computer or Apple silicon machine. <strong>Secure Boot must be off</strong> to boot the ISO, same as amd64.</p>
+ <h2>Two defects worth naming</h2>
+ <p>Testing caught a real bug: the installed system dropped to a bare <code>grub&gt;</code> prompt when booted through the firmware fallback path, because Debian's signed GRUB looks for its configuration under <code>EFI/debian</code> while the installer had written it under <code>EFI/Markhor_OS</code>. Fixed, rebuilt, reinstalled, and the installed system now boots unaided; the same latent issue on amd64 is fixed in the builder for the next build. Second, the GRUB boot menu renders black on QEMU's virtio-gpu display \u2014 the default entry boots on timeout, but menu rendering on real ARM firmware is unproven, and we would rather say so than crop it out of the screenshots.</p>
+ <p>Hobby project, AI-assisted coding, GPL-3.0, no warranty and no liability. Virtual machine first, backups, and please report what breaks \u2014 especially if you boot it on real ARM hardware, which is the test we cannot do from here.</p>
+ </div></section>
+ <section>{honest()}</section></div>''', current="blog.html")
 
 page("blog-introducing-markhor-os.html","Introducing Markhor OS",
  "Why Markhor OS exists, what it is made of, and what is not true yet.",

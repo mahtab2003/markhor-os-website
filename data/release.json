@@ -1,1 +1,88 @@
-{"_readme":"SINGLE SOURCE OF TRUTH for ISO facts. Edit ONLY this file when a release is tested and uploaded, then run `npm run build`. Every page reads from here. Leave a field null until it is real and verified.","architecture":"amd64 (64-bit x86) ISO; other platforms: desktop .deb only, see downloads page","base":"Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,289 live packages / 1,201 installed","checksums_url":"https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1","codename":null,"desktop":"Markhor desktop 0.1.4.1","desktop_version":"0.1.4.1","donate_links":[],"download_host":"GitHub Releases (mahtab2003/MarkhorOS)","download_url":"https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1","installer":"Calamares, branded, offline; full UEFI install completed in QEMU on 24 December 2026, installed system booted and logged in (see known issues for what is still unproven)","iso_filename":"markhor-os-0.1.1-amd64.iso","iso_sha256":"22bdab6f8944a67a5489a020171f0ff217097a440a86c527b0922a41da09c821","iso_sha512":null,"iso_size":"1,614,348,288 bytes (1.503 GiB)","known_issues":["BIOS-mode install is not proven (BIOS live boot only), and neither are virtio-blk install targets, encrypted or manual partitioning; the completed install was UEFI to a SATA disk in QEMU.","No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.","Secure Boot must be off to boot the ISO (unsigned live GRUB), by design. The installed system gets Debian's signed shim and GRUB.","apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.","RAM at the installed desktop was 453 MB in QEMU, up from 412 MB in 0.1: the newer desktop plus firewall and update services. The ISO is smaller (1.503 GiB vs 1.52 GiB); memory use is not claimed lower.","AppArmor profiles are enforcing in the installed system; in the live session Debian's own service condition skips loading them.","Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.","Markhor is a young desktop (0.1 series). Expect rough edges, missing pieces and bugs."],"links":{"desktop_github":"https://github.com/mahtab2003/Markhor","desktop_issues":"https://github.com/mahtab2003/Markhor/issues","desktop_releases":"https://github.com/mahtab2003/Markhor/releases","os_github":"https://github.com/mahtab2003/MarkhorOS","os_issues":"https://github.com/mahtab2003/MarkhorOS/issues","os_release":"https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1","os_website_github":"https://github.com/mahtab2003/markhor-os-website"},"platforms":[["64-bit PC (amd64)","Live ISO with installer","Markhor OS 0.1.1 for 64-bit PCs (amd64) — live ISO with installer. Tested in virtual machines (UEFI and BIOS): live boot, installation, and first login. Not yet tested on real hardware by us. Secure Boot must be turned off."],["64-bit ARM (arm64)","Not yet — desktop package only","No Markhor OS image yet. An arm64 live ISO for UEFI systems and virtual machines is planned next; it will only be published after it passes the same virtual-machine install test as the amd64 image. The Markhor desktop package (.deb, version 0.1.4.1) is available now for Debian 13 arm64 systems."],["Raspberry Pi","Not yet","No Markhor OS image yet. A Pi image needs testing on real Pi hardware before we will offer it, and we have not done that testing. We will not claim Pi support based on emulation. An experimental arm64 image for Pi 3 and Pi 4 is planned next (Pi 5 is not supported by Debian 13). Pi 3 and Pi 4 owners can install the Markhor desktop package (.deb, arm64) on Debian 13 or 64-bit Raspberry Pi OS."],["32-bit ARM (armhf)","Desktop package only","No Markhor OS image. ARM boards each boot differently and Debian publishes no generic live image for them, so there is no single image we could honestly offer. The Markhor desktop package (.deb, version 0.1.4.1) is available for Debian 13 armhf systems (ARMv7 or newer). On 32-bit Raspberry Pi OS it should run on Pi 2 and newer, but not on Pi 1 or Pi Zero; we have not tested this on hardware."],["32-bit PC (i386)","Desktop package only — no image possible on Debian 13","There is no Markhor OS image, and there cannot be one based on Debian 13 — Debian 13 has no 32-bit PC kernel or installer; its i386 packages exist only for running 32-bit software on 64-bit systems. Most PCs sold since the mid-2000s are 64-bit and should use the amd64 image. A Markhor desktop package (.deb, version 0.1.4.1) for i386 is provided for existing 32-bit installs and chroots; it is not a supported way to install Markhor OS."]],"previous_releases":[{"date":"2026-12-17","iso_filename":"markhor-os-0.1-amd64.iso","iso_sha256":"e3d707dad4516640d93c89b2744cfb2eeb88bc199eb4db45ce4fd7a4274242c1","iso_size":"1,633,857,536 bytes (1.52 GiB)","note":"Superseded by 0.1.1 on 24 December 2026. Shipped Markhor desktop 0.1.2, the earlier default wallpaper, a greeter that asked for the username to be typed, and no firewall or automatic security updates. Public download sharing for this image has been closed; its checksum stays here so existing copies can still be verified.","version":"0.1"}],"release_date":"2026-12-24","status":"tested-iso","status_detail":"Markhor OS 0.1.1 ISO is built and VM-tested in QEMU: UEFI and BIOS live desktop, a full UEFI Calamares install completed end to end on 24 December 2026, and the installed system booted, logged in, and ran the Markhor desktop 0.1.4.1 with 453 MB RAM used and 0 failed units. BIOS install, real hardware and apt over the internet are not proven yet, and Secure Boot must be off to boot the ISO.","status_label":"0.1.1 ISO VM-tested, UEFI install proven","tested":["UEFI live boot of the final ISO to the Markhor desktop in QEMU, Highlands wallpaper, Plymouth progress line, 0 failed systemd units","BIOS live boot to the desktop","full Calamares install on 24 December 2026 (QEMU UEFI, blank 20 GiB SATA disk, erase-disk): partitioning with partition bars, unpack with screenshot slideshow, package removal, user creation, initramfs and bootloader jobs all completed","installed system booted with the ISO detached: GRUB, LightDM greeter with the user preselected and no raw locale code, login as the created demo user, Markhor desktop 0.1.4.1 on Highlands, 453 MB RAM used, 0 failed systemd units, 3.4 GiB used on the ext4 root, Settings verified, Debian apt sources","security defaults verified in the installed VM: nftables default-deny incoming active, only CUPS listening on localhost, no SSH server, unattended-upgrades security-suite-only, AppArmor 111 profiles loaded with 12 enforcing","hybrid BIOS+UEFI El Torito catalog verified"],"version":"0.1.1"}
+{
+ "_readme": "SINGLE SOURCE OF TRUTH for ISO facts. Edit ONLY this file when a release is tested and uploaded, then run `npm run build`. Every page reads from here. Leave a field null until it is real and verified.",
+ "architecture": "amd64 (64-bit x86) hybrid BIOS+UEFI ISO, and arm64 (64-bit ARM) UEFI-only ISO added 25 December 2026; other platforms: desktop .deb only, see downloads page",
+ "base": "Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13, amd64: 1,289 live / 1,201 installed packages; arm64: 1,271 live / 1,184 installed",
+ "checksums_url": "https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1",
+ "codename": null,
+ "desktop": "Markhor desktop 0.1.4.1",
+ "desktop_version": "0.1.4.1",
+ "donate_links": [],
+ "download_host": "GitHub Releases (mahtab2003/MarkhorOS)",
+ "download_url": "https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1",
+ "installer": "Calamares, branded, offline; full UEFI install completed in QEMU on both architectures (amd64 24 December 2026, arm64 25 December 2026), installed systems booted and logged in (see known issues for what is still unproven)",
+ "iso_filename": "markhor-os-0.1.1-amd64.iso and markhor-os-0.1.1-arm64.iso",
+ "iso_sha256": "amd64 22bdab6f8944a67a5489a020171f0ff217097a440a86c527b0922a41da09c821; arm64 06150cefcacda806a3da3466f7a2098325bac106fb95425259756b22557d050c",
+ "iso_sha512": null,
+ "iso_size": "amd64: 1,614,348,288 bytes (1.503 GiB); arm64: 1,577,863,168 bytes (1.470 GiB)",
+ "known_issues": [
+  "BIOS-mode install is not proven (BIOS live boot only), and neither are virtio-blk install targets, encrypted or manual partitioning; the completed install was UEFI to a SATA disk in QEMU.",
+  "No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.",
+  "Secure Boot must be off to boot the ISO (unsigned live GRUB), by design. The installed system gets Debian's signed shim and GRUB.",
+  "apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.",
+  "RAM at the installed desktop was 453 MB in QEMU, up from 412 MB in 0.1: the newer desktop plus firewall and update services. The ISO is smaller (1.503 GiB vs 1.52 GiB); memory use is not claimed lower.",
+  "AppArmor profiles are enforcing in the installed system; in the live session Debian's own service condition skips loading them.",
+  "Non-free firmware is included by default for hardware support and is reversible; the image is English-only; no LibreOffice by default.",
+  "Markhor is a young desktop (0.1 series). Expect rough edges, missing pieces and bugs.",
+  "arm64: the GRUB boot menu rendered black on QEMU's virtio-gpu display (live and installed; the default entry boots on timeout and the menu is navigable blind). Rendering on real ARM firmware is unproven. The arm64 image has not been tested on any real ARM hardware and is not a Raspberry Pi image."
+ ],
+ "links": {
+  "desktop_github": "https://github.com/mahtab2003/Markhor",
+  "desktop_issues": "https://github.com/mahtab2003/Markhor/issues",
+  "desktop_releases": "https://github.com/mahtab2003/Markhor/releases",
+  "os_github": "https://github.com/mahtab2003/MarkhorOS",
+  "os_issues": "https://github.com/mahtab2003/MarkhorOS/issues",
+  "os_release": "https://github.com/mahtab2003/MarkhorOS/releases/tag/v0.1.1",
+  "os_website_github": "https://github.com/mahtab2003/markhor-os-website"
+ },
+ "platforms": [
+  [
+   "64-bit PC (amd64)",
+   "Live ISO with installer",
+   "Markhor OS 0.1.1 for 64-bit PCs (amd64) \u2014 live ISO with installer. Tested in virtual machines (UEFI and BIOS): live boot, installation, and first login. Not yet tested on real hardware by us. Secure Boot must be turned off."
+  ],
+  [
+   "64-bit ARM (arm64)",
+   "Live ISO with installer (UEFI)",
+   "Markhor OS 0.1.1 for 64-bit ARM (arm64), added 25 December 2026 \u2014 UEFI-only live ISO with installer for virtual machines and UEFI ARM systems. Tested in QEMU (virt/AAVMF): live boot, full installation to a blank disk, installed boot and login. Not tested on real ARM hardware, and this is not a Raspberry Pi image. Secure Boot must be turned off. The GRUB boot menu rendered black in our QEMU test (the default entry boots on timeout); menu rendering on real firmware is unproven."
+  ],
+  [
+   "Raspberry Pi",
+   "Not yet",
+   "No Markhor OS image yet. A Pi image needs testing on real Pi hardware before we will offer it, and we have not done that testing. We will not claim Pi support based on emulation. An experimental arm64 image for Pi 3 and Pi 4 is planned next (Pi 5 is not supported by Debian 13). Pi 3 and Pi 4 owners can install the Markhor desktop package (.deb, arm64) on Debian 13 or 64-bit Raspberry Pi OS."
+  ],
+  [
+   "32-bit ARM (armhf)",
+   "Desktop package only",
+   "No Markhor OS image. ARM boards each boot differently and Debian publishes no generic live image for them, so there is no single image we could honestly offer. The Markhor desktop package (.deb, version 0.1.4.1) is available for Debian 13 armhf systems (ARMv7 or newer). On 32-bit Raspberry Pi OS it should run on Pi 2 and newer, but not on Pi 1 or Pi Zero; we have not tested this on hardware."
+  ],
+  [
+   "32-bit PC (i386)",
+   "Desktop package only \u2014 no image possible on Debian 13",
+   "There is no Markhor OS image, and there cannot be one based on Debian 13 \u2014 Debian 13 has no 32-bit PC kernel or installer; its i386 packages exist only for running 32-bit software on 64-bit systems. Most PCs sold since the mid-2000s are 64-bit and should use the amd64 image. A Markhor desktop package (.deb, version 0.1.4.1) for i386 is provided for existing 32-bit installs and chroots; it is not a supported way to install Markhor OS."
+  ]
+ ],
+ "previous_releases": [
+  {
+   "date": "2026-12-17",
+   "iso_filename": "markhor-os-0.1-amd64.iso",
+   "iso_sha256": "e3d707dad4516640d93c89b2744cfb2eeb88bc199eb4db45ce4fd7a4274242c1",
+   "iso_size": "1,633,857,536 bytes (1.52 GiB)",
+   "note": "Superseded by 0.1.1 on 24 December 2026. Shipped the Markhor desktop 0.1 series, the earlier default wallpaper, a greeter that asked for the username to be typed, and no firewall or automatic security updates. Public download sharing for this image has been closed; its checksum stays here so existing copies can still be verified.",
+   "version": "0.1"
+  }
+ ],
+ "release_date": "2026-12-24",
+ "status": "tested-iso",
+ "status_detail": "Markhor OS 0.1.1 ISOs are built and VM-tested in QEMU for amd64 (UEFI and BIOS live, full UEFI install 24 December 2026, 453 MB RAM) and arm64 (UEFI live and full install 25 December 2026, 374 MB RAM installed, 0 failed units). BIOS install, real hardware of either architecture and apt over the internet are not proven yet, Secure Boot must be off to boot either ISO, and the arm64 image is not a Raspberry Pi image.",
+ "status_label": "0.1.1 ISO VM-tested, UEFI install proven",
+ "tested": [
+  "UEFI live boot of the final ISO to the Markhor desktop in QEMU, Highlands wallpaper, Plymouth progress line, 0 failed systemd units",
+  "BIOS live boot to the desktop",
+  "full Calamares install on 24 December 2026 (QEMU UEFI, blank 20 GiB SATA disk, erase-disk): partitioning with partition bars, unpack with screenshot slideshow, package removal, user creation, initramfs and bootloader jobs all completed",
+  "installed system booted with the ISO detached: GRUB, LightDM greeter with the user preselected and no raw locale code, login as the created demo user, Markhor desktop 0.1.4.1 on Highlands, 453 MB RAM used, 0 failed systemd units, 3.4 GiB used on the ext4 root, Settings verified, Debian apt sources",
+  "security defaults verified in the installed VM: nftables default-deny incoming active, only CUPS listening on localhost, no SSH server, unattended-upgrades security-suite-only, AppArmor 111 profiles loaded with 12 enforcing",
+  "hybrid BIOS+UEFI El Torito catalog verified",
+  "arm64 (25 December 2026, QEMU virt/AAVMF TCG, virtio-blk): UEFI live boot to the desktop (399 MB RAM, 0 failed units), full Calamares install to a blank 20 GiB disk, installed boot through the firmware fallback path, greeter with user preselected, login, 374 MB RAM, 0 failed units, AppArmor 111 profiles/12 enforcing, nftables default-deny, only CUPS on localhost"
+ ],
+ "version": "0.1.1"
+}

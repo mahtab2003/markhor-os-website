@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://markhor-os.nxtsdev.com/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/features.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/preview.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/downloads.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/releases.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/archives.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/features.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/preview.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/downloads.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/releases.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/archives.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://markhor-os.nxtsdev.com/guides.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/guide-install.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/guide-getting-started.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/guide-customisation.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/guide-development.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/blog.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/blog-introducing-markhor-os.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/blog-install-proven.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/guide-install.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/guide-getting-started.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/guide-customisation.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/guide-development.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/blog.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/blog-arm64.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/blog-introducing-markhor-os.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/blog-install-proven.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://markhor-os.nxtsdev.com/blog-0-1-1.html</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/contributing.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/contributing.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://markhor-os.nxtsdev.com/donate.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/faq.html</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://markhor-os.nxtsdev.com/licence.html</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/faq.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://markhor-os.nxtsdev.com/licence.html</loc><lastmod>2026-12-24</lastmod></url>
 </urlset>

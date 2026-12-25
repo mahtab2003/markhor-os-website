@@ -67,12 +67,12 @@
  </div>
 </aside>
 <main id="main"><div class="m-sections"><section><p class="pill">Guides</p><h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin-top:16px">Development: build the ISO</h1><p class="text-msub dark:text-dsub" style="font-size:1.12rem;line-height:1.65;margin-top:16px;max-width:44rem">A distribution you cannot rebuild is a download, not free software in any useful sense. This is what the image is made of and how it is proven.</p><div class="prose-m block-top"><h2>What it is made of</h2>
- <ul><li><strong>Base:</strong> Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13-amd64, 1,289 live packages / 1,201 installed.</li>
+ <ul><li><strong>Base:</strong> Debian stable 13.8 trixie, minimal base built from scratch with debootstrap (not a remastered Debian ISO), kernel 6.12.122+deb13, amd64: 1,289 live / 1,201 installed packages; arm64: 1,271 live / 1,184 installed.</li>
  <li><strong>Desktop:</strong> Markhor desktop 0.1.4.1, Rust, X11, from <a href="https://github.com/mahtab2003/Markhor">github.com/mahtab2003/Markhor</a>.</li>
  <li><strong>Login:</strong> LightDM with Markhor login customisation.</li>
- <li><strong>Installer:</strong> Calamares, branded, offline; full UEFI install completed in QEMU on 24 December 2026, installed system booted and logged in (see known issues for what is still unproven).</li>
+ <li><strong>Installer:</strong> Calamares, branded, offline; full UEFI install completed in QEMU on both architectures (amd64 24 December 2026, arm64 25 December 2026), installed systems booted and logged in (see known issues for what is still unproven).</li>
  <li><strong>Repositories:</strong> Debian's, by default. A signed repository carrying only the Markhor desktop is planned.</li>
- <li><strong>Architecture:</strong> amd64 (64-bit x86) ISO; other platforms: desktop .deb only, see downloads page.</li></ul>
+ <li><strong>Architecture:</strong> amd64 (64-bit x86) hybrid BIOS+UEFI ISO, and arm64 (64-bit ARM) UEFI-only ISO added 25 December 2026; other platforms: desktop .deb only, see downloads page.</li></ul>
  <h2>Principles the build follows</h2>
  <ul><li>Build minimal from scratch; never strip or remaster a Debian ISO.</li>
  <li>One desktop. If a package drags in a second desktop stack, that is a decision to argue about, not an accident to ship.</li>
