@@ -88,6 +88,7 @@ def page(fname, title, desc, body, current=None):
     <li><a class="hover:underline" href="blog.html">Blog</a></li></ul></nav>
    <nav aria-label="Help"><h2 class="font-semibold text-sm">Help</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
     <li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li>
+    <li><a class="hover:underline" href="guide-hardware-testing.html">Hardware testing</a></li>
     <li><a class="hover:underline" href="faq.html">FAQ</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li>
     <li><a class="hover:underline" href="donate.html">Donate</a></li></ul></nav>
    <nav aria-label="Elsewhere"><h2 class="font-semibold text-sm">Elsewhere</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
@@ -304,6 +305,8 @@ page("downloads.html","Downloads","Download Markhor OS: honest ISO status, size,
 # compare the output, character for character, with the SHA-256 above</code></pre>
  <p>On Windows, <code>certutil -hashfile markhor-os.iso SHA256</code> does the same job. If the checksum differs, delete the file and download it again; do not install from it.</p>
  <p>Then follow the <a href="guide-install.html">install guide</a>. Prefer to look around first? The live session runs without touching your disk, and a virtual machine is the safest first test of a young distribution.</p></div></section>
+ <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Test it on real hardware</h2>
+ <div class="prose-m"><p><strong>No Markhor OS ISO has been tested on real hardware by us yet</strong> — everything above is virtual-machine testing, and a virtual machine cannot prove Wi-Fi, graphics, sound or suspend on your computer. If you boot the live session on a real machine, the <a href="guide-hardware-testing.html">hardware testing guide</a> is the kit: USB writing for Linux, Windows and macOS, checksum checks, a pass/fail checklist, an anonymised log collector, and where to send the report. Live session first, spare disk only for installing, backups before anything.</p></div></section>
  <section><h2 class="font-bold tracking-tight" style="font-size:1.8rem">Known issues</h2>
  <div class="prose-m"><ul>{''.join(f"<li>{k}</li>" for k in R["known_issues"])}</ul></div></section>
  <section>{honest()}</section></div>''')
@@ -353,6 +356,7 @@ page("guides.html","Guides","Install, getting started, customisation and develop
   "Written for someone who has installed Linux before, or is willing to read carefully once. Destructive steps are labelled destructive.")}
  <div class="card-grid sm:grid-cols-2">
   {card("hard-drive","Install Markhor OS","Verify the ISO, write a USB stick, boot live, install, first reboot. Includes the backup warning in the place where it matters.","guide-install.html")}
+  {card("cpu","Hardware testing","Real hardware is untested by us. Boot the live ISO, work the pass/fail checklist, collect anonymised logs, report what happened.","guide-hardware-testing.html")}
   {card("monitor","Getting started","The menu bar, Dock, Moonlight, Control Hub, Settings, updates and installing software with Debian's tools.","guide-getting-started.html")}
   {card("palette","Customisation","Light and dark, wallpaper placement, themes and the Theme Editor, icon packs, Dock behaviour, login screen.","guide-customisation.html")}
   {card("terminal","Development: build the ISO","What the distribution is made of, how the image is built and tested, and how to reproduce it.","guide-development.html")}
@@ -373,7 +377,7 @@ sudo dd if=markhor-os.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></p
  <p>If <code>dd</code> makes you nervous, it should: a graphical writer such as GNOME Disks, KDE ISO Image Writer or balenaEtcher does the same job with a device picker. On Windows, Rufus in DD image mode is the usual route.</p>
  <h2>3. Boot the live session</h2>
  <p>Restart, open your firmware boot menu (often F12, F8, Esc or Del — your machine's manual knows), and choose the USB stick. <strong>Secure Boot must be off to boot the ISO</strong> — the live GRUB is unsigned. The installed system gets Debian signed shim and GRUB.</p>
- <p>The live session runs entirely from the stick and memory. Check the things a virtual machine cannot prove for us: display resolution, Wi-Fi, sound, suspend, trackpad. If something is broken live, it will be broken installed — please <a href="{ISSUES}">report it</a> with your hardware model.</p>
+ <p>The live session runs entirely from the stick and memory. Check the things a virtual machine cannot prove for us: display resolution, Wi-Fi, sound, suspend, trackpad. If something is broken live, it will be broken installed. Real hardware is untested by us, so please work through the <a href="guide-hardware-testing.html">hardware testing checklist</a> and report pass or fail with your hardware model — that report is the gate this project has not passed yet.</p>
  <h2>4. Install</h2>
  <p>The installer is Calamares (Install Markhor OS in the live session; live user markhor, password markhor). It asks for language, location, keyboard, disk, and your user. Two decisions deserve real attention:</p>
  <ul><li><strong>Disk and partitioning.</strong> Erase-disk is exactly what it says. For dual boot, shrink the existing system from inside that system first, and keep its recovery media.</li>
@@ -381,6 +385,50 @@ sudo dd if=markhor-os.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></p
  <h2>5. First boot</h2>
  <pre><code>sudo apt update &amp;&amp; sudo apt full-upgrade</code></pre>
  <p>Then read <a href="guide-getting-started.html">Getting started</a>. If the installed system does not boot, the live stick still does — your data is reachable from there, which is another reason to keep it.</p>''')
+
+
+guide("guide-hardware-testing.html","Hardware testing","Markhor OS is untested on real hardware: USB writing, Secure Boot, the pass/fail checklist, anonymised logs and how to report.",
+ "Everything we have proven is in virtual machines. This is how you prove — or break — it on a real computer, and tell us exactly what happened.",
+ f'''<h2>The honest starting point</h2>
+ <p><strong>Markhor OS has not been tested on real hardware by its developers.</strong> Live boot, installation and first login are proven in QEMU for amd64 and arm64 (see <a href="releases.html">Releases</a>), but firmware, Wi-Fi, GPU, sound, suspend, touchpads and battery behaviour on real machines are unproven. This page is the test kit. A careful failure report is worth as much as a pass.</p>
+ <p>Markhor OS is a hobby project with AI-assisted coding, GPL-3.0, <strong>no warranty and no liability</strong> for data loss. Live session first. <strong>Do not install on your main disk first</strong> — spare disk, spare computer or virtual machine, with backups on separate media. Dual-boot and encrypted installs are not proven in 0.1.1; do not test them on a disk you need.</p>
+ <h2>1. Download and verify</h2>
+ <p>Get the ISO and SHA-256 from <a href="downloads.html">Downloads</a>, then verify before writing anything. A mismatch means delete and re-download.</p>
+ <pre><code>sha256sum markhor-os-0.1.1-amd64.iso        # Linux
+shasum -a 256 markhor-os-0.1.1-amd64.iso    # macOS
+Get-FileHash .\\markhor-os-0.1.1-amd64.iso -Algorithm SHA256   # Windows PowerShell
+certutil -hashfile markhor-os-0.1.1-amd64.iso SHA256           # Windows cmd</code></pre>
+ <h2>2. Write a USB stick (4 GB or more; writing erases it)</h2>
+ <ul><li><strong>Linux:</strong> GNOME Disks (Restore Disk Image), KDE ISO Image Writer or balenaEtcher; or <code>lsblk</code> to identify the stick, then <code>sudo dd if=markhor-os-0.1.1-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code> — whole device, not a partition, and check the device twice.</li>
+ <li><strong>Windows:</strong> Rufus (choose <strong>DD mode</strong> if asked) or balenaEtcher.</li>
+ <li><strong>macOS:</strong> balenaEtcher; or <code>diskutil list</code>, <code>diskutil unmountDisk /dev/diskN</code>, then <code>sudo dd if=markhor-os-0.1.1-amd64.iso of=/dev/rdiskN bs=4m</code>.</li></ul>
+ <h2>3. Boot — Secure Boot must be off</h2>
+ <p><strong>Secure Boot must be turned off to boot the ISO</strong> — the live boot loader is unsigned, a stated limitation of the current image. Restart, open the firmware boot menu (commonly F12, F8, Esc or Del; Dell F12, HP Esc then F9, Lenovo F12, ASUS Esc/F8, MSI F11 — your manual knows), choose the USB stick, UEFI entry preferred. The arm64 image is UEFI-only and is not a Raspberry Pi image. Note anything you had to change in firmware; that is report material.</p>
+ <p>The live session logs in automatically as user <code>markhor</code>, password <code>markhor</code>, passwordless sudo in the live session only, and does not touch your disk.</p>
+ <h2>4. The checklist</h2>
+ <p>Copy this into your report. Machine first — make/model, CPU, RAM, GPU, Wi-Fi chip if known, UEFI or BIOS, image and checksum verified. <strong>No serial numbers.</strong> Then mark each row Pass, Fail or N/A with notes: exact error text beats adjectives.</p>
+ <table><tr><th>Test</th><th>What to check</th><th>Pass / Fail / N/A</th><th>Notes</th></tr>
+ <tr><td>Boot</td><td>Reaches the desktop; firmware fiddling needed</td><td></td><td></td></tr>
+ <tr><td>Wi-Fi</td><td>Networks listed, connect, browse</td><td></td><td></td></tr>
+ <tr><td>Ethernet</td><td>Cable in, address obtained, browse</td><td></td><td></td></tr>
+ <tr><td>GPU / resolution / HiDPI</td><td>Native resolution, scaling, external monitor</td><td></td><td></td></tr>
+ <tr><td>Sound out</td><td>Speakers, headphones, volume keys</td><td></td><td></td></tr>
+ <tr><td>Microphone</td><td>Level meter or recording works</td><td></td><td></td></tr>
+ <tr><td>Suspend / resume</td><td>Lid close or suspend, wake, Wi-Fi and sound back</td><td></td><td></td></tr>
+ <tr><td>Battery</td><td>Percentage plausible, charging state shown</td><td></td><td></td></tr>
+ <tr><td>Touchpad</td><td>Move, click, two-finger scroll</td><td></td><td></td></tr>
+ <tr><td>Touchscreen</td><td>Tap and scroll (N/A if none)</td><td></td><td></td></tr>
+ <tr><td>Keyboard layout</td><td>Layout correct, brightness/volume/Fn keys</td><td></td><td></td></tr>
+ <tr><td>Bluetooth</td><td>Pair a device, works after reconnect</td><td></td><td></td></tr>
+ <tr><td>Webcam</td><td>Camera shows a picture</td><td></td><td></td></tr>
+ <tr><td>USB</td><td>Another drive mounts, files readable, eject clean</td><td></td><td></td></tr>
+ <tr><td>Printing</td><td>Printer discovered, test page prints</td><td></td><td></td></tr>
+ <tr><td>Install (spare disk only)</td><td>Installer completes; partitioning choice</td><td></td><td></td></tr>
+ <tr><td>Installed boot</td><td>Stick removed, boots to login, your user logs in</td><td></td><td></td></tr></table>
+ <h2>5. Collect anonymised logs</h2>
+ <p><a href="{R["links"]["os_github"]}/blob/dev/tools/collect-hw-logs.sh">collect-hw-logs.sh</a> in the distribution repository gathers hardware lists, network/display/audio/battery state, failed units and kernel/journal errors into a text report in your home directory, redacting hostname, username, MAC/IP addresses, UUIDs and serials. It asks for no sudo and sends nothing over the network. It is not inside the 0.1.1 ISO, so copy it to a second stick or download it in the live session, then run <code>bash collect-hw-logs.sh</code>. <strong>Read the report before attaching it</strong> — redaction is best-effort and you are the final check.</p>
+ <h2>6. Send the report</h2>
+ <p>Open a <a href="{R["links"]["os_issues"]}/new?template=hardware-report.yml">hardware report issue</a> with the machine details, the checklist, firmware changes and the log report if you collected one. A photo of a failed boot screen helps — check it shows no serial stickers or anything personal. The full kit, including per-make boot keys, is <a href="{R["links"]["os_github"]}/blob/dev/docs/HARDWARE-TESTING.md">docs/HARDWARE-TESTING.md</a> in the repository. Thank you: real hardware is the gate, and reports are how it gets passed honestly.</p>''')
 
 guide("guide-getting-started.html","Getting started","The Markhor desktop in Markhor OS: menu bar, Dock, Moonlight, Settings, updates and software.",
  "If you have used macOS, the shape will be familiar. Underneath it is Debian, and nothing hides that from you when you want it.",

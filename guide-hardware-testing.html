@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware testing — Markhor OS</title>
+<meta name="description" content="Markhor OS is untested on real hardware: USB writing, Secure Boot, the pass/fail checklist, anonymised logs and how to report.">
+<link rel="canonical" href="https://markhor-os.nxtsdev.com/guide-hardware-testing.html">
+<link rel="sitemap" type="application/xml" href="https://markhor-os.nxtsdev.com/sitemap.xml">
+<link rel="icon" href="assets/logo/markhor-circle.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var t=localStorage.getItem("markhor-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body class="bg-mbg text-mtext dark:bg-dbg dark:text-dtext antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[70] focus:m-3 focus:bg-msurface focus:px-4 focus:py-2 focus:rounded-lg dark:focus:bg-dsurface">Skip to content</a>
+<header class="glass sticky top-0 z-40 border-b border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter flex items-center gap-3" style="min-height:60px">
+  <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight text-[1.05rem] mr-auto whitespace-nowrap" aria-label="Markhor OS home"><img src="assets/logo/markhor-circle.svg" alt="" width="30" height="30" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="30" height="30" class="hidden dark:block"><span>Markhor <span class="text-maccent dark:text-daccent">OS</span></span></a>
+  <nav class="hidden lg:flex items-center gap-0.5" aria-label="Main"><a class="nav-link" href="features.html">Features</a><a class="nav-link" href="preview.html">Preview</a><a class="nav-link" href="downloads.html">Downloads</a><a class="nav-link" href="releases.html">Releases</a><a class="nav-link" href="guides.html" aria-current="page">Guides</a><a class="nav-link" href="blog.html">Blog</a><a class="nav-link" href="faq.html">FAQ</a></nav>
+  <button id="theme-toggle" type="button" class="nav-link" aria-label="Toggle light and dark mode">
+    <span class="dark:hidden"><svg aria-hidden="true" class=""
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="19"
+  height="19"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+</svg></span><span class="hidden dark:block"><svg aria-hidden="true" class=""
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="19"
+  height="19"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg></span></button>
+  <a href="downloads.html" class="btn btn-primary header-dl" style="padding:8px 16px"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</a>
+  <button id="drawer-open" type="button" class="nav-link lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+ </div>
+</header>
+<div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+ <div class="drawer-head"><span>Menu</span>
+  <button id="drawer-close" type="button" class="nav-link" aria-label="Close menu"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+ </div>
+ <nav class="flex flex-col" style="padding:8px 0" aria-label="Menu"><a class="drawer-link" href="index.html">Home</a><a class="drawer-link" href="features.html">Features</a><a class="drawer-link" href="preview.html">Preview</a><a class="drawer-link" href="downloads.html">Downloads</a><a class="drawer-link" href="releases.html">Releases</a><a class="drawer-link" href="guides.html" aria-current="page">Guides</a><a class="drawer-link" href="blog.html">Blog</a><a class="drawer-link" href="faq.html">FAQ</a><a class="drawer-link" href="archives.html">Archives</a><a class="drawer-link" href="contributing.html">Contributing</a><a class="drawer-link" href="donate.html">Donate</a><a class="drawer-link" href="licence.html">Licence & credits</a></nav>
+ <div class="drawer-foot">
+  <a class="drawer-link" href="https://github.com/mahtab2003/Markhor">Markhor desktop on GitHub</a>
+ </div>
+</aside>
+<main id="main"><div class="m-sections"><section><p class="pill">Guides</p><h1 class="font-bold tracking-tight" style="font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin-top:16px">Hardware testing</h1><p class="text-msub dark:text-dsub" style="font-size:1.12rem;line-height:1.65;margin-top:16px;max-width:44rem">Everything we have proven is in virtual machines. This is how you prove — or break — it on a real computer, and tell us exactly what happened.</p><div class="prose-m block-top"><h2>The honest starting point</h2>
+ <p><strong>Markhor OS has not been tested on real hardware by its developers.</strong> Live boot, installation and first login are proven in QEMU for amd64 and arm64 (see <a href="releases.html">Releases</a>), but firmware, Wi-Fi, GPU, sound, suspend, touchpads and battery behaviour on real machines are unproven. This page is the test kit. A careful failure report is worth as much as a pass.</p>
+ <p>Markhor OS is a hobby project with AI-assisted coding, GPL-3.0, <strong>no warranty and no liability</strong> for data loss. Live session first. <strong>Do not install on your main disk first</strong> — spare disk, spare computer or virtual machine, with backups on separate media. Dual-boot and encrypted installs are not proven in 0.1.1; do not test them on a disk you need.</p>
+ <h2>1. Download and verify</h2>
+ <p>Get the ISO and SHA-256 from <a href="downloads.html">Downloads</a>, then verify before writing anything. A mismatch means delete and re-download.</p>
+ <pre><code>sha256sum markhor-os-0.1.1-amd64.iso        # Linux
+shasum -a 256 markhor-os-0.1.1-amd64.iso    # macOS
+Get-FileHash .\markhor-os-0.1.1-amd64.iso -Algorithm SHA256   # Windows PowerShell
+certutil -hashfile markhor-os-0.1.1-amd64.iso SHA256           # Windows cmd</code></pre>
+ <h2>2. Write a USB stick (4 GB or more; writing erases it)</h2>
+ <ul><li><strong>Linux:</strong> GNOME Disks (Restore Disk Image), KDE ISO Image Writer or balenaEtcher; or <code>lsblk</code> to identify the stick, then <code>sudo dd if=markhor-os-0.1.1-amd64.iso of=/dev/sdX bs=4M status=progress oflag=sync</code> — whole device, not a partition, and check the device twice.</li>
+ <li><strong>Windows:</strong> Rufus (choose <strong>DD mode</strong> if asked) or balenaEtcher.</li>
+ <li><strong>macOS:</strong> balenaEtcher; or <code>diskutil list</code>, <code>diskutil unmountDisk /dev/diskN</code>, then <code>sudo dd if=markhor-os-0.1.1-amd64.iso of=/dev/rdiskN bs=4m</code>.</li></ul>
+ <h2>3. Boot — Secure Boot must be off</h2>
+ <p><strong>Secure Boot must be turned off to boot the ISO</strong> — the live boot loader is unsigned, a stated limitation of the current image. Restart, open the firmware boot menu (commonly F12, F8, Esc or Del; Dell F12, HP Esc then F9, Lenovo F12, ASUS Esc/F8, MSI F11 — your manual knows), choose the USB stick, UEFI entry preferred. The arm64 image is UEFI-only and is not a Raspberry Pi image. Note anything you had to change in firmware; that is report material.</p>
+ <p>The live session logs in automatically as user <code>markhor</code>, password <code>markhor</code>, passwordless sudo in the live session only, and does not touch your disk.</p>
+ <h2>4. The checklist</h2>
+ <p>Copy this into your report. Machine first — make/model, CPU, RAM, GPU, Wi-Fi chip if known, UEFI or BIOS, image and checksum verified. <strong>No serial numbers.</strong> Then mark each row Pass, Fail or N/A with notes: exact error text beats adjectives.</p>
+ <table><tr><th>Test</th><th>What to check</th><th>Pass / Fail / N/A</th><th>Notes</th></tr>
+ <tr><td>Boot</td><td>Reaches the desktop; firmware fiddling needed</td><td></td><td></td></tr>
+ <tr><td>Wi-Fi</td><td>Networks listed, connect, browse</td><td></td><td></td></tr>
+ <tr><td>Ethernet</td><td>Cable in, address obtained, browse</td><td></td><td></td></tr>
+ <tr><td>GPU / resolution / HiDPI</td><td>Native resolution, scaling, external monitor</td><td></td><td></td></tr>
+ <tr><td>Sound out</td><td>Speakers, headphones, volume keys</td><td></td><td></td></tr>
+ <tr><td>Microphone</td><td>Level meter or recording works</td><td></td><td></td></tr>
+ <tr><td>Suspend / resume</td><td>Lid close or suspend, wake, Wi-Fi and sound back</td><td></td><td></td></tr>
+ <tr><td>Battery</td><td>Percentage plausible, charging state shown</td><td></td><td></td></tr>
+ <tr><td>Touchpad</td><td>Move, click, two-finger scroll</td><td></td><td></td></tr>
+ <tr><td>Touchscreen</td><td>Tap and scroll (N/A if none)</td><td></td><td></td></tr>
+ <tr><td>Keyboard layout</td><td>Layout correct, brightness/volume/Fn keys</td><td></td><td></td></tr>
+ <tr><td>Bluetooth</td><td>Pair a device, works after reconnect</td><td></td><td></td></tr>
+ <tr><td>Webcam</td><td>Camera shows a picture</td><td></td><td></td></tr>
+ <tr><td>USB</td><td>Another drive mounts, files readable, eject clean</td><td></td><td></td></tr>
+ <tr><td>Printing</td><td>Printer discovered, test page prints</td><td></td><td></td></tr>
+ <tr><td>Install (spare disk only)</td><td>Installer completes; partitioning choice</td><td></td><td></td></tr>
+ <tr><td>Installed boot</td><td>Stick removed, boots to login, your user logs in</td><td></td><td></td></tr></table>
+ <h2>5. Collect anonymised logs</h2>
+ <p><a href="https://github.com/mahtab2003/MarkhorOS/blob/dev/tools/collect-hw-logs.sh">collect-hw-logs.sh</a> in the distribution repository gathers hardware lists, network/display/audio/battery state, failed units and kernel/journal errors into a text report in your home directory, redacting hostname, username, MAC/IP addresses, UUIDs and serials. It asks for no sudo and sends nothing over the network. It is not inside the 0.1.1 ISO, so copy it to a second stick or download it in the live session, then run <code>bash collect-hw-logs.sh</code>. <strong>Read the report before attaching it</strong> — redaction is best-effort and you are the final check.</p>
+ <h2>6. Send the report</h2>
+ <p>Open a <a href="https://github.com/mahtab2003/MarkhorOS/issues/new?template=hardware-report.yml">hardware report issue</a> with the machine details, the checklist, firmware changes and the log report if you collected one. A photo of a failed boot screen helps — check it shows no serial stickers or anything personal. The full kit, including per-make boot keys, is <a href="https://github.com/mahtab2003/MarkhorOS/blob/dev/docs/HARDWARE-TESTING.md">docs/HARDWARE-TESTING.md</a> in the repository. Thank you: real hardware is the gate, and reports are how it gets passed honestly.</p></div></section><section><div class="card card-flow">
+ <span class="icon-chip"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.5L4.5 20a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></span>
+ <h3 style="font-size:1.15rem">Read this before you install anything</h3>
+ <p class="text-msub dark:text-dsub">Markhor OS is a <strong>hobby project</strong> by NXTSDEV, written with
+ <strong>AI-assisted coding</strong> and reviewed and tested by a human. Errors are expected — that is not
+ modesty, it is a description of a young desktop (version 0.1.4.1) in a young distribution. It comes with
+ <strong>no warranty and no liability</strong> for data loss or damage. Try it in a virtual machine or from
+ a spare USB stick first, keep backups, and please report what breaks.</p>
+ <p><a class="btn btn-ghost" href="https://github.com/mahtab2003/Markhor/issues"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Report a bug on GitHub</a></p></div></section></div></main>
+<footer class="border-t border-mborder dark:border-dborder">
+ <div class="m-shell m-gutter" style="padding-block:48px">
+  <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+   <div><div class="flex items-center gap-2.5 font-bold"><img src="assets/logo/markhor-circle.svg" alt="" width="32" height="32" class="dark:hidden"><img src="assets/logo/markhor-circle-white.svg" alt="" width="32" height="32" class="hidden dark:block">Markhor OS</div>
+    <p class="text-sm text-msub dark:text-dsub" style="margin-top:12px;line-height:1.65">A lightweight Linux distribution based on Debian stable, with the Markhor desktop as its native desktop. Built by NXTSDEV as a hobby, with AI-assisted coding.</p></div>
+   <nav aria-label="Project"><h2 class="font-semibold text-sm">Project</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="features.html">Features</a></li><li><a class="hover:underline" href="preview.html">Preview</a></li>
+    <li><a class="hover:underline" href="releases.html">Releases</a></li><li><a class="hover:underline" href="archives.html">Archives</a></li>
+    <li><a class="hover:underline" href="blog.html">Blog</a></li></ul></nav>
+   <nav aria-label="Help"><h2 class="font-semibold text-sm">Help</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="guides.html">Guides</a></li><li><a class="hover:underline" href="guide-install.html">Install guide</a></li>
+    <li><a class="hover:underline" href="guide-hardware-testing.html">Hardware testing</a></li>
+    <li><a class="hover:underline" href="faq.html">FAQ</a></li><li><a class="hover:underline" href="contributing.html">Contributing</a></li>
+    <li><a class="hover:underline" href="donate.html">Donate</a></li></ul></nav>
+   <nav aria-label="Elsewhere"><h2 class="font-semibold text-sm">Elsewhere</h2><ul class="text-sm text-msub dark:text-dsub" style="margin-top:12px;display:grid;gap:8px">
+    <li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor">Markhor desktop (GitHub)</a></li>
+    <li><a class="hover:underline" href="https://github.com/mahtab2003/Markhor/issues">Report a bug</a></li>
+    <li><a class="hover:underline" href="licence.html">Licence &amp; credits</a></li>
+    <li><a class="hover:underline" href="downloads.html">Downloads</a></li></ul></nav>
+  </div>
+  <div class="text-xs text-msub dark:text-dsub" style="margin-top:40px;padding-top:20px;border-top:1px solid rgb(127 127 127/.25);line-height:1.7">
+   <p>Markhor OS and this website are free software under the GPL-3.0. Provided <strong>without any warranty</strong>; use at your own risk — no liability is accepted for data loss or damage. Back up before installing anything.</p>
+   <p style="margin-top:8px">Based on Debian. Markhor OS is not Debian, and is not affiliated with or endorsed by the Debian Project. Not affiliated with Apple Inc.; macOS is a trademark of Apple Inc. Linux is a trademark of Linus Torvalds.</p>
+  </div>
+ </div>
+</footer>
+<script>
+var d=document.documentElement;
+document.getElementById("theme-toggle").addEventListener("click",function(){
+ d.classList.toggle("dark");try{localStorage.setItem("markhor-theme",d.classList.contains("dark")?"dark":"light")}catch(e){}});
+var dr=document.getElementById("drawer"),bd=document.getElementById("drawer-backdrop"),
+    op=document.getElementById("drawer-open"),cl=document.getElementById("drawer-close"),last=null;
+function setDrawer(open){
+ dr.classList.toggle("open",open);bd.classList.toggle("open",open);
+ dr.setAttribute("aria-hidden",String(!open));op.setAttribute("aria-expanded",String(open));
+ document.body.classList.toggle("drawer-locked",open);
+ if(open){last=document.activeElement;cl.focus()}else if(last){last.focus()}}
+op.addEventListener("click",function(){setDrawer(true)});
+cl.addEventListener("click",function(){setDrawer(false)});
+bd.addEventListener("click",function(){setDrawer(false)});
+document.addEventListener("keydown",function(e){
+ if(!dr.classList.contains("open"))return;
+ if(e.key==="Escape")setDrawer(false);
+ if(e.key==="Tab"){var f=dr.querySelectorAll("a[href],button");if(!f.length)return;
+  var first=f[0],lastEl=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastEl.focus()}
+  else if(!e.shiftKey&&document.activeElement===lastEl){e.preventDefault();first.focus()}}});
+dr.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setDrawer(false)})});
+</script>
+</body></html>
