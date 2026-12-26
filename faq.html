@@ -159,7 +159,7 @@
   stroke-linejoin="round"
 >
   <path d="m9 18 6-6-6-6" />
-</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">Unproven on real hardware. Non-free firmware inclusion is an explicit, documented decision in the release notes, because working Wi-Fi and a purely free image genuinely conflict. Check the release you download.</p></details><details class="card faq"><summary>Secure Boot?<span class="faq-chev"><svg aria-hidden="true" class=""
+</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">Unproven on real hardware — no Markhor OS image has run on a real laptop yet, and firmware present is not a tested-support claim. Non-free firmware inclusion is an explicit, documented decision, because working Wi-Fi and a purely free image genuinely conflict: the 0.1.1 ISOs ship the main Intel/Realtek/Atheros/Broadcom/MediaTek Wi-Fi and graphics firmware families, and the unreleased dev builders (26 December 2026) widen that to legacy wireless/Bluetooth/audio families, printer drivers, fwupd firmware updates (LVFS) and isenkram missing-driver detection, proven only in virtual machines. The proprietary NVIDIA driver is not shipped — nouveau is the default, and DKMS-built modules are unsigned, which Secure Boot lockdown refuses without enrolling your own MOK key. The full matrix is in the MarkhorOS repository README, and the hardware testing guide is how a real machine gets reported.</p></details><details class="card faq"><summary>Secure Boot?<span class="faq-chev"><svg aria-hidden="true" class=""
   class="lucide lucide-chevron-right"
   xmlns="http://www.w3.org/2000/svg"
   width="18"
