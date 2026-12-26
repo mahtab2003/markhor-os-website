@@ -159,7 +159,20 @@
   stroke-linejoin="round"
 >
   <path d="m9 18 6-6-6-6" />
-</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">Unproven on real hardware — no Markhor OS image has run on a real laptop yet, and firmware present is not a tested-support claim. Non-free firmware inclusion is an explicit, documented decision, because working Wi-Fi and a purely free image genuinely conflict: the 0.1.1 ISOs ship the main Intel/Realtek/Atheros/Broadcom/MediaTek Wi-Fi and graphics firmware families, and the unreleased dev builders (26 December 2026) widen that to legacy wireless/Bluetooth/audio families, printer drivers, fwupd firmware updates (LVFS) and isenkram missing-driver detection, proven only in virtual machines. The proprietary NVIDIA driver is not shipped — nouveau is the default, and DKMS-built modules are unsigned, which Secure Boot lockdown refuses without enrolling your own MOK key. The full matrix is in the MarkhorOS repository README, and the hardware testing guide is how a real machine gets reported.</p></details><details class="card faq"><summary>Secure Boot?<span class="faq-chev"><svg aria-hidden="true" class=""
+</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">Unproven on real hardware — no Markhor OS image has run on a real laptop yet, and firmware present is not a tested-support claim. Non-free firmware inclusion is an explicit, documented decision, because working Wi-Fi and a purely free image genuinely conflict: the 0.1.1 ISOs ship the main Intel/Realtek/Atheros/Broadcom/MediaTek Wi-Fi and graphics firmware families, and the unreleased dev builders (26 December 2026) widen that to legacy wireless/Bluetooth/audio families, printer drivers, fwupd firmware updates (LVFS) and isenkram missing-driver detection, proven only in virtual machines. The proprietary NVIDIA driver is not shipped — nouveau is the default, and DKMS-built modules are unsigned, which Secure Boot lockdown refuses without enrolling your own MOK key. The full matrix is in the MarkhorOS repository README, and the hardware testing guide is how a real machine gets reported.</p></details><details class="card faq"><summary>Firewall and VPN?<span class="faq-chev"><svg aria-hidden="true" class=""
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">The published 0.1.1 has an nftables firewall, default-deny incoming, no GUI. Unreleased dev builds since then replace it with firewalld (same default-drop posture) plus a Firewall app where you can open a port or service yourself, with permanent rules that survive reboot; WireGuard, OpenVPN and OpenConnect VPN support with config import; opportunistic DNS-over-TLS; and per-network private Wi-Fi addresses. That stack is virtual-machine proven only — fixture VPN imports and firewall rules in QEMU, no real Wi-Fi, VPN server or captive portal yet — and it is not in the 0.1.1 downloads. PPTP is deliberately not preinstalled: its cryptography is broken.</p></details><details class="card faq"><summary>Secure Boot?<span class="faq-chev"><svg aria-hidden="true" class=""
   class="lucide lucide-chevron-right"
   xmlns="http://www.w3.org/2000/svg"
   width="18"
