@@ -15,9 +15,9 @@
  "iso_sha512": null,
  "iso_size": "amd64: 1,614,348,288 bytes (1.503 GiB); arm64: 1,577,863,168 bytes (1.470 GiB)",
  "known_issues": [
-  "BIOS-mode install is not proven (BIOS live boot only), and neither are virtio-blk install targets, encrypted or manual partitioning; the completed install was UEFI to a SATA disk in QEMU.",
+  "BIOS-mode install is not proven (BIOS live boot only), and neither are virtio-blk install targets, encrypted or manual partitioning in 0.1.1; the completed install was UEFI to a SATA disk in QEMU. Since 0.1.1, LUKS2 encrypted erase-disk and manual dual-boot into free space are QEMU-proven on amd64 in unreleased dev builds only (marker fixture; Windows dual-boot, arm64 encrypted install and real hardware remain unproven).",
   "No ISO has been tested on real hardware yet. Virtual-machine testing cannot prove firmware, Wi-Fi, GPU, sound or suspend on your computer.",
-  "Secure Boot must be off to boot the ISO (unsigned live GRUB), by design. The installed system gets Debian's signed shim and GRUB.",
+  "Secure Boot must be off to boot the 0.1.1 ISO (unsigned live GRUB). The installed system gets Debian's signed shim and GRUB, and the next release's live ISO chain is signed the same way — proven with Secure Boot on in QEMU (amd64 and arm64, 26 December 2026), not yet on real firmware.",
   "apt update/upgrade over the internet was not proven (the test guest had DHCP but no proven egress); Debian trixie, trixie-updates and trixie-security are configured by default, signed by the Debian archive keyring.",
   "RAM at the installed desktop was 453 MB in QEMU, up from 412 MB in 0.1: the newer desktop plus firewall and update services. The ISO is smaller (1.503 GiB vs 1.52 GiB); memory use is not claimed lower.",
   "AppArmor profiles are enforcing in the installed system; in the live session Debian's own service condition skips loading them.",
