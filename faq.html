@@ -172,7 +172,7 @@
   stroke-linejoin="round"
 >
   <path d="m9 18 6-6-6-6" />
-</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">Must be turned off to boot the ISO — the live GRUB is unsigned, by design. The installed system gets Debian's signed shim and GRUB.</p></details><details class="card faq"><summary>Who writes this? Is it AI?<span class="faq-chev"><svg aria-hidden="true" class=""
+</svg></span></summary><p class="text-msub dark:text-dsub" style="margin-top:12px;line-height:1.7">For the current 0.1.1 ISO, yes — its live GRUB is unsigned, and the installed system gets Debian's signed shim and GRUB. The next release's live chain is signed the same way (Debian shim, GRUB and kernel, no key enrollment) and was proven with Secure Boot on in QEMU for both amd64 and arm64 on 26 December 2026; real-firmware testing is still outstanding, and 0.1.1 itself is unchanged.</p></details><details class="card faq"><summary>Who writes this? Is it AI?<span class="faq-chev"><svg aria-hidden="true" class=""
   class="lucide lucide-chevron-right"
   xmlns="http://www.w3.org/2000/svg"
   width="18"
